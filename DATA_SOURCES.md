@@ -1,5 +1,20 @@
 # Evidence and source guide
 
+## Toll evidence added in 1.1
+
+The [24-plaza index](docs/phase2/PLAZAS.md) links directly to the evidence for each car fare and right holder. The [national research](docs/phase2/national-rates.md) identifies original files, pages and unresolved inconsistencies. [Collection research](docs/phase2/collection.md) records the counterparties, historical terms and signed instruments. The [independent audit](docs/phase2/audit.md) reconciles every new monetary entry. Use these supplements alongside the first edition below.
+
+The editorial inputs in [research/phase2](research/phase2) supplement the original three inputs. The raw [March 2022 TIS copy](https://github.com/geohacker/toll-plazas-india/blob/41ca1b53583f999fa697003b4610568e443ef570/data/01-03-2022/raw.json) and [HMDA matrix](https://www.hmda.gov.in/wp-content/uploads/2020/07/ORR-Toll-Rates-for-2024.pdf) stay outside the distribution. With the pinned files placed at the paths below, reproduce the first extraction with Node 22.11 and Python 3.12 with pdfplumber 0.11.9. Reproduce the separate extraction and document checks using [the audit instructions](docs/phase2/audit.md#reproduce-the-checks). The normal build requires no PDF software or live publisher connection.
+
+```sh
+node research/phase2/extract_tis.mjs .tmp/phase2/tis.json
+python research/phase2/extract_hmda.py .tmp/phase2/orr/rates.pdf
+npm run check:data
+npm test
+```
+
+## First-edition inputs
+
 The 31 December 2026 UTC edition follows 22 selected projects across 13 states and union territories and identifies 28 plazas. The selection favours records where published financing, responsibility and collection data can be compared. Related IRB concessions account for much of the toll evidence. These projects cannot support national totals, state rankings or conclusions about the wider industry.
 
 ## Trace a claim

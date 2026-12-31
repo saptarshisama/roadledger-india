@@ -1,5 +1,7 @@
 # Release plan
 
+The next local edition follows the [phase 2 research and review plan](docs/phase2/PLAN.md). See [the handover](docs/phase2/REPORT.md) for verified outcomes, unresolved evidence and the next priorities. The original plan follows.
+
 The release unit is a locally runnable, evidence-backed Indian roads atlas. The first cohort is purposive. Users must be able to trace a financial figure from a map selection to an original disclosure and distinguish a contractual right from actual cash. No upstream service is required to browse. External deployment needs separate authorisation.
 
 ## Dependencies

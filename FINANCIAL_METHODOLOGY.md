@@ -1,5 +1,14 @@
 # Reading the money trail
 
+## Historical prices and collection rights in 1.1
+
+The 7,635 additional observations include 4,819 nominal archive fares, 37 authority notice fares, 2,772 directional fares and seven contractual remittance amounts. Each figure is counted once per disclosure. Several disclosures can concern one journey. Summing this evidence would have no financial meaning. See the [independent reconciliation](docs/phase2/audit.md) for printed units, pages, period boundaries and transcription controls.
+
+- A tender can show a historic fee without confirming an award. A directory code can identify a station without proving today's rate. No fee from a schedule or matrix enters a current flat-price calculation. A fiscal-year label alone does not establish exact enforcement dates.
+- A charge at a closed toll road needs both interchanges and the exact vehicle class. Keep every direction separately. The 132 printed same-stop zeros are excluded. Never turn the 165 missing historical fare cells into free passages.
+- For the 24 investigated plazas, a right to collect, management of the system, historical collection work and physical staffing are separate claims. The signed or summarised contract is evidence for the listed role only. Periods of actual vendor service and changes by amendment need their own records.
+- Convert INR millions to crore by dividing by ten, and lakh to crore by dividing by one hundred. Preserve agreement totals rather than multiplying rounded instalments. Six amounts apply to whole terms. One applies monthly to a 137 km Hyderabad stretch. Never allocate the latter across booths, assume payment, or deduct it from a reported project total. Actual remittance needs settlement evidence.
+
 A road can have several different price tags. Start with the exact stretch, its contract, the reporting date and the party making the disclosure. Missing here means the selected evidence does not establish the answer. More may exist elsewhere. A zero requires an explicit source.
 
 ## Five separate questions

@@ -1,5 +1,11 @@
 # Security review
 
+## Version 1.1 changes
+
+No new runtime dependency, upstream request, write route or additional listener was introduced. Historical source HTML, contact information and PDFs remain outside the distribution. The offline extractors require reviewed file digests. The optional collections use the existing allowlisted routes and query validation. The verified package has two retained, readable editions. Check every retained payload before packaging a different database.
+
+An [independent technical review](docs/phase2/CTO.md) found that a historical source could support an incorrectly labelled current tariff under the first draft of the importer. Revised checks rejected all 77 adverse test inputs. A source label alone cannot establish factual relevance. Manual review and independent extraction remain necessary. The final Windows run of `npm audit --audit-level=high` reported zero known vulnerabilities in the submitted dependency tree. Public hosting, archive redistribution rights, container hardening and independent penetration testing remain outside this decision.
+
 ## Scope and decision
 
 The local viewer and offline importer have separate trust boundaries. This review covers source inspection, defensive tests on disposable SQLite files and local loopback HTTP checks. No unresolved security defect blocks the reviewed local viewer. This decision provides no production or penetration-test certification. Internet hosting requires a separate review of the actual runtime, domain, networking, build chain, rate limits and operational response.

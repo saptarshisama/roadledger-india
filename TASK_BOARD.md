@@ -1,5 +1,11 @@
 # Work queue
 
+## 1.1 · Fee evidence and contracts
+
+T0–T5 completed. T6 financial, UI and technical decisions are linked from [the release record](docs/phase2/REPORT.md). T7 delivered locally with verified backup and distinct edition digests. [The 24 investigations](docs/phase2/PLAZAS.md) remain open for contemporary schedules and staffing awards. Priority items are dated fee circulars, contracted staff assignments, term amendments and evidence of payments. [The work plan](docs/phase2/PLAN.md) records owners and dependencies.
+
+## Original release
+
 31 December 2026 UTC · Final local edition. Zero known blocking defects for the reviewed local scope. Priority 0 gates delivery. Priority 1 provides supporting operations. Hosted deployment has separate prerequisites in [the roadmap](KNOWN_LIMITATIONS.md).
 
 | ID | Priority | Owner / department | Deliverable and acceptance test | Needs | Reviewer | State / blocker |

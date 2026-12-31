@@ -1,5 +1,11 @@
 # Independent quality and financial review
 
+## Version 1.1
+
+The [release report](docs/phase2/REPORT.md) records the final 77 repository checks, 51 browser cases and packaged viewer checks. The [monetary review](docs/phase2/audit.md) covers every additional amount. [Independent QA](docs/phase2/QA.md) covers the compiled interface and retests. The [technical review](docs/phase2/CTO.md) covers rollback, stored values, evidence restrictions and HTTP compatibility.
+
+## First edition
+
 **Approved for local research use.** No release-blocking defect remains in the 31 December 2026 edition. The catalogue SHA-256 is `ec376508b839bbc98e92011aef1dd920eb65d319a5400e88b4888d2a8ebc2663`. This decision is limited to the reviewed data, code and deployment scope. See the [technical decision](docs/CTO_REVIEW.md).
 
 ## Scope

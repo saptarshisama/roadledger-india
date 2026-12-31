@@ -1,5 +1,9 @@
 # Release history
 
+## 1.1.0 · 31 December 2026 UTC
+
+Added a [toll register](docs/phase2/REPORT.md), 20 official NETC matches, a searchable historical copy of 712 TIS station tables, six NHAI fee schedules, 22 Hyderabad interchanges, 33 collection relationships and seven remittance disclosures. Added two historical API collections, a backward-compatible SQLite migration, independent price checks, 24 site summaries and portable viewer checks. Kept all original flat tariff observations unchanged. No new current travel rate or staffing contractor was verified.
+
 ## 1.0.0 · 31 December 2026 UTC
 
 First locally reviewed edition. Packaging on the Windows host used local time on 1 January 2027. Review dates, observation dates and concession terms remain independent.

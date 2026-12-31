@@ -1,5 +1,7 @@
 # RoadLedger · Release report
 
+This is the original 1.0 record. Use the [1.1 release report](docs/phase2/REPORT.md) and [plaza-by-plaza evidence](docs/phase2/PLAZAS.md) for the expanded local edition.
+
 **Approved for local research use** · Edition 1 · 31 December 2026 UTC
 
 [Open RoadLedger](http://127.0.0.1:4173/) · [Run and verify](README.md) · [Quality report](QA_REPORT.md) · [Security assessment](SECURITY_REPORT.md) · [Limitations and roadmap](KNOWN_LIMITATIONS.md)
