@@ -1,5 +1,11 @@
 # RoadLedger architecture
 
+## Version 1.1 additions
+
+[Migration 002](migrations/002_fares.sql) extends edition-scoped storage without changing migration 001. A directory code identifies a station. Schedules keep the source's own class labels and precision. Directional matrices use stop codes and source pages. Older payloads omit the two optional collections. The [API](docs/API.md) projects those omissions into empty lists when an older snapshot is pinned.
+
+The [phase 2 merger](scripts/phase2.mjs) compares reviewed inputs with independent extractions. The [evidence tests](tests/audit/phase2-prices.test.mjs) verify each price and its meaning separately. The [reading list](docs/phase2/PLAZAS.md) is generated from the same catalogue by [a local script](scripts/plazas.mjs). Raw archive HTML and PDFs stay outside the viewer. Release verification includes an [upgrade and rollback rehearsal](docs/phase2/CTO.md) and a [test of the extracted service](tests/portable.mjs). A single-host, read-only application remains the deployment scope.
+
 RoadLedger serves one reviewed collection of project, toll and organisation records at a time. Its atomic release unit is a complete edition of [the catalogue contract](docs/CONTRACT.ts). India-wide context outside that catalogue has its own scope and sources. It is never implicitly joined into package financials.
 
 ## Components and boundaries

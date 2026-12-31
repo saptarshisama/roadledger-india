@@ -24,7 +24,7 @@ test('migrations and import replay are idempotent and preserve exact values and 
   assert.deepEqual(replay, { ...first, created: false })
   const db = openDatabase(dbPath)
   try {
-    assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n, 1)
+    assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n, 2)
     assert.equal(db.prepare('SELECT count(*) AS n FROM snapshots').get().n, 1)
     assert.equal(db.prepare('SELECT count(*) AS n FROM citations').get().n, 6)
     assert.equal(db.prepare('SELECT count(*) AS n FROM records').get().n, 6)

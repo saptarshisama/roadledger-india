@@ -20,12 +20,14 @@ Each collection returns a JSON array in editorial order. Append `/{id}` to a col
 | Collection path | Detail | Exact filters in addition to common parameters |
 | --- | --- | --- |
 | `/api/projects` | Yes | `state`, `highway`, `category`, `model`, `status`, `source`, spatial `bbox` |
-| `/api/plazas` | Yes | `projectId`, `state`, `source`, spatial `bbox` |
+| `/api/plazas` | Yes | `projectId`, `state`, `source`, `netc` (code only), spatial `bbox` |
 | `/api/organizations` | Yes | `kind`, `source` |
 | `/api/sources` | Yes | `publisher`, `status` |
 | `/api/relationships` | No | `subject`, `role`, `organizationId`, `source` |
 | `/api/facts` | No | `subject`, `metric`, `period`, `status`, `source` |
 | `/api/rates` | No | `subject`, `vehicle`, `status`, `source` |
+| `/api/schedules` | Yes | `kind` (archive or notice), `state`, `highway`, `subject` (linked plaza), `source` |
+| `/api/matrices` | Yes | `subject` (project), `source` |
 
 - `q` searches case-insensitive literal substrings of text fields and string-array members in each record. It does not expand linked records. Combine filters with `&` for intersection. Other filters match values exactly, including case. A project may belong to several states. A record matches a source filter when the source ID appears in its evidence list.
 - `bbox=west,south,east,north` takes four signed decimal degree values. Longitude comes first. The box is inclusive, must be ordered, and cannot span the antimeridian. A point on an edge qualifies. A project qualifies when any recorded line segment intersects the box. Coordinates retain their original precision classification. Approximate lines cannot verify a physical alignment.
@@ -39,7 +41,18 @@ curl "http://127.0.0.1:4173/api/snapshots"
 curl "http://127.0.0.1:4173/api/projects?category=National%20highway&limit=5"
 curl "http://127.0.0.1:4173/api/plazas?bbox=72,18,80,27"
 curl "http://127.0.0.1:4173/api/facts?metric=grossToll&snapshot=1"
+curl "http://127.0.0.1:4173/api/plazas?netc=193001"
+curl "http://127.0.0.1:4173/api/schedules?subject=brijghat"
+curl "http://127.0.0.1:4173/api/schedules?kind=archive&state=Karnataka"
+curl "http://127.0.0.1:4173/api/schedules/tis-31"
+curl "http://127.0.0.1:4173/api/matrices/orr-fy24"
+curl "http://127.0.0.1:4173/api/relationships?role=collectionRight"
+curl "http://127.0.0.1:4173/api/facts?metric=contractRemittance"
 ```
+
+The 1.1 additions are optional in a full catalogue. On a retained 1.0 edition, both new lists return empty arrays and missing details return 404. The edition returned by a new installation can have ID 1 even when it contains the new collections. Read the digest before comparing databases.
+
+Match schedule amounts to vehicles at the same index. For a matrix, locate the origin and destination by `stops[].code`, then read `classes[k].amounts[originIndex][destinationIndex]` and the source `page`. Codes 1A and 4A are separate stops. All prices in these collections are historical INR strings. A null denotes an unavailable observation or an excluded same-stop pair. Only dated and eligible entries from `rates` support a flat trip scenario.
 
 The amount in a fact is a nominal decimal string in INR crore. A rate amount is a nominal decimal string in INR per one-way passage. See [the data dictionary](../DATA_DICTIONARY.md) and [financial methodology](../FINANCIAL_METHODOLOGY.md) before comparing or aggregating values.
 

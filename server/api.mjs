@@ -12,14 +12,16 @@ const missing = () => { throw new RequestError(404, 'Record or endpoint not foun
 
 const filters = new Map([
   ['projects', ['state', 'highway', 'model', 'category', 'status', 'bbox', 'source']],
-  ['plazas', ['state', 'projectId', 'bbox', 'source']],
+  ['plazas', ['state', 'projectId', 'bbox', 'source', 'netc']],
   ['organizations', ['kind', 'source']],
   ['sources', ['publisher', 'status']],
   ['relationships', ['subject', 'organizationId', 'role', 'source']],
   ['facts', ['subject', 'metric', 'period', 'status', 'source']],
   ['rates', ['subject', 'vehicle', 'status', 'source']],
+  ['schedules', ['kind', 'state', 'highway', 'subject', 'source']],
+  ['matrices', ['subject', 'source']],
 ])
-const detailTypes = new Set(['projects', 'plazas', 'organizations', 'sources'])
+const detailTypes = new Set(['projects', 'plazas', 'organizations', 'sources', 'schedules', 'matrices'])
 
 function parameters(query, allowed) {
   const params = Object.create(null)
@@ -75,13 +77,14 @@ function intersects(points, [west, south, east, north]) {
   return false
 }
 
-function filtered(rows, { q, bbox, limit, offset, source, state, ...exact }) {
+function filtered(rows, { q, bbox, limit, offset, source, state, netc, ...exact }) {
   const box = bbox ? parseBounds(bbox) : undefined
   const first = offset ? integer(offset, 'offset', 0) : 0
   const count = limit ? integer(limit, 'limit', 1, 1000) : rows.length
   const term = q?.toLowerCase()
   const fields = Object.entries(exact)
   const wanted = rows.filter(row => {
+    if (netc && row.directory?.code !== netc) return false
     if (state && !(row.states ?? [row.state]).includes(state)) return false
     if (source && !row.sources.includes(source)) return false
     if (box && !intersects(row.path ?? [row.point], box)) return false
@@ -140,10 +143,10 @@ export function createApi(db) {
     const { payload, data } = getCatalog(meta)
     if (isCatalog) return { id, payload, sha256 }
     if (slug) {
-      const item = data[collection].find(row => row.id === slug)
+      const item = data[collection]?.find(row => row.id === slug)
       if (!item) missing()
       return { id, data: item }
     }
-    return { id, ...filtered(data[collection], args) }
+    return { id, ...filtered(data[collection] ?? [], args) }
   }
 }

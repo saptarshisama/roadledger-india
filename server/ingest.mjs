@@ -49,12 +49,33 @@ function projectSnapshot(db, snapshot, catalog) {
   })
   rows('plazas', p => insert('plazas', p.id, p.projectId, p.state, ...p.point, p.precision,
     p.location, p.traffic, p.revenueShare))
+  for (const p of catalog.plazas) {
+    const d = p.directory
+    if (d) insert('netc_stations',p.id,d.code,d.name,d.district,d.highway,d.locator,d.source,d.notes)
+  }
   rows('organizations', o => insert('organizations', o.id, o.kind))
   rows('relationships', (r, id) => insert('relationships', id, r.subject, r.role, r.organizationId, r.from, r.to, r.period))
   rows('facts', (f, id) => insert('facts', id, f.subject, f.metric, f.amount, paise(f.amount, 'crore'),
     f.period, f.basis, f.status))
   rows('rates', (r, id) => insert('rates', id, r.subject, r.vehicle, r.amount, paise(r.amount, 'rupee'),
     r.from, r.to, r.status))
+  for (const s of catalog.schedules ?? []) {
+    insert('fee_schedules', s.id, s.kind, s.name, s.state, s.highway, s.subject, s.period, s.from, s.to, s.notes)
+    for (const ref of s.sources) insert('schedule_sources', s.id, ref)
+    s.amounts.forEach((amt, i) => insert('schedule_prices', s.id, s.vehicles[i], amt,
+      amt === null ? null : paise(amt, 'rupee')))
+  }
+  for (const m of catalog.matrices ?? []) {
+    insert('fare_matrices', m.id, m.subject, m.period, m.notes)
+    for (const ref of m.sources) insert('matrix_sources', m.id, ref)
+    for (const s of m.stops) insert('matrix_stops', m.id, s.code, s.name, s.plazaId)
+    for (const item of m.classes) {
+      item.amounts.forEach((row, origin) => row.forEach((amt, dest) => {
+        if (amt !== null) insert('matrix_prices', m.id, m.stops[origin].code, m.stops[dest].code,
+          item.vehicle, item.page, amt, paise(amt, 'rupee'))
+      }))
+    }
+  }
 }
 
 export function ingest(catalog, dbPath = defaultDbPath()) {

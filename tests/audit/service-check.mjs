@@ -37,7 +37,8 @@ try {
   const suffix = '?snapshot=' + history[0].id
   assert.deepEqual(await json('/api/catalog' + suffix), catalog)
   let details = 0
-  for (const group of ['projects', 'plazas', 'organizations', 'sources', 'facts', 'relationships', 'rates']) {
+  const collections = Object.keys(catalog).filter(key => Array.isArray(catalog[key]))
+  for (const group of collections) {
     const path = '/api/' + group
     assert.deepEqual(await json(path + suffix), catalog[group], group)
     for (const row of catalog[group]) {
@@ -46,7 +47,7 @@ try {
       details++
     }
   }
-  console.log('Confirmed all seven lists and detail lookups', details)
+  console.log('Confirmed lists', collections.length, 'and detail lookups', details)
   const html = (await read('/')).toString('utf8')
   const bundles = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map(m => m[1])
   assert.ok(bundles.some(name => name.endsWith('.js')) && bundles.some(name => name.endsWith('.css')))

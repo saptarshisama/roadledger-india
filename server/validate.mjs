@@ -1,11 +1,11 @@
 import { isIP } from 'node:net'
 
-const statuses = ['official', 'audited', 'contract', 'corroborated', 'derived', 'estimated', 'unverified', 'disputed', 'company']
-const roles = ['authority', 'owner', 'operator', 'collector', 'concessionaire', 'contractor', 'maintenance', 'parent', 'lender', 'beneficiary', 'investor', 'trust']
+const statuses = ['official', 'audited', 'contract', 'corroborated', 'derived', 'estimated', 'unverified', 'disputed', 'company', 'archived']
+const roles = ['authority', 'owner', 'operator', 'collector', 'concessionaire', 'contractor', 'maintenance', 'parent', 'lender', 'beneficiary', 'investor', 'trust', 'collectionRight', 'collectionAgency', 'tollSystems', 'boothVendor']
 const metrics = [
   'projectCost', 'approvedCost', 'awardCost', 'revisedCost', 'actualExpenditure', 'constructionCost', 'landCost',
   'publicContribution', 'privateContribution', 'grant', 'debt', 'equity', 'grossToll', 'annuity',
-  'maintenance', 'premium', 'revenueShare', 'tollRevenue', 'concessionFee',
+  'maintenance', 'premium', 'revenueShare', 'tollRevenue', 'concessionFee', 'contractRemittance',
 ]
 const categories = ['National highway', 'Expressway', 'State highway', 'Other']
 const precisions = ['verified', 'approximate']
@@ -108,7 +108,9 @@ function checkClaim(map, key, value, row, label) {
 }
 
 export function validate(catalog) {
-  objectShape(catalog, 'catalog', ['asOf', ...arrays], [], arrays)
+  const extra = ['schedules', 'matrices']
+  objectShape(catalog, 'catalog', ['asOf', ...arrays], extra, [...arrays, ...extra])
+  for (const key of extra) if (key in catalog) check(Array.isArray(catalog[key]), key + ' must be an array')
   isoDate(catalog.asOf, 'asOf')
   for (const key of arrays) check(Array.isArray(catalog[key]), key + ' must be an array')
   check(catalog.projects.length && catalog.sources.length, 'At least one project and one source are required')
@@ -185,7 +187,14 @@ export function validate(catalog) {
 
   catalog.plazas.forEach((row, i) => {
     const label = 'plazas[' + i + ']'
-    evidence(row, label, ['id', 'name', 'projectId', 'state', 'point', 'precision', 'location'], ['traffic', 'revenueShare'], ['point'])
+    evidence(row, label, ['id', 'name', 'projectId', 'state', 'point', 'precision', 'location'], ['traffic', 'revenueShare','directory'], ['point','directory'])
+    if ('directory' in row) {
+      const d=row.directory
+      objectShape(d,label+'.directory',['code','name','highway','district','locator','source'],['notes'])
+      check(/^\d{5,6}$/.test(d.code), label+' invalid NETC code')
+      unique(claimKey('netc',d.code),label)
+      check(row.sources.includes(d.source) && catalog.sources.some(s=>s.id===d.source&&s.status==='official'),label+' lacks official directory evidence')
+    }
     check(byProject.has(row.projectId), label + ' has unknown project ' + row.projectId)
     check(byProject.get(row.projectId).states.includes(row.state), label + '.state is absent from project.states')
     unique(claimKey('plaza', row.projectId, row.name, row.location), label)
@@ -201,10 +210,26 @@ export function validate(catalog) {
     organizations.add(row.id)
   })
 
+  const sourceById = new Map(catalog.sources.map(s => [s.id, s]))
+  // A government-hosted historic annex or an entry/exit table cannot by itself
+  // support a flat fare, a new collection award or a remittance.
+  const referenceOnly = new Set([...(catalog.schedules || []), ...(catalog.matrices || [])]
+    .flatMap(row => row?.sources ?? []))
+  for (const plaza of catalog.plazas) if (plaza.directory) referenceOnly.add(plaza.directory.source)
+  function supported(row, allowed, label) {
+    check(row.sources.some(id => !referenceOnly.has(id) && allowed.includes(sourceById.get(id).status)),
+      label + ' requires applicable evidence beyond a fee archive, directory or historical schedule')
+  }
+
   catalog.relationships.forEach((row, i) => {
     const label = 'relationships[' + i + ']'
     evidence(row, label, ['subject', 'role', 'organizationId'], ['from', 'to', 'period'])
     choice(row.role, roles, label + '.role')
+    if (['collectionRight', 'collectionAgency', 'tollSystems', 'boothVendor', 'collector'].includes(row.role)) {
+      check(byProject.has(row.subject) || plazas.has(row.subject), label + ' requires a project or plaza')
+      check(row.period && row.notes, label + ' requires a period and the scope of responsibility')
+      supported(row, ['contract','official','audited','company','corroborated'], label)
+    }
     check(organizations.has(row.organizationId), label + ' has unknown organization ' + row.organizationId)
     check(row.subject !== row.organizationId, label + ' cannot be self-referential')
     dateRange(row.from, row.to, label)
@@ -215,6 +240,11 @@ export function validate(catalog) {
     const label = 'facts[' + i + ']'
     evidence(row, label, ['subject', 'metric', 'amount', 'period', 'basis', 'status'])
     choice(row.metric, metrics, label + '.metric')
+    if (row.metric === 'contractRemittance') {
+      check(['company','contract'].includes(row.status) && row.notes && (byProject.has(row.subject) || plazas.has(row.subject)),
+        label + ' must explain the contractual remittance and its scope')
+      supported(row, ['contract','official','audited','company','corroborated'], label)
+    }
     verifyStatus(row, label)
     const key = claimKey('fact', row.subject, row.metric, row.period, row.basis)
     checkClaim(claims, key, paise(row.amount, 'crore', label + '.amount').toString(), row, label)
@@ -226,6 +256,10 @@ export function validate(catalog) {
     evidence(row, label, ['subject', 'vehicle', 'amount', 'from', 'status'], ['to'])
     check(plazas.has(row.subject), label + ' must reference a plaza')
     verifyStatus(row, label)
+    if (row.status === 'official') supported(row, ['official'], label)
+    else if (['contract','audited','company','corroborated','derived'].includes(row.status)) {
+      supported(row, ['contract','official','audited','company','corroborated','derived'], label)
+    }
     dateRange(row.from, row.to, label)
     const key = claimKey('rate', row.subject, row.vehicle, row.from)
     const amount = paise(row.amount, 'rupee', label + '.amount').toString()
@@ -246,6 +280,64 @@ export function validate(catalog) {
         'Overlapping tariff windows at ' + row.subject + ' for ' + row.vehicle + '. Check classes or explain both disputes.')
       if (row.to && row.to > latestEnd) latestEnd = row.to
       if (!disputed && row.to && row.to > undisputedEnd) undisputedEnd = row.to
+    }
+  }
+
+  const plazaById = new Map(catalog.plazas.map(p => [p.id, p]))
+  function price(value, label) {
+    if (value !== null) check(paise(value, 'rupee', label) > 0n, label + ' requires a positive fare or null')
+  }
+  function document(row, label, fields, optional, structured) {
+    objectShape(row, label, ['id', 'period', 'sources', ...fields], ['notes', ...optional], ['sources', ...structured])
+    register(row.id, label)
+    stringList(row.sources, label + '.sources')
+    for (const id of row.sources) {
+      const s = sourceById.get(id)
+      check(s, label + ' has unknown source ' + id)
+      check(s.status === (row.kind === 'archive' ? 'archived' : 'official'), label + ' requires a matching source status')
+    }
+  }
+  for (const [i, row] of (catalog.schedules || []).entries()) {
+    const label = 'schedules[' + i + ']'
+    document(row, label, ['kind', 'name', 'highway', 'state', 'vehicles', 'amounts'],
+      ['subject', 'from', 'to'], ['vehicles', 'amounts'])
+    choice(row.kind, ['archive','notice'], label + '.kind')
+    if (row.subject) check(plazaById.get(row.subject)?.state === row.state, label + ' has an inconsistent plaza link')
+    if (row.kind === 'archive') check(row.from, label + ' requires the archived effective date')
+    else check(row.subject && row.notes, label + ' needs the historical scope and a plaza reference')
+    dateRange(row.from, row.to, label)
+    check(!row.to || row.from, label + ' has an end without a start')
+    check(!row.from || row.from <= catalog.asOf, label + ' cannot be a future archive')
+    stringList(row.vehicles, label + '.vehicles')
+    check(Array.isArray(row.amounts) && row.amounts.length === row.vehicles.length, label + ' mismatched fare columns')
+    row.amounts.forEach(v => price(v, label))
+    unique(claimKey('sheet', row.kind, row.name, row.highway, row.state, row.subject, row.period, row.from, row.sources[0], row.kind === 'archive' ? row.id : ''), label)
+  }
+  for (const [i, row] of (catalog.matrices || []).entries()) {
+    const label = 'matrices[' + i + ']'
+    document(row, label, ['subject','stops','classes'], [], ['stops','classes'])
+    check(byProject.has(row.subject), label + ' requires a project')
+    unique(claimKey('matrix', row.subject, row.period), label)
+    check(Array.isArray(row.stops) && row.stops.length >= 2, label + ' requires two or more interchanges')
+    check(Array.isArray(row.classes) && row.classes.length > 0, label + ' is missing vehicle classes')
+    for (const stop of row.stops) {
+      objectShape(stop, label + ' interchange', ['code','name'], ['plazaId'])
+      unique(claimKey('stop',row.id,stop.code), label)
+      if (stop.plazaId) {
+        check(plazaById.get(stop.plazaId)?.projectId === row.subject, label + ' cross-project stop')
+        unique(claimKey('stop-plaza',row.id,stop.plazaId), label)
+      }
+    }
+    for (const item of row.classes) {
+      objectShape(item, label + ' class', ['vehicle','page','amounts'], [], ['page','amounts'])
+      check(Number.isSafeInteger(item.page) && item.page > 0, label + ' invalid page')
+      unique(claimKey('vehicle',row.id,item.vehicle), label)
+      check(Array.isArray(item.amounts) && item.amounts.length === row.stops.length, label + ' wrong row count')
+      for (const [j, cells] of item.amounts.entries()) {
+        check(Array.isArray(cells) && cells.length === row.stops.length, label + ' wrong column count')
+        check(cells[j] === null, label + ' must exclude same-stop travel')
+        cells.forEach(v => price(v, label))
+      }
     }
   }
 }

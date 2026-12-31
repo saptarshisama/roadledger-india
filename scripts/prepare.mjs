@@ -2,6 +2,7 @@ import { readFileSync, existsSync, writeFileSync, renameSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validate } from '../server/validate.mjs'
+import { addPhase2 } from './phase2.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (name) =>
@@ -36,6 +37,7 @@ const featured = [
 ]
 const priority = (p) => (featured.includes(p.id) ? featured.indexOf(p.id) : featured.length)
 catalog.projects.sort((a, b) => priority(a) - priority(b))
+addPhase2(catalog)
 validate(catalog)
 const data = JSON.stringify(catalog, null, 2) + '\n'
 const output = join(root, 'data', 'catalog.json')

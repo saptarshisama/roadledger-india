@@ -1,5 +1,11 @@
 # Architecture decisions
 
+## 9. Separate historical schedules and concession functions
+
+Approved in [the 1.1 review](docs/phase2/CTO.md). A historical schedule can cover a previous alignment, a financial year with unknown enforcement dates, or a pair of interchanges. Mixing these records with flat plaza tariffs would let old or route-dependent values appear to be payable today. Give them separate collections and database projections. Require qualifying evidence for official tariffs. Resolve every identity link by locality and section. The 2022 TIS archive, NETC directory, map references and HMDA codes use different identifiers.
+
+Model contracts, toll systems, agencies and staffing with separate dated relationships. Keep each remittance at its disclosed scope. This preserves route-level obligations when users move between individual plazas. Recheck each new source family with a second extraction and manual review before release.
+
 ## 1. Local single origin, December 2026
 
 Accepted at G1. A small static React/TypeScript application built by Vite talks to the same Node origin that serves the built assets. There are no third-party scripts, map requests, telemetry or accounts. The development server is a local convenience. No public launch is part of this work.

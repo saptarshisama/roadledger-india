@@ -11,6 +11,7 @@ export type Status =
   | 'unverified'
   | 'disputed'
   | 'company'
+  | 'archived'
 export interface Evidence {
   sources: string[]
   notes?: string
@@ -51,6 +52,15 @@ export interface Project extends Evidence {
   revenueShare?: string
 }
 export interface Plaza extends Evidence {
+  directory?: {
+    code: string
+    name: string
+    district: string
+    highway: string
+    locator: string
+    source: string
+    notes?: string
+  }
   id: string
   name: string
   projectId: string
@@ -73,6 +83,10 @@ export interface Relationship extends Evidence {
     | 'owner'
     | 'operator'
     | 'collector'
+    | 'collectionRight'
+    | 'collectionAgency'
+    | 'tollSystems'
+    | 'boothVendor'
     | 'concessionaire'
     | 'contractor'
     | 'maintenance'
@@ -108,6 +122,7 @@ export type Metric =
   | 'revenueShare'
   | 'tollRevenue'
   | 'concessionFee'
+  | 'contractRemittance'
 export interface Fact extends Evidence {
   subject: string
   metric: Metric
@@ -125,6 +140,27 @@ export interface Rate extends Evidence {
   status: Status
 }
 // rate is one-way, plain car class use 'Car' or 'Car / Jeep / Van'. Other qualifications in notes.
+// Archive sheets preserve the source's vehicle columns. Null is unavailable, never zero.
+export interface FeeSheet extends Evidence {
+  id: string
+  kind: 'archive' | 'notice'
+  name: string
+  highway: string
+  state: string
+  subject?: string
+  period: string
+  from?: string
+  to?: string
+  vehicles: string[]
+  amounts: (string | null)[]
+}
+export interface FeeMatrix extends Evidence {
+  id: string
+  subject: string
+  period: string
+  stops: { code: string; name: string; plazaId?: string }[]
+  classes: { vehicle: string; page: number; amounts: (string | null)[][] }[]
+}
 export interface Catalog {
   asOf: string
   projects: Project[]
@@ -134,4 +170,7 @@ export interface Catalog {
   facts: Fact[]
   rates: Rate[]
   sources: Source[]
+  // Absent in editions before v1.1.
+  schedules?: FeeSheet[]
+  matrices?: FeeMatrix[]
 }
