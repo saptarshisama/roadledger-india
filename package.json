@@ -1,0 +1,34 @@
+{
+  "name": "roadledger-india",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "ingest": "node --experimental-sqlite server/ingest.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --experimental-sqlite server/index.mjs",
+    "setup": "npm run ingest && npm run build",
+    "test": "node --experimental-sqlite --test tests/backend/*.test.mjs tests/audit/*.test.mjs tests/ui/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "lucide-react": "1.98.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "1.66.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "pngjs": "7.0.0",
+    "typescript": "~5.9.3",
+    "vite": "6.4.6"
+  }
+}
