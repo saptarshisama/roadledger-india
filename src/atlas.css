@@ -1,0 +1,541 @@
+.map-slot {
+  flex: 1;
+  min-width: 0;
+}
+.atlas {
+  position: relative;
+  overflow: hidden;
+  background: #c9e5f3;
+  isolation: isolate;
+  outline-offset: -4px !important;
+}
+.map-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.map-canvas:active {
+  cursor: grabbing;
+}
+.map-error {
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+}
+.defs {
+  width: 0;
+  height: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.basemap {
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.basemap path[class],
+.segment path,
+.swatch-border,
+.swatch-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.basemap .rivers {
+  stroke: #a6d3ed;
+  stroke-width: 1.2;
+}
+.basemap .minor {
+  stroke: #c5cbd0;
+  stroke-width: 0.88;
+}
+.basemap .casing {
+  stroke: #fff;
+  stroke-width: 4.7;
+}
+.basemap .major {
+  stroke: #3478e5;
+  stroke-width: 2.55;
+}
+.basemap .express {
+  stroke: #009b80;
+  stroke-width: 3.1;
+}
+.basemap .state {
+  stroke: #9783b8;
+  stroke-width: 1.9;
+}
+.basemap .construction {
+  stroke: #a33176;
+  stroke-width: 2.8;
+  stroke-dasharray: 5 4;
+}
+.mini-map {
+  width: clamp(78px, 6.5vw, 100px);
+  aspect-ratio: 1.29;
+  flex: none;
+  display: block;
+  background: #cbe4f5;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #dce3e9;
+}
+.mini-map.big {
+  width: 100%;
+  aspect-ratio: 1.85;
+  border-radius: 10px;
+}
+.swatch-border {
+  stroke: white;
+  stroke-width: 6;
+}
+.swatch-path {
+  stroke: #184dd2;
+  stroke-width: 3;
+}
+.big .swatch-border {
+  stroke-width: 8;
+}
+.big .swatch-path {
+  stroke-width: 4;
+}
+.segment,
+.road-point,
+.toll-point,
+.archive circle {
+  cursor: pointer;
+}
+.segment .edge {
+  stroke: #fff;
+  stroke-width: 8.5;
+}
+.segment .core {
+  stroke: #233e97;
+  stroke-width: 5;
+}
+.segment .hit {
+  stroke: transparent;
+  stroke-width: 20;
+}
+.segment.chosen .core {
+  stroke: #1234c3;
+  stroke-width: 7;
+}
+.segment.chosen .edge {
+  stroke: #91bfff;
+  stroke-width: 16;
+}
+.road-point .dot {
+  fill: #1b419c;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.road-point .aura {
+  fill: #18459c25;
+}
+.road-point.is-active .aura {
+  fill: #1454e648;
+}
+.toll-point .halo {
+  fill: #f3781926;
+}
+.toll-point circle + circle {
+  fill: #f26920;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.toll-point.approximate circle + circle {
+  fill: #fff;
+  stroke: #f06920;
+  stroke-width: 3;
+}
+.toll-point.is-active .halo {
+  fill: #ef680f6b;
+}
+.archive circle {
+  fill: #703bb0;
+  stroke: white;
+  stroke-width: 1;
+}
+.places,
+.shield {
+  pointer-events: none;
+}
+.places text {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-opacity: 0.96;
+  stroke-linejoin: round;
+  fill: #384354;
+  font-weight: 560;
+  font-size: 12px;
+  letter-spacing: -0.23px;
+}
+.places .capital text {
+  font-weight: 640;
+  font-size: 13px;
+  fill: #243044;
+}
+.places circle {
+  fill: #495569;
+  stroke: #fff;
+  stroke-width: 1.4px;
+}
+.places .country text,
+.places .region text,
+.places .nation text {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  fill: #596967;
+  font-weight: 620;
+  stroke-width: 2.5;
+  stroke-opacity: 0.92;
+}
+.places .nation text {
+  font-size: 17px;
+  letter-spacing: 5px;
+  fill: #5f6a63;
+}
+.places .region text {
+  fill: #5f6a63;
+  font-size: 9.5px;
+}
+.places .water text {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  fill: #30617a;
+  stroke: none;
+  letter-spacing: 1.3px;
+  font-weight: 400;
+}
+.shield rect {
+  fill: #f9fcff;
+  stroke: #5283d3;
+  stroke-width: 1.25;
+}
+.shield text {
+  font-size: 9px;
+  fill: #2355ad;
+  font-weight: 720;
+  letter-spacing: -0.22px;
+}
+.map-top,
+.map-tools,
+.legend,
+.layers,
+.popover,
+.scale,
+.credits {
+  position: absolute;
+  z-index: 1;
+}
+.floating {
+  background: #fff;
+  box-shadow:
+    0 2px 6px #25426814,
+    0 1px 2px #15233711;
+  border: 1px solid #182b4921;
+  border-radius: 9px;
+}
+.map-top {
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 9px;
+}
+.layer-btn,
+.map-top .icon,
+.map-tools .icon {
+  height: 40px;
+}
+.layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  padding: 0 13px;
+  font-weight: 595;
+}
+.layer-btn:hover,
+.map-top button:hover,
+.map-tools button:hover {
+  background-color: #f6f9ff;
+  color: var(--blue);
+}
+.map-top .icon,
+.map-tools .icon {
+  width: 40px;
+}
+.map-tools {
+  bottom: 54px;
+  right: 20px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.map-tools .floating:not(button) {
+  display: grid;
+}
+.map-tools .floating .icon + .icon {
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+}
+.layers {
+  right: 20px;
+  top: 70px;
+  width: 255px;
+  padding: 12px 16px 17px;
+  display: grid;
+  gap: 7px;
+  z-index: 3;
+  max-height: calc(100% - 85px);
+  overflow: auto;
+}
+.layers label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.layers input {
+  accent-color: var(--blue);
+  height: 16px;
+  width: 16px;
+  margin: 4px 0;
+}
+.layers small {
+  margin: 8px 0;
+}
+.legend {
+  bottom: 28px;
+  left: 21px;
+  min-width: 166px;
+  padding: 14px 16px;
+  z-index: 1;
+}
+.legend button {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.legend button[aria-expanded='false'] svg {
+  transform: rotate(180deg);
+}
+.keys {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.keys span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #455469;
+  font-size: 12px;
+  font-weight: 490;
+}
+.key {
+  display: inline-block;
+  border-radius: 8px;
+  width: 22px;
+  height: 3px;
+  background: #3478e5;
+}
+.key.expressway {
+  background: #009b80;
+}
+.key.state {
+  background: #9783b8;
+}
+.key.build {
+  background: none;
+  border-top: 3px dashed #a33176;
+}
+.key.toll,
+.key.old,
+.key.project {
+  height: 11px;
+  width: 11px;
+  background: white;
+  border-radius: 50%;
+  border: 3px solid #f06920;
+  margin: 0 5.5px;
+}
+.key.old {
+  background: #703bb0;
+  border: 1px solid white;
+}
+.key.project {
+  background: #233e97;
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 2px #2f44892e;
+}
+.scale {
+  bottom: 27px;
+  right: 21px;
+  color: #344b60;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 610;
+  text-align: center;
+  border: solid #516777;
+  border-width: 0 1px 2px;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  text-shadow: 0 0 3px white;
+}
+.credits {
+  color: #49617a;
+  bottom: 0;
+  right: 0;
+  background: #ffffffdb;
+  font-size: 10px;
+  padding: 3px 7px;
+}
+.credits:hover {
+  text-decoration: underline;
+}
+.popover {
+  display: grid;
+  gap: 6px;
+  padding: 13px 16px;
+  width: 237px;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 4px 18px #1029572b;
+}
+.popover strong {
+  letter-spacing: -0.25px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.popover small {
+  font-size: 11px;
+  padding-right: 15px;
+}
+.popover a {
+  justify-self: start;
+  font-size: 12px;
+}
+.popover:not(.pinned) a {
+  display: none;
+}
+.popover:not(.pinned) {
+  transform: translateY(30px);
+}
+.popover.pinned {
+  pointer-events: auto;
+}
+.popover .icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+}
+@media (max-height: 725px), (max-width: 1024px) {
+  .legend {
+    min-width: 145px;
+    padding: 12px;
+  }
+  .keys {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .keys span {
+    font-size: 11px;
+  }
+  .places .city text {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  .map-top .expand {
+    display: none;
+  }
+  .map-tools,
+  .map-top {
+    right: 13px;
+  }
+  .map-top {
+    top: 14px;
+  }
+  .map-tools {
+    bottom: 62px;
+  }
+  .legend {
+    left: 10px;
+    bottom: 85px;
+    min-width: 115px;
+    padding: 9px 11px;
+  }
+  .keys {
+    gap: 6px;
+  }
+  .keys span {
+    font-size: 10px;
+  }
+  .places .country text {
+    font-size: 8px;
+  }
+  .places .water text {
+    font-size: 14px;
+  }
+  .places .nation text {
+    font-size: 13px;
+  }
+  .places .city text {
+    font-size: 10px;
+  }
+  .places .capital text {
+    font-size: 11px;
+  }
+  .mini-map {
+    width: 84px;
+  }
+}
+@media (max-width: 740px) and (min-height: 680px) {
+  .explorer:not(.map-view) .map-slot :is(.legend, .map-tools, .scale, .credits, .map-top, .layers) {
+    display: none;
+  }
+  .explorer:not(.map-view) .places :is(.city:not(.capital), .nation, .region) {
+    display: none;
+  }
+  .explorer:not(.map-view) .places .capital text {
+    font-size: 9px;
+  }
+  .explorer:not(.map-view) .places .country text {
+    font-size: 7.5px;
+  }
+  .explorer:not(.map-view) .places .water text {
+    font-size: 12px;
+  }
+  .explorer:not(.map-view) .basemap .minor {
+    stroke-width: 0.6;
+  }
+  .explorer:not(.map-view) .basemap .major {
+    stroke-width: 1.7;
+  }
+  .explorer:not(.map-view) .basemap .express {
+    stroke-width: 1.9;
+  }
+  .explorer:not(.map-view) .toll-point circle + circle {
+    r: 3.5px;
+    stroke-width: 2;
+  }
+  .explorer:not(.map-view) .road-point .dot {
+    r: 3px;
+    stroke-width: 1;
+  }
+}
