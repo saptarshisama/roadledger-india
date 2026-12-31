@@ -30,7 +30,15 @@ Four Chennai plazas have 48 official rate records across six vehicle categories 
 
 The [public fund traffic studies](https://nsearchives.nseindia.com/corporate/IRBINVIT_29102026150139_ValuationReportIRBInvITFundSd.pdf#page=461) and [private trust traffic studies](https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/11/IRBIT_03112026211437_ValReport_-_Sept_2026_-_IRB_Infrastructure_Trust-sd.pdf#page=241) supply 114 estimates and 12 disputed values for FY 2026–27. Their dates represent a modelling period. They cannot establish the fee payable on a given day. Matching bus and truck rates share a category. [Table 7-3 for Dankuni](https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/11/IRBIT_03112026211437_ValReport_-_Sept_2026_-_IRB_Infrastructure_Trust-sd.pdf#page=475) prints two rows for the same year. Both sets are preserved and neither is selected as a fare. Daily traffic averages and monthly payment counts measure different things.
 
+### Parliamentary series outside the project catalogue
+
+The separate [regional series](public/series.json) contains 24 jurisdictions by five fiscal years, FY 2021–22 through FY 2025–26. The director transcribed the rows and the independent auditor compared all 120 cells and printed summaries against [Rajya Sabha 1219, Annexure B, physical pp. 4–5](https://sansad.in/getFile/annex/271/AU1219_prheFA.pdf?source=pqars#page=4). The annexure omits the unit. The viewer marks ₹ crore as an inference from four overlapping totals in [Lok Sabha 3159, p. 2](https://sansad.in/getFile/loksabhaquestions/annex/186/AU3159_OcAAK8.pdf?source=pqals#page=2). Printed totals take precedence over recomputing an aggregate from rounded regional cells. Pass revenue appears separately in the final year. No amount is assigned to a state without evidence.
+
+The excluded FY 2018–19 has different totals in that Lok Sabha reply and [the ministry's year-end review, section 7](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209837&lang=2&reg=48). The interface preserves both values. For reconciliation rules see [the methodology](FINANCIAL_METHODOLOGY.md). Neither these tables nor the historical GIS layer enlarges the reviewed project sample.
+
 ### Location evidence and attribution
+
+The [map reproduction guide](docs/CARTOGRAPHY.md) identifies all background layers, geographic scope, preprocessing and attribution. The 673 historical locations are an optional research index and can include the same facilities as the project catalogue.
 
 All project paths and 25 plaza markers are approximate. Published corridor descriptions, traffic studies, road numbers, chainages and localities were matched manually. The core paths use rounded, linked place coordinates from [GeoNames](https://www.geonames.org/), © GeoNames, [India gazetteer](https://download.geonames.org/export/dump/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coordinates are stored as longitude, latitude. Supplemental traces and their sources are listed in [the public roads note](docs/public-research.md). The geometry serves orientation only.
 
