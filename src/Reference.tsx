@@ -22,6 +22,7 @@ import {
 import { costPerKm, firstCost, eligible } from './finance.mjs'
 import { ministry } from './Flow'
 import { Bars } from './Records'
+import { crossEvidence } from './Tolls'
 
 const reviewUrl = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209837&lang=2&reg=48'
 const rules = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1606078&lang=2&reg=48'
@@ -284,6 +285,7 @@ export function Coverage() {
   const [state, choose] = useState('')
   const projects = d.projects.filter((r) => !state || r.states.includes(state))
   const sites = d.plazas.filter((t) => !state || t.state === state)
+  const feeEvidence = sites.map((t) => crossEvidence(d, t))
   const ids = [...projects, ...sites].map((p) => p.id)
   const linked = unique(d.relationships.filter((l) => ids.includes(l.subject)).map((l) => l.organizationId))
   const entities = state ? d.organizations.filter((o) => linked.includes(o.id)) : d.organizations
@@ -383,11 +385,26 @@ export function Coverage() {
               rows={[
                 ['Verified position', unit(sites.filter((t) => t.precision === 'verified').length, 'plaza')],
                 [
-                  'Reported rates, any date',
+                  'Official flat rates, any date',
                   unit(
                     sites.filter((t) => d.rates.some((r) => r.subject === t.id && eligible(r.status))).length,
                     'plaza',
                   ),
+                ],
+                [
+                  'Official schedule in date at review',
+                  unit(feeEvidence.filter((r) => r.active).length, 'plaza'),
+                ],
+                [
+                  'Historic NHAI documents',
+                  unit(feeEvidence.filter((r) => r.notices.length).length, 'plaza'),
+                ],
+                ['Historic entry and exit matrix', unit(feeEvidence.filter((r) => r.matrix).length, 'plaza')],
+                ['Linked NHAI archive records', unit(feeEvidence.filter((r) => r.archived).length, 'plaza')],
+                ['Collection right or authority', unit(feeEvidence.filter((r) => r.right).length, 'plaza')],
+                [
+                  'Historical agency appointments',
+                  unit(feeEvidence.filter((r) => r.agency.length).length, 'plaza'),
                 ],
                 [
                   'Estimated or disputed rates',
@@ -410,6 +427,16 @@ export function Coverage() {
                 ],
               ]}
             />
+          </section>
+          <section className="panel">
+            <h2>Toll evidence</h2>
+            <p>
+              Fee categories overlap. Historical sheets and project rights cannot establish a current fare or
+              booth contractor. The national archive has separate coverage.
+            </p>
+            <a href="#/tolls" className="action">
+              Open the toll register <ExternalLink size={14} />
+            </a>
           </section>
           <section className="panel">
             <h2>Organisations</h2>

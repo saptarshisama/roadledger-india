@@ -21,6 +21,7 @@ import {
   route,
   states,
   normalize,
+  netcNumber,
   unique,
   Modal,
   Select,
@@ -49,6 +50,7 @@ type Filters = typeof blank
 const isCar = (vehicle: string) => /\bcar\b/i.test(vehicle)
 export function filterRecords(d: AppData, f: Filters, query: string) {
   const q = normalize(query)
+  const code = netcNumber(query)
   const matches = (parts: (string | undefined)[]) =>
     !query.trim() || (q.length > 0 && parts.some((p) => p && normalize(p).includes(q)))
   const orgName = (id: string) => d.organizations.find((o) => o.id === id)?.name
@@ -109,7 +111,15 @@ export function filterRecords(d: AppData, f: Filters, query: string) {
       case 'revenue':
         return disclosures.some((a) => a.metric === 'grossToll' || a.metric === 'tollRevenue')
       case 'tariffs':
-        return sites.some((p) => rates(p).some((t) => eligible(t.status)))
+        return (
+          sites.some((p) => rates(p).some((t) => eligible(t.status))) ||
+          !!d.matrices?.some((m) => m.subject === r.id) ||
+          !!d.schedules?.some((s) => s.kind === 'notice' && sites.some((p) => p.id === s.subject))
+        )
+      case 'rights':
+        return linked(r).some((link) => link.role === 'collectionRight' || link.role === 'collector')
+      case 'agency':
+        return linked(r).some((link) => link.role === 'collectionAgency')
       case 'dates':
         return Boolean(r.concessionEnd)
       case 'verified':
@@ -118,7 +128,18 @@ export function filterRecords(d: AppData, f: Filters, query: string) {
         return true
     }
   })
-  const plazaMatch = (p: Plaza) => matches([p.name, p.id, p.location, p.state])
+  const plazaMatch = (p: Plaza) =>
+    code
+      ? p.directory?.code === code
+      : matches([
+          p.name,
+          p.id,
+          p.location,
+          p.state,
+          p.directory?.code ?? '',
+          p.directory?.name ?? '',
+          p.directory?.district ?? '',
+        ])
   const roads = candidates.filter(
     (r) =>
       projectMatch(r) ||
@@ -126,7 +147,11 @@ export function filterRecords(d: AppData, f: Filters, query: string) {
       matches(linked(r).map((a) => orgName(a.organizationId))),
   )
   const plazas = d.plazas.filter(
-    (p) => roads.some((r) => r.id === p.projectId) && priceMatches(p) && (!f.state || p.state === f.state),
+    (p) =>
+      roads.some((r) => r.id === p.projectId) &&
+      (!code || p.directory?.code === code) &&
+      priceMatches(p) &&
+      (!f.state || p.state === f.state),
   )
   const orgs = d.organizations.filter((o) => {
     const relevant = candidates.filter((r) => linked(r).some((a) => a.organizationId === o.id))
@@ -174,7 +199,9 @@ function FilterPanel({
         ['cost', 'Cost reported'],
         ['revenue', 'Toll collections'],
         ['finance', 'Financing'],
-        ['tariffs', 'Reported tariffs'],
+        ['tariffs', 'Authority schedule, any date'],
+        ['rights', 'Documented collection right'],
+        ['agency', 'Named historical agency'],
         ['dates', 'Scheduled expiry'],
         ['verified', 'Verified plaza coordinates'],
       ],
@@ -314,6 +341,10 @@ export default function Explorer({ target }: { target: string }) {
     setFocus('')
     if (!text.trim() || archiveMode) return
     const r = filterRecords(d, f, text)
+    if (netcNumber(text) && r.plazas.length) {
+      changeTab('Toll plazas')
+      return
+    }
     const direct = (item: { name: string; id: string }) =>
       [item.name, item.id].some((s) => normalize(s).includes(normalize(text)))
     if (r.orgs.some(direct) && !r.roads.some(direct) && !r.plazas.some(direct)) changeTab('Companies')
@@ -477,6 +508,11 @@ export default function Explorer({ target }: { target: string }) {
                 <small>Historical GIS records only. Status, rates and agency details are unverified.</small>
               )}
               {historicSwitch}
+              {!!d.schedules?.length && (
+                <a href="#/tolls" className="text-btn">
+                  Fees and contracts
+                </a>
+              )}
             </div>
           )}
           {rows.slice(0, limit).map((r) => {

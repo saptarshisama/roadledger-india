@@ -5,6 +5,7 @@ import {
   route,
   date,
   useData,
+  collectionTerms,
   Select,
   FactRow,
   Cite,
@@ -41,7 +42,7 @@ function Parties({ road, role }: { road: Project; role: Relationship['role'] }) 
   )
 }
 const inputs = ['equity', 'privateContribution', 'debt', 'grant', 'publicContribution']
-const transfers = ['revenueShare', 'premium', 'annuity', 'maintenance', 'concessionFee']
+const transfers = ['revenueShare', 'premium', 'annuity', 'maintenance', 'concessionFee', 'contractRemittance']
 function Sankey({ parts, cost }: { parts: Fact[]; cost: Fact }) {
   const [selected, select] = useState(0)
   const a = (Number(parts[0].amount) / Number(cost.amount)) * 150
@@ -191,14 +192,15 @@ function Construction({ road: p, facts }: { road: Project; facts: Fact[] }) {
     </div>
   )
 }
-function Receipts({ road: p, facts }: { road: Project; facts: Fact[] }) {
+function Receipts({ road: p }: { road: Project }) {
   const d = useData()
   const [chosen, pick] = useState(p.id)
   const sites = d.plazas.filter((t) => t.projectId === p.id)
   const receipts = d.facts.filter(
     (f) => f.subject === chosen && ['grossToll', 'tollRevenue'].includes(f.metric),
   )
-  const remitted = facts.filter((f) => transfers.includes(f.metric))
+  const remitted = d.facts.filter((f) => f.subject === chosen && transfers.includes(f.metric))
+  const right = d.relationships.some((r) => r.subject === p.id && r.role === 'collectionRight')
   const annual = receipts
     .filter((f) => f.metric === 'grossToll' && /^FY \d{4}-\d{2}$/.test(f.period) && eligible(f.status))
     .sort((a, b) => a.period.localeCompare(b.period))
@@ -215,8 +217,8 @@ function Receipts({ road: p, facts }: { road: Project; facts: Fact[] }) {
           <ArrowRight />
           <div>
             <Banknote />
-            <span>Named collection agency</span>
-            <Parties road={p} role="collector" />
+            <span>{right ? 'Collection right' : 'Named collection agency'}</span>
+            <Parties road={p} role={right ? 'collectionRight' : 'collector'} />
           </div>
           <ArrowRight />
           <div>
@@ -255,7 +257,7 @@ function Receipts({ road: p, facts }: { road: Project; facts: Fact[] }) {
         </section>
         <section className="panel">
           <h2>What happens next?</h2>
-          <p>{p.revenueShare || missing}</p>
+          <p>{collectionTerms(p.revenueShare) || missing}</p>
           <Cite ids={p.sources} />
           {remitted.map((f, i) => (
             <FactRow key={i} fact={f} />
@@ -346,13 +348,13 @@ function Taxpayer({ road: p, facts }: { road: Project; facts: Fact[] }) {
             </p>
           ) : (
             <p>
-              This national highway rule does not establish the fee on a state road. Check the relevant state
-              notification and individual agreement.
+              Check the state notification and the individual agreement to establish which fees apply on this
+              road.
             </p>
           )}
           <h3>Who benefits, and does government get a share?</h3>
           <Parties road={p} role="beneficiary" />
-          <p>{p.revenueShare || missing}</p>
+          <p>{collectionTerms(p.revenueShare) || missing}</p>
           <Cite ids={p.sources} />
           {forMetrics(transfers)}
         </section>
@@ -447,7 +449,7 @@ export function FlowPage({ id }: { id?: string }) {
       {tab === 0 ? (
         <Construction road={p} facts={facts} />
       ) : tab === 1 ? (
-        <Receipts road={p} facts={facts} />
+        <Receipts road={p} />
       ) : (
         <Taxpayer road={p} facts={facts} />
       )}

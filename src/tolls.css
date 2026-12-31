@@ -1,0 +1,284 @@
+.tab-nav.report-tabs a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  padding: 0 4px;
+  font-weight: 550;
+  font-size: 13.5px;
+}
+.tab-nav.report-tabs a:hover,
+.tab-nav.report-tabs a.selected {
+  color: var(--blue);
+}
+.fee-year {
+  display: inline-flex;
+  align-items: center;
+  background: #fef4df;
+  color: #824605;
+  font-weight: 640;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.register-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+.register-search > *,
+.lookup select,
+.historic-fee select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.text-search {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd6e4;
+  padding: 0 10px;
+  color: var(--muted);
+  background: white;
+  gap: 7px;
+  border-radius: 8px;
+}
+.text-search svg {
+  flex-shrink: 0;
+}
+.text-search input {
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  font: inherit;
+  background: none;
+  min-height: 36px;
+}
+.text-search input::placeholder {
+  color: var(--muted);
+}
+.register-count {
+  margin: 18px 0 12px;
+}
+.register-row,
+.archive-row {
+  display: grid;
+  padding: 15px 12px;
+  gap: 18px;
+  line-height: 1.45;
+  border-bottom: 1px solid #e4eaf2;
+  grid-template-columns: 1.05fr 1fr 1.25fr 0.84fr;
+  align-items: start;
+  font-size: 13px;
+}
+.register-row:last-child,
+.archive-row:last-child {
+  border-bottom: 0;
+}
+.register-row small,
+.archive-row small,
+.register-row .cite,
+.fare-answer small {
+  display: block;
+  margin-top: 4px;
+}
+.register-row .cite {
+  display: flex;
+}
+.register-row strong,
+.archive-row strong,
+.fee-row strong {
+  font-weight: 600;
+}
+.register-row .action {
+  display: inline;
+}
+.register-row svg,
+.archive-row svg {
+  vertical-align: middle;
+}
+.archive-row {
+  grid-template-columns: 1.35fr 1fr 0.8fr 0.75fr;
+}
+.archive-row b,
+.archive-row span:last-child {
+  text-align: right;
+}
+.archive-row strong,
+.archive-row svg {
+  color: var(--blue);
+}
+.archive-row:hover,
+.register-row:hover {
+  background: #f7faff;
+}
+.register-heading,
+.register-heading:hover {
+  background: #f1f5fa;
+  color: #445873;
+  font-weight: 610;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 11px 12px;
+}
+.toll-index > .secondary {
+  margin-top: 16px;
+}
+.pair-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 9px;
+  align-items: end;
+  margin: 18px 0;
+}
+.pair-select label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pair-select select {
+  display: block;
+  margin-top: 6px;
+}
+.lookup .proof {
+  margin: 14px 0;
+}
+.fare-answer {
+  border-radius: 9px;
+  background: var(--tint);
+  padding: 17px 18px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  color: #173f87;
+}
+.fare-answer > div {
+  min-width: 0;
+}
+.fare-answer b {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  color: #164abb;
+}
+.fare-answer small {
+  color: #415c85;
+}
+.fee-caption {
+  display: block;
+  margin: 16px 0 9px;
+}
+.vehicle-prices {
+  margin: 10px 0;
+}
+.fee-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5ebf2;
+  font-size: 13.5px;
+  font-weight: 460;
+  padding: 12px 8px;
+  width: 100%;
+  line-height: 1.4;
+  text-align: left;
+}
+.fee-row strong {
+  white-space: nowrap;
+}
+button.fee-row[aria-pressed='true'] {
+  background: #eaf7f5;
+  box-shadow: inset 3px 0 #008375;
+  color: #075d52;
+}
+button.fee-row:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.contract-proof {
+  border-left: 3px solid #c4d7f7;
+  padding-left: 16px;
+  margin: 8px 0;
+}
+@media (min-width: 961px) and (max-width: 1300px) {
+  header nav {
+    gap: 14px;
+  }
+  header nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  header {
+    gap: 17px;
+    padding: 0 18px;
+  }
+  header nav a svg {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .register-search {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .register-search .text-search {
+    grid-column: 1/-1;
+  }
+  .register-heading {
+    display: none;
+  }
+  .register-row:not(.register-heading),
+  .archive-row:not(.register-heading) {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 16px 0;
+  }
+  .register-row div:nth-child(3):before,
+  .register-row div:nth-child(4):before {
+    content: 'Collection right or authority';
+    color: var(--muted);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .register-row div:nth-child(4):before {
+    content: 'Historic agency';
+  }
+  .archive-row span:nth-child(2) {
+    text-align: right;
+  }
+  .archive-row span:nth-child(3):before {
+    content: 'Effective ';
+    color: var(--muted);
+  }
+  .tab-nav.report-tabs a {
+    font-size: 12.5px;
+    line-height: 1.35;
+    padding: 0 2px;
+  }
+}
+@media (max-width: 440px) {
+  .pair-select {
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+  }
+  .pair-select button {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin-top: 15px;
+  }
+  .pair-select svg {
+    transform: rotate(90deg);
+  }
+  .fare-answer {
+    gap: 10px;
+    padding: 13px 12px;
+  }
+  .fare-answer b {
+    font-size: 23px;
+  }
+}

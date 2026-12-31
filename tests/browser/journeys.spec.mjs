@@ -17,6 +17,7 @@ const go = async (page, route = 'explore') => {
       analytics: 'Analytics',
       coverage: 'Data coverage',
       money: 'Follow the money',
+      tolls: 'Toll register',
       models: 'How road contracts work',
       sources: 'Sources and methods',
     }[kind] ??
@@ -43,7 +44,7 @@ test('search, model and state filter, empty recovery and keyboard sources', asyn
   await button(page, 'Filters').click()
   await page.getByLabel('Available data').selectOption('tariffs')
   await page.getByRole('button', { name: /Apply filters/ }).click()
-  await expect(page.locator('.result')).toHaveCount(2)
+  await expect(page.locator('.result')).toHaveCount(7)
   await button(page, 'Reset').click()
   await page.locator('.result').first().click()
   await expect(heading(page, 'Kishangarh–Gulabpura')).toBeVisible()
@@ -90,9 +91,10 @@ test('financing sources, disputed payments, taxpayer view, corporate links', asy
   await page.getByRole('button', { name: /Equity/ }).click()
   await expect(page.locator('.plan .fact')).toContainText('₹506 cr')
   await button(page, 'Toll receipts').click()
+  await expect(page.locator('.fact.disputed')).toContainText('arbitration')
   await page.getByLabel('Receipt scope').selectOption('bandanwara')
   await expect(page.locator('.report')).toContainText('₹18.275653 cr')
-  await expect(page.locator('.fact.disputed')).toContainText('arbitration')
+  await expect(page.locator('.fact.disputed')).toHaveCount(0)
   await button(page, 'Taxpayer view').click()
   await expect(heading(page, 'What remains unknown?')).toBeVisible()
   await page
@@ -224,6 +226,10 @@ test('WCAG automated scan of the major views', async ({ page }) => {
   for (const route of [
     'explore',
     'money',
+    'tolls',
+    'tolls/archive',
+    'tolls/hyderabad',
+    'plaza/brijghat',
     'road/kishangarh-gulabpura',
     'plaza/varadharajapuram',
     'company/kgtl',

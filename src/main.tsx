@@ -7,6 +7,7 @@ import {
   Map,
   Menu,
   Network,
+  Tickets,
   PieChart,
   X,
   ExternalLink,
@@ -32,6 +33,7 @@ import Explorer from './Explorer'
 import { RecordPage } from './Records'
 import { FlowPage } from './Flow'
 import { Analytics, Coverage, Models, SourceRegister } from './Reference'
+import { TollRegister } from './Tolls'
 import './styles.css'
 import './atlas.css'
 import './reports.css'
@@ -39,6 +41,7 @@ import './reports.css'
 const navigation = [
   ['explore', 'Explore', Map],
   ['money', 'Follow the money', Network],
+  ['tolls', 'Toll register', Tickets],
   ['analytics', 'Analytics', ChartNoAxesCombined],
   ['coverage', 'Data coverage', PieChart],
   ['models', 'Model guide', BookOpen],
@@ -155,6 +158,9 @@ function App() {
       break
     case 'analytics':
       report = <Analytics />
+      break
+    case 'tolls':
+      report = <TollRegister id={id} />
       break
     case 'coverage':
       report = <Coverage />

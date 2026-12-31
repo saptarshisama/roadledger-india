@@ -13,6 +13,7 @@ import type { Project, Plaza, Organization, Relationship, Fact, Rate, Evidence }
 import {
   type Archive,
   useData,
+  collectionTerms,
   roleText,
   labels,
   route,
@@ -33,6 +34,7 @@ import {
 } from './common'
 import { firstCost, tripCost, costPerKm, eligible } from './finance.mjs'
 import { MiniMap } from './Atlas'
+import { MatrixLookup, SheetPanel } from './Tolls'
 
 function evidence(records: Evidence[]) {
   return unique(records.flatMap((r) => r.sources))
@@ -173,7 +175,7 @@ function Timeline({ p }: { p: Project }) {
       <h3>Maintenance and obligations</h3>
       <p>{p.obligations || 'Terms are missing from this record.'}</p>
       <h3>Revenue sharing</h3>
-      <p>{p.revenueShare || 'No distribution terms documented here.'}</p>
+      <p>{collectionTerms(p.revenueShare) || 'No distribution terms documented here.'}</p>
     </section>
   )
 }
@@ -205,7 +207,8 @@ function Road({ p }: { p: Project }) {
   const rows = d.relationships.filter((r) => r.subject === p.id)
   const facts = d.facts.filter((f) => f.subject === p.id)
   const tolls = facts.filter((f) => ['grossToll', 'tollRevenue'].includes(f.metric))
-  const costs = facts.filter((f) => !tolls.includes(f))
+  const costs = facts.filter((f) => !tolls.includes(f) && f.metric !== 'contractRemittance')
+  const obligations = facts.filter((f) => f.metric === 'contractRemittance')
   const byKm: Fact | undefined = firstCost(facts, p.id)
   const ratio = costPerKm(byKm?.amount, p.lengthKm)
   const sites = d.plazas.filter((t) => t.projectId === p.id)
@@ -217,7 +220,7 @@ function Road({ p }: { p: Project }) {
     'equity',
     'publicContribution',
   ].filter((metric) => !facts.some((f) => f.metric === metric))
-  const roles = ['owner', 'operator', 'contractor', 'collector', 'concessionaire', 'maintenance'].filter(
+  const roles = ['owner', 'operator', 'contractor', 'concessionaire', 'maintenance'].filter(
     (role) => !rows.some((r) => r.role === role),
   )
   return (
@@ -264,6 +267,14 @@ function Road({ p }: { p: Project }) {
             <h2>Project toll receipts</h2>
             <Observations facts={tolls} />
           </section>
+          {obligations.length > 0 && (
+            <section className="panel">
+              <h2>Historical collection agreements</h2>
+              {obligations.map((f, i) => (
+                <FactRow key={i} fact={f} />
+              ))}
+            </section>
+          )}
           <section className="panel">
             <h2>Who is responsible?</h2>
             <Relationships rows={rows} />
@@ -393,7 +404,28 @@ function Toll({ t }: { t: Plaza }) {
   )
   const facts = d.facts.filter((f) => f.subject === t.id),
     rates = d.rates.filter((r) => r.subject === t.id)
-  const ids = evidence([t, ...roles, ...facts, ...rates])
+  const contracts = d.relationships.filter(
+    (r) => r.subject === p.id && ['collectionRight', 'tollSystems'].includes(r.role),
+  )
+  const matrix = d.matrices?.find((m) => m.stops.some((s) => s.plazaId === t.id))
+  const sheets = (d.schedules ?? [])
+    .filter((s) => s.subject === t.id)
+    .sort((a, b) =>
+      a.kind !== b.kind ? (a.kind === 'notice' ? -1 : 1) : (b.from ?? '').localeCompare(a.from ?? ''),
+    )
+  const agency = roles.filter((r) => r.role === 'collectionAgency')
+  const other = roles.filter((r) => r.role !== 'collectionAgency')
+  const terms = facts.filter((f) => f.metric === 'contractRemittance')
+  const ids = evidence([
+    t,
+    ...roles,
+    ...inherited,
+    ...contracts,
+    ...facts,
+    ...rates,
+    ...sheets,
+    ...(matrix ? [matrix] : []),
+  ])
   const checked = d.sources
     .filter((s) => ids.includes(s.id))
     .map((s) => s.retrieved)
@@ -404,6 +436,8 @@ function Toll({ t }: { t: Plaza }) {
       <Title p={p} plaza={t} />
       <div className="columns">
         <div className="stack">
+          {matrix && <MatrixLookup matrix={matrix} initial={t.id} />}
+          {sheets.length > 0 && <SheetPanel sheets={sheets} />}
           <section className="panel">
             <h2>Plaza record</h2>
             <LinkRow icon={<Milestone />} link={route('road', p.id)} title={p.name} detail="Linked project" />
@@ -412,24 +446,73 @@ function Toll({ t }: { t: Plaza }) {
                 ['Traffic', t.traffic],
                 ['Latest source check', date(checked)],
                 ['Position', t.point[1] + '° N, ' + t.point[0] + '° E · ' + t.precision],
-                ['Revenue terms', t.revenueShare || p.revenueShare],
+                ['Revenue terms', collectionTerms(t.revenueShare || p.revenueShare)],
               ]}
             />
             {t.notes && <p>{t.notes}</p>}
+            {t.directory && (
+              <>
+                <div className="spread">
+                  <h3>NETC {t.directory.code}</h3>
+                  <Cite ids={[t.directory.source]} label="IHMCL directory" />
+                </div>
+                <p>
+                  {t.directory.name} · {t.directory.district} · NH {t.directory.highway}
+                </p>
+                <small>{t.directory.locator}</small>
+                {t.directory.notes && <p>{t.directory.notes}</p>}
+              </>
+            )}
             <Cite ids={unique([...t.sources, ...p.sources])} />
           </section>
-          <Tariffs rates={rates} />
+          {!matrix && <Tariffs rates={rates} />}
           <section className="panel">
             <h2>Plaza collections</h2>
-            <Observations facts={facts} />
+            <Observations facts={facts.filter((f) => f.metric !== 'contractRemittance')} />
           </section>
+          {terms.length > 0 && (
+            <section className="panel">
+              <h2>Agreed remittances to NHAI</h2>
+              <p>
+                These historical amounts were due under separate contracts. The cited documents do not confirm
+                payment or gross toll collections.
+              </p>
+              {terms.map((f, i) => (
+                <FactRow key={i} fact={f} />
+              ))}
+            </section>
+          )}
         </div>
         <div className="stack">
+          {contracts.length > 0 && (
+            <section className="panel">
+              <div className="spread">
+                <h2>Collection contract</h2>
+                <a className="text-btn" href="#/tolls">
+                  Register <ArrowRight size={15} />
+                </a>
+              </div>
+              <Relationships rows={contracts} />
+              {agency.length > 0 && (
+                <>
+                  <h3>Historical agency appointments</h3>
+                  <Relationships rows={agency} />
+                </>
+              )}
+              {!roles.some((r) => r.role === 'boothVendor') && (
+                <p className="note">
+                  The current contractor staffing this booth has not been verified. A contractual right or
+                  systems role alone cannot identify that firm.
+                </p>
+              )}
+            </section>
+          )}
           <Overview p={p} place={t} />
           <section className="panel">
             <h2>Plaza responsibilities</h2>
-            <Relationships rows={roles} />
-            {!roles.some((r) => r.role === 'collector') && (
+            {other.length > 0 && <Relationships rows={other} />}
+            {!contracts.length && agency.length > 0 && <Relationships rows={agency} />}
+            {!contracts.length && !roles.some((r) => r.role === 'collector') && (
               <p className="no-data">No separate toll collector is identified here.</p>
             )}
             <h3>Project-level roles</h3>

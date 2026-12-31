@@ -46,6 +46,7 @@ export const statusText: Record<Status, string> = {
   unverified: 'Unverified',
   disputed: 'Disputed',
   company: 'Company reported',
+  archived: 'Archived agency record',
 }
 export const labels: Record<Metric, string> = {
   projectCost: 'Project cost',
@@ -67,12 +68,17 @@ export const labels: Record<Metric, string> = {
   revenueShare: 'Revenue share',
   tollRevenue: 'Toll revenue',
   concessionFee: 'Concession fee',
+  contractRemittance: 'Contractual remittance',
 }
 export const roleText: Record<Relationship['role'], string> = {
   authority: 'Authority',
   owner: 'Legal owner',
   operator: 'Operator',
-  collector: 'Toll collector',
+  collector: 'Collection authority',
+  collectionRight: 'Contractual right to collect',
+  collectionAgency: 'Fee collection agency',
+  tollSystems: 'Toll system operator',
+  boothVendor: 'On-site collection contractor',
   concessionaire: 'Concessionaire',
   contractor: 'Contractor',
   maintenance: 'Maintenance contractor',
@@ -101,6 +107,12 @@ export const normalize = (s: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}]/gu, '')
 export const missing = 'Not established by the selected sources'
+export const collectionTerms = (terms?: string) =>
+  terms?.replace(
+    /^The (?:company|SPV) collects tolls\./,
+    'The concession company holds the right to collect tolls.',
+  )
+export const netcNumber = (query: string) => normalize(query).match(/^(?:netc)?(\d{5,6})$/)?.[1]
 export const route = (kind: string, id?: string) => '#/' + kind + (id ? '/' + id : '')
 export function back() {
   if (history.state?.internal) history.back()

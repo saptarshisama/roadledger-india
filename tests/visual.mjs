@@ -12,6 +12,8 @@ const frames = [
   ['atlas', 'explore', 1440, 900],
   ['phone', 'explore', 390, 844],
   ['finance', 'money/kishangarh-gulabpura', 1366, 850],
+  ['register', 'tolls', 1366, 820],
+  ['hyderabad', 'tolls/hyderabad', 1366, 880],
 ]
 const server = createApp({
   dbPath: join(viewer, 'var', 'roadledger.sqlite'),
@@ -27,8 +29,13 @@ try {
   const errors = []
   page.on('pageerror', (error) => errors.push(String(error)))
   console.log('Chrome', browser.version(), process.platform)
+  // Prime Chrome's local font cache before capturing native select controls.
+  // An initial fallback face can survive document.fonts.ready in a mounted select.
+  await page.goto(base, { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
   for (const [name, route, width, height] of frames) {
     await page.setViewportSize({ width, height })
+    if (name === 'atlas') await page.reload({ waitUntil: 'networkidle' })
     await page.goto(base + '/#/' + route, { waitUntil: 'networkidle' })
     await page.locator(route === 'explore' ? '.map-canvas' : '.report h1').waitFor()
     await page.evaluate(() => document.fonts.ready)
