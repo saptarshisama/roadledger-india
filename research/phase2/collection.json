@@ -1,0 +1,762 @@
+{
+  "sources": [
+    {
+      "id": "cc-aetl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=170",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Agra–Etawah bypass • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 1 (AETL), PDF p. 169 for the agreement and p. 170 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-cgtl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=179",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Gulabpura–Chittorgarh • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 2 (CGTL), PDF p. 178 for the agreement and p. 179 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-ihmtl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=187",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Hapur–Moradabad • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 3 (IRB HMTL), PDF p. 185 for the agreement and p. 187 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-iwtl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=195",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Goa border–Kundapur • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 4 (IRB WTL), PDF p. 193 for the agreement and p. 195 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-kgtl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=202",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Kishangarh–Gulabpura • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 5 (KGTL), PDF p. 201 for the agreement and p. 202 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-ktl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=210",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Kaithal–Rajasthan border • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 6 (KTL), PDF p. 208 for the agreement and p. 210 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-sytl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=218",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Solapur–Yedeshi • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 7 (SYTL), PDF p. 217 for the agreement and p. 218 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-utl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=227",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Udaipur–Gujarat border • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 8 (UTL), PDF p. 226 for the agreement and p. 227 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-yatl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=235",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Yedeshi–Aurangabad • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 9 (YATL), PDF p. 233 for the agreement and p. 235 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-pdtpl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=242",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Palsit–Dankuni • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 10 (PDTPL), PDF p. 241 for the agreement and p. 242 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-igepl",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=249",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Nehru Outer Ring Road • Exclusive fee collection right",
+      "locator": "Letter of offer, summary of concession agreements, item 11 (IRB GEPL), PDF p. 248 for the agreement and p. 249 for Fees",
+      "period": "Terms reported in March 2024",
+      "method": "Matched the company and section in the agreement heading to the collection clause and its commencement and transfer conditions.",
+      "notes": "Issuer summary of a concession. Obtain the signed agreement and amendments to confirm current contractual terms.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-irb-system",
+      "publisher": "IRB Infrastructure Trust",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf#page=160",
+      "published": "2024-03-15",
+      "status": "company",
+      "title": "Letter of offer • Toll system operations and project implementation agreements",
+      "locator": "PDF pp. 9–10, definitions of implementation agreements, manager and project companies, and pp. 159–160, operations and toll collection",
+      "period": "March 2024 portfolio disclosure",
+      "method": "Joined the named companies in the portfolio definition to their project manager and explicit duties for operating toll collection systems.",
+      "notes": "The manager operates the systems. This assignment does not identify separate lane staff or agency subcontractors.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-fund-maintenance",
+      "title": "IRB InvIT Fund • Maintenance terms in project valuations",
+      "publisher": "KPMG Valuation Services / IRB InvIT Fund",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBINVIT_29102026150139_ValuationReportIRBInvITFundSd.pdf#page=73",
+      "published": "2026-10-29",
+      "locator": "PDF, Key assumptions, periodic and routine maintenance • Kaithal p. 73, Kishangarh p. 80, Hapur p. 86, Solapur p. 92 and CG p. 98",
+      "period": "Valuation at 30 September 2026",
+      "method": "Checked the named project manager and individual maintenance horizons against the project assumptions on the listed pages.",
+      "status": "company",
+      "notes": "The reported maintenance horizon cannot be used as a toll collection expiry date or proof of present staffing.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-trust-maintenance",
+      "title": "IRB Infrastructure Trust • Maintenance terms in project valuations",
+      "publisher": "KPMG Valuation Services / IRB Infrastructure Trust",
+      "url": "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/11/IRBIT_03112026211437_ValReport_-_Sept_2026_-_IRB_Infrastructure_Trust-sd.pdf#page=39",
+      "published": "2026-11-03",
+      "locator": "PDF, Key assumptions, periodic and routine maintenance • Westcoast p. 39, Yedeshi p. 46, AE p. 53, Udaipur p. 60, Palsit p. 66 and Golconda p. 72",
+      "period": "Valuation at 30 September 2026",
+      "method": "Checked the named project manager and individual maintenance horizons against the project assumptions on the listed pages.",
+      "status": "company",
+      "notes": "The reported maintenance horizon cannot be used as a toll collection expiry date or proof of present staffing.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-orr-sign",
+      "title": "Nehru Outer Ring Road • Announcement of concession signing",
+      "publisher": "IRB Infrastructure Developers Limited",
+      "url": "https://www.irb.co.in/home/wp-content/uploads/2023/05/PressRelease_CA-HydORR_28thMay.2023_Final.pdf#page=1",
+      "published": "2023-05-28",
+      "locator": "PDF p. 1, opening paragraph dated 28 May 2023",
+      "period": "May 2023 announcement",
+      "method": "Read the dated signing announcement alongside the March 2024 offer and September 2026 valuation.",
+      "status": "company",
+      "notes": "The announcement describes signing on the date of the release. The date differs from the other two accounts.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-orr-start",
+      "title": "Nehru Outer Ring Road • Tolling commencement",
+      "publisher": "IRB Infrastructure Developers Limited",
+      "url": "https://www.irb.co.in/home/wp-content/uploads/2023/08/PressRelease_HydORR-FC-Tolling_Final_12thAugust.2023.pdf#page=1",
+      "published": "2023-08-12",
+      "locator": "PDF p. 1, heading and first two paragraphs under the Hyderabad/Mumbai dateline",
+      "period": "12 August 2023",
+      "method": "Cross-checked the company announcement against the appointed date in the offer and later valuation.",
+      "status": "company",
+      "notes": "The tolling commencement is distinct from the disputed agreement signing date.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-hmda-eagle",
+      "title": "Nehru Outer Ring Road • Historical HGCL toll operations",
+      "publisher": "Hyderabad Metropolitan Development Authority",
+      "url": "https://www.hmda.gov.in/maps/",
+      "locator": "Toll operations on ORR, third and fourth bullets, HGCL mandate and Eagle Infra appointment",
+      "period": "Historical arrangement from 19 January 2016",
+      "method": "Recorded the agency, stated effective date, named stretch and monthly contractual remittance in lakh rupees. Dividing by 100 converts lakh to crore.",
+      "status": "official",
+      "notes": "The 137 km Ghatkesar–Shamirpet stretch via Pedda Amberpet, Shamshabad and Patancheru predates the 2023 concession. No actual remittance or contract end date is established.",
+      "retrieved": "2026-12-31"
+    },
+    {
+      "id": "cc-mep-2016",
+      "title": "Brijghat • NHAI fee collection contract in FY 2016 results",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/quarterly-investor-update/Q4-FY16-Results-Update-250516-Final.pdf#page=21",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "retrieved": "2026-12-31",
+      "published": "2016-05-25",
+      "locator": "Q4 and FY 2016 results update, PDF p. 21, Short Term Toll Collection Projects, row 6. Also p. 6, Project Additions, row 1.",
+      "period": "4 January 2016 to 3 January 2017",
+      "method": "Transcribed the NHAI contract period and payment to the authority for this plaza. Dividing the total in INR millions by ten gives nominal crore. The stated weekly instalment is separate.",
+      "status": "company",
+      "notes": "Historical contractual amount reported by the company. This does not document an actual payment or the toll receipts collected from road users."
+    },
+    {
+      "id": "cc-mep-2017",
+      "title": "Brijghat • NHAI fee collection contract in September 2017 presentation",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/corporate-investor-presentation/MEP-Corporate-Presentation-SEP-17.pdf#page=13",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "retrieved": "2026-12-31",
+      "locator": "September 2017 corporate presentation, PDF p. 13, Short Term Toll Collection Projects, row 2",
+      "period": "17 January 2017 to 16 January 2018",
+      "method": "Transcribed the NHAI contract period and payment to the authority for this plaza. Dividing the total in INR millions by ten gives nominal crore. The stated weekly instalment is separate.",
+      "status": "company",
+      "notes": "Historical contractual amount reported by the company. This does not document an actual payment or the toll receipts collected from road users."
+    },
+    {
+      "id": "cc-mep-history",
+      "title": "MEP • Historical national toll collection contracts",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/annual-reports/MEP-Annual-Report-2015.pdf#page=16",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 16, Gaurau work tenure on NH 2, and p. 80, note 1, Gurau (Semra–Atikabad)",
+      "period": "FY 2014–15 annual report",
+      "method": "Compared the route termini and alternative plaza names in the portfolio and financial statement note.",
+      "status": "company",
+      "notes": "The portfolio gives a scheduled end date of 22 July 2016. A later results table gives 21 July 2016."
+    },
+    {
+      "id": "cc-gurau-start",
+      "title": "Gurau • One-year NHAI toll collection contract",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/quarterly-investor-update/MEP-Infra-Investor-Presentation.pdf#page=10",
+      "retrieved": "2026-12-31",
+      "locator": "Q1 FY 2016 and FY 2015 results update, PDF p. 10, row 1 and footnote, and p. 29, project additions, row 1",
+      "period": "August 2015 investor update",
+      "method": "Matched NHAI, plaza, state, start date and one-year payment in INR millions to the later FY 2016 and FY 2017 disclosures.",
+      "status": "company",
+      "notes": "The bid was won in June 2015. The report records operations starting 22 July 2015."
+    },
+    {
+      "id": "cc-gurau-term",
+      "title": "Gurau • NHAI payment schedule and contractual dates",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/quarterly-investor-update/Q4-FY16-Results-Update-250516-Final.pdf#page=21",
+      "published": "2016-05-25",
+      "retrieved": "2026-12-31",
+      "locator": "Q4 and FY 2016 results update, PDF p. 21, Short Term Toll Collection Projects, row 1, printed as Garau",
+      "period": "22 July 2015 to 21 July 2016 in the Q4 FY 2016 update",
+      "method": "Matched the one-year contract by state, NHAI, dates and amount. Dividing the total in INR millions by ten gives nominal crore.",
+      "status": "company",
+      "notes": "Printed contracted amounts are separate from any remittances received. The weekly instalment cannot establish the final settlement."
+    },
+    {
+      "id": "cc-gurau-close",
+      "title": "Gurau • Reported closure of collection operations",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.mepinfra.com/pdf/financial-reports/quarterly-investor-update/MEP-Infrastructure-Developers-Earnings-Presentation-Q2FY17.pdf#page=4",
+      "retrieved": "2026-12-31",
+      "locator": "Q2 FY 2017 earnings presentation, PDF p. 4, Project Completion, first row",
+      "period": "Second quarter of FY 2016–17",
+      "method": "Matched the one-year Gurau fee collection arrangement and stated payment against the earlier investor updates.",
+      "status": "company",
+      "notes": "The reported closure differs from both previously disclosed term end dates. It does not prove a revised award or any extra payment."
+    },
+    {
+      "id": "cc-kaithal-signed",
+      "title": "Kaithal–Rajasthan border • Signed NHAI concession",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/project_agreement/N0800403001HR.pdf#page=84",
+      "retrieved": "2026-12-31",
+      "locator": "PDF cover and pp. 22, 84, 86 and 95, articles 3.1.2(d), 27.1, 27.7 and 31.2(b)",
+      "period": "Agreement signed 23 June 2014",
+      "method": "Visually checked the signed scan for project identity, collection term, optional appointment of a tolling contractor and escrow conditions. Matched to the issuer’s agreement summary.",
+      "status": "contract",
+      "notes": "The agreement names Kaithal Tollway Private Limited. The later trust disclosure names the project company Kaithal Tollway Limited."
+    },
+    {
+      "id": "cc-hapur-signed",
+      "title": "Hapur–Moradabad • Signed NHAI concession",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/project_agreement/N0402002001UP.pdf#page=85",
+      "retrieved": "2026-12-31",
+      "locator": "PDF cover and pp. 24, 85, 87–88 and 95, articles 3.1.2(d), 27.1, 27.7 and 31.2(b)",
+      "period": "Agreement signed 29 May 2018",
+      "method": "Visually checked the signed scan for the project company, collection term, optional appointment of a tolling contractor and escrow conditions. Matched to the issuer’s agreement summary.",
+      "status": "contract",
+      "notes": "The agreement names IRB Hapur Moradabad Tollway Private Limited. The trust later identifies the company as IRB Hapur Moradabad Tollway Limited."
+    },
+    {
+      "id": "cc-mep-2014",
+      "title": "MEP • Short-term NHAI collection agreements in 2014",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1412069092477.pdf#page=172",
+      "published": "2014-09-29",
+      "retrieved": "2026-12-31",
+      "locator": "SEBI-hosted draft prospectus, PDF pp. 171–172, short-term projects, rows 2 (Brijghat, across both pages), 4 (Tundla) and 5 (Dankuni)",
+      "period": "Company disclosure at 29 September 2014",
+      "method": "Matched plaza and highway sections and checked the period, client and payment columns in the rendered tables. Dividing INR millions by ten gives crore. Separate weekly instalments were not summed.",
+      "status": "company",
+      "notes": "Historical contract terms, with no evidence here of actual settlement. The adjacent Palsit row relates to a different plaza."
+    },
+    {
+      "id": "cc-mep-joya",
+      "title": "MEP • Completed toll collection contracts at Joya",
+      "publisher": "MEP Infrastructure Developers Limited",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1412069092477.pdf#page=153",
+      "published": "2014-09-29",
+      "retrieved": "2026-12-31",
+      "locator": "SEBI-hosted draft prospectus, PDF pp. 153–154, completed project table, Joya rows 29 and 52",
+      "period": "Two contracts between September 2011 and February 2013",
+      "method": "Compared plaza, state, client, initial terms and extensions against the project history and historical NHAI toll inventory.",
+      "status": "company",
+      "notes": "Both records identify the NHAI toll collection work in Uttar Pradesh. The table gives no payment amounts."
+    },
+    {
+      "id": "cc-nhai-sites",
+      "title": "NHAI • Historical toll sections in Uttar Pradesh",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/24July13/Appendix%20B.pdf#page=14",
+      "retrieved": "2026-12-31",
+      "locator": "Appendix B, PDF p. 13 rows 187–188, p. 14 rows 195–196",
+      "period": "30 April 2013 inventory",
+      "method": "Read the road section, plaza name, highway and chainage columns for Tundla, Gaurau, Joya and Brijghat.",
+      "status": "official",
+      "notes": "Period-specific identities only. Older kilometre positions for Joya and Brijghat differ from later listings, so no claim of an unchanged booth location is made."
+    }
+  ],
+  "organizations": [
+    {
+      "id": "eagle-infra",
+      "name": "Eagle Infra India Limited",
+      "kind": "Toll collection agency",
+      "sources": [
+        "cc-hmda-eagle"
+      ],
+      "notes": "Historical appointment by Hyderabad Growth Corridor Limited for part of the Outer Ring Road."
+    },
+    {
+      "id": "mep-infra",
+      "name": "MEP Infrastructure Developers Limited",
+      "kind": "Toll collection agency",
+      "sources": [
+        "cc-mep-2016",
+        "cc-mep-2017",
+        "cc-gurau-start",
+        "cc-mep-history",
+        "cc-mep-2014",
+        "cc-mep-joya"
+      ],
+      "notes": "The company reported historic NHAI fee collection contracts. Its appointment dates are specific to individual plazas."
+    }
+  ],
+  "contracts": [
+    {
+      "subject": "agra-etawah",
+      "organizationId": "aetl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-aetl"
+      ],
+      "notes": "The NHAI agreement dated 1 September 2015 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "agra-etawah",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2030. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "gulabpura-chittorgarh",
+      "organizationId": "cgtl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-cgtl"
+      ],
+      "notes": "The NHAI agreement dated 9 December 2016 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "gulabpura-chittorgarh",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-fund-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance through the concession term. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "hapur-moradabad",
+      "organizationId": "ihmtl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-hapur-signed",
+        "cc-ihmtl"
+      ],
+      "notes": "The 29 May 2018 NHAI agreement grants exclusive fee rights. Article 27.7 permits a tolling contractor and leaves the concessionaire liable for collection and escrow deposits. The clause does not identify that contractor."
+    },
+    {
+      "subject": "hapur-moradabad",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-fund-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance through the concession term. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "goa-border-kundapur",
+      "organizationId": "iwtl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-iwtl"
+      ],
+      "notes": "The NHAI agreement dated 25 March 2013 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "goa-border-kundapur",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2030. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "kishangarh-gulabpura",
+      "organizationId": "kgtl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-kgtl"
+      ],
+      "notes": "The NHAI agreement dated 22 February 2017 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "kishangarh-gulabpura",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-fund-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance through the concession term. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "kaithal-rajasthan",
+      "organizationId": "ktl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-kaithal-signed",
+        "cc-ktl"
+      ],
+      "notes": "The 23 June 2014 NHAI agreement grants exclusive fee rights. Article 27.7 allows a toll contractor while the concessionaire remains responsible for collection and escrow deposits. It does not name a booth contractor."
+    },
+    {
+      "subject": "kaithal-rajasthan",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-fund-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance through the concession term. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "solapur-yedeshi",
+      "organizationId": "sytl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-sytl"
+      ],
+      "notes": "The NHAI agreement dated 3 March 2014 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "solapur-yedeshi",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-fund-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance through the concession term. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "udaipur-gujarat",
+      "organizationId": "utl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-utl"
+      ],
+      "notes": "The NHAI agreement dated 9 December 2016 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "udaipur-gujarat",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2030. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "yedeshi-aurangabad",
+      "organizationId": "yatl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-yatl"
+      ],
+      "notes": "The NHAI agreement dated 30 May 2014 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "yedeshi-aurangabad",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 3 February 2020. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2030. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "palsit-dankuni",
+      "organizationId": "pdtpl",
+      "kind": "right",
+      "period": "Commercial operation date to transfer",
+      "sources": [
+        "cc-pdtpl"
+      ],
+      "notes": "The NHAI agreement dated 14 June 2021 gives the project company the exclusive right to collect user fees under the applicable rules. The contract summary does not identify who staffs the booths."
+    },
+    {
+      "subject": "palsit-dankuni",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 19 May 2022. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2032. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "nehru-orr",
+      "organizationId": "igepl",
+      "kind": "right",
+      "period": "Appointed date to transfer",
+      "from": "2023-08-12",
+      "sources": [
+        "cc-igepl",
+        "cc-orr-start",
+        "cc-orr-sign",
+        "private-terms"
+      ],
+      "notes": "The HMDA concession gives the project company exclusive fee collection rights, subject to applicable rules. Tolling began on 12 August 2023. The offer dates the agreement 26 May 2023, the signing announcement says 28 May and the later valuation lists 26 March. The signing date remains unresolved."
+    },
+    {
+      "subject": "nehru-orr",
+      "organizationId": "irb",
+      "kind": "system",
+      "period": "March 2024 disclosure",
+      "sources": [
+        "cc-irb-system",
+        "cc-trust-maintenance"
+      ],
+      "notes": "The project implementation agreement dates to 2 August 2023. The trust assigns toll system operation to its project manager. The September 2026 valuation covers maintenance up to FY 2033. That maintenance term does not establish who staffs booths today."
+    },
+    {
+      "subject": "ghatkesar",
+      "organizationId": "eagle-infra",
+      "kind": "agency",
+      "period": "Historical HGCL contract · 2016",
+      "from": "2016-01-19",
+      "sources": [
+        "cc-hmda-eagle"
+      ],
+      "notes": "HGCL appointed Eagle Infra for the 137 km Ghatkesar–Shamirpet stretch via Pedda Amberpet, Shamshabad and Patancheru. The remittance applies to the entire stretch. This historical record predates the 2023 concession and gives no end date."
+    },
+    {
+      "subject": "shamshabad",
+      "organizationId": "eagle-infra",
+      "kind": "agency",
+      "period": "Historical HGCL contract · 2016",
+      "from": "2016-01-19",
+      "sources": [
+        "cc-hmda-eagle"
+      ],
+      "notes": "HGCL appointed Eagle Infra for the 137 km Ghatkesar–Shamirpet stretch via Pedda Amberpet, Shamshabad and Patancheru. The remittance applies to the entire stretch. This historical record predates the 2023 concession and gives no end date."
+    },
+    {
+      "subject": "patancheru",
+      "organizationId": "eagle-infra",
+      "kind": "agency",
+      "period": "Historical HGCL contract · 2016",
+      "from": "2016-01-19",
+      "sources": [
+        "cc-hmda-eagle"
+      ],
+      "notes": "HGCL appointed Eagle Infra for the 137 km Ghatkesar–Shamirpet stretch via Pedda Amberpet, Shamshabad and Patancheru. The remittance applies to the entire stretch. This historical record predates the 2023 concession and gives no end date."
+    },
+    {
+      "subject": "brijghat",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2016–17",
+      "from": "2016-01-04",
+      "to": "2017-01-03",
+      "sources": [
+        "cc-mep-2016",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported a short-term contract to collect user fees at Brijghat and remit instalments to NHAI. The records leave 4–16 January 2017 uncovered. The later IRB concession is separate."
+    },
+    {
+      "subject": "brijghat",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2017–18",
+      "from": "2017-01-17",
+      "to": "2018-01-16",
+      "sources": [
+        "cc-mep-2017",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported a short-term contract to collect user fees at Brijghat and remit instalments to NHAI. The records leave 4–16 January 2017 uncovered. The later IRB concession is separate."
+    },
+    {
+      "subject": "gurau",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2015–16",
+      "from": "2015-07-22",
+      "sources": [
+        "cc-gurau-start",
+        "cc-gurau-term",
+        "cc-gurau-close",
+        "cc-mep-history",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported a one-year NHAI collection contract. Its annual report lists 22 July 2016 as the end date. Its FY 2016 results list 21 July, and the subsequent operations report gives 31 July as the closure date. No extension or extra payment is assumed."
+    },
+    {
+      "subject": "brijghat",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2014–15",
+      "from": "2014-01-04",
+      "to": "2015-01-03",
+      "sources": [
+        "cc-mep-2014",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported collecting for NHAI on the old NH 24 Hapur–Garhmukteshwar section. The historical station was listed at km 88.500. The later Hapur–Moradabad concession is separate."
+    },
+    {
+      "subject": "tundla",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2014–15",
+      "from": "2014-03-19",
+      "to": "2015-03-18",
+      "sources": [
+        "cc-mep-2014",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported a short-term NHAI contract for the Tundla–Makhanpur section of old NH 2. This preceded the Agra–Etawah concession."
+    },
+    {
+      "subject": "dankuni",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2014–15",
+      "from": "2014-03-19",
+      "to": "2015-03-19",
+      "sources": [
+        "cc-mep-2014"
+      ],
+      "notes": "MEP reported a short-term NHAI contract on the Palsit–Dankuni section of old NH 2. The end date follows the published term. The separate Palsit toll plaza is excluded."
+    },
+    {
+      "subject": "joya",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2011–12",
+      "from": "2011-09-20",
+      "to": "2012-10-09",
+      "sources": [
+        "cc-mep-joya",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported collecting for NHAI until 19 September 2012, extended through 9 October 2012. The historic Joya station was listed at km 121.975 on old NH 24."
+    },
+    {
+      "subject": "joya",
+      "organizationId": "mep-infra",
+      "kind": "agency",
+      "period": "Historical NHAI contract · 2012–13",
+      "from": "2012-10-10",
+      "to": "2013-02-09",
+      "sources": [
+        "cc-mep-joya",
+        "cc-nhai-sites"
+      ],
+      "notes": "MEP reported a second NHAI arrangement scheduled through 7 January 2013, extended to 9 February 2013. The historic Joya station was listed at km 121.975 on old NH 24."
+    }
+  ]
+}

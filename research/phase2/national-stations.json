@@ -1,0 +1,265 @@
+{
+  "sources": [
+    {
+      "id": "nr-ihmcl-directory",
+      "title": "National Highways Fee Plazas · NETC directory",
+      "publisher": "Indian Highways Management Company Limited",
+      "url": "https://ihmcl.co.in/wp-content/uploads/2026/07/NH-Fee-Plazas-5.pdf",
+      "retrieved": "2026-12-31",
+      "locator": "PDF pp. 1, 3, 4, 6, 7, 10 and 11. Each site identifies the serial number and NETC code.",
+      "period": "Directory linked from the IHMCL page updated 7 July 2026",
+      "method": "Read NETC code, name, district, state and highway from the same printed row. Matched sites by name, state and highway section. Retained conflicting highway numbers as printed.",
+      "status": "official",
+      "notes": "Directory records identify facilities only. A listed station, district or code does not establish current fees, a contractor, coordinates or continuous operation. The PDF gives no separate effective date."
+    }
+  ],
+  "stations": [
+    {
+      "subject": "bandanwara",
+      "code": "330008",
+      "name": "Khedi",
+      "highway": "48",
+      "state": "Rajasthan",
+      "district": "Bhilwara",
+      "locator": "PDF p. 6, serial 412",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "The IHMCL name Khedi matches Kishangarh–Gulabpura. The record does not establish exact coordinates or the operating status of the later site."
+    },
+    {
+      "subject": "lambiya-kalan",
+      "code": "330007",
+      "name": "Lambiya Kalan",
+      "highway": "48",
+      "state": "Rajasthan",
+      "district": "Bhilwara",
+      "locator": "PDF p. 6, serial 411",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "jojro",
+      "code": "10002",
+      "name": "Jojro Ka Kheda Toll Plaza",
+      "highway": "48",
+      "state": "Rajasthan",
+      "district": "Chittaurgarh",
+      "locator": "PDF p. 1, serial 22",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "The 2026 directory confirms the name and the Gulabpura–Chittorgarh section. It does not resolve the conflicting historic and project locations."
+    },
+    {
+      "subject": "brijghat",
+      "code": "193001",
+      "name": "Brijghat Toll Plaza",
+      "highway": "24 (New NH-9)",
+      "state": "Uttar Pradesh",
+      "district": "Hapur",
+      "locator": "PDF p. 3, serial 185",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "This Hapur–Garhmukteshwar entry identifies the locality. The older tender and later project study give different chainages."
+    },
+    {
+      "subject": "joya",
+      "code": "194001",
+      "name": "Joya Toll Plaza",
+      "highway": "24 (New NH-9)",
+      "state": "Uttar Pradesh",
+      "district": "Amroha",
+      "locator": "PDF p. 3, serial 186",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "narwana",
+      "code": "312001",
+      "name": "Narwana",
+      "highway": "65 (New NH-52)",
+      "state": "Haryana",
+      "district": "Jind",
+      "locator": "PDF p. 4, serial 245",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "badopatti",
+      "code": "312002",
+      "name": "Bado patti",
+      "highway": "65 (New NH-52)",
+      "state": "Haryana",
+      "district": "Hisar",
+      "locator": "PDF p. 4, serial 246",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "IHMCL prints the site name as two words. The Kaithal–Haryana/Rajasthan border section supports the match."
+    },
+    {
+      "subject": "chaudhariwas",
+      "code": "312003",
+      "name": "Chaudhariwas",
+      "highway": "65 (New NH-52)",
+      "state": "Haryana",
+      "district": "Hisar",
+      "locator": "PDF p. 4, serial 247",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "tamalwadi",
+      "code": "340002",
+      "name": "Tamalwadi Toll Plaza",
+      "highway": "65 (old 9)",
+      "state": "Maharashtra",
+      "district": "Dharashiv",
+      "locator": "PDF p. 7, serial 517",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "IHMCL assigns 65 (old 9) to this Solapur–Yedeshi entry. The catalogue uses NH 52. The name, state and section agree. The highway discrepancy remains open."
+    },
+    {
+      "subject": "yedashi",
+      "code": "340003",
+      "name": "Yedashi Toll Plaza",
+      "highway": "65 (old 9)",
+      "state": "Maharashtra",
+      "district": "Dharashiv",
+      "locator": "PDF p. 7, serial 518",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "IHMCL assigns 65 (old 9) to this Solapur–Yedeshi entry. The catalogue uses NH 52. The name, state and section agree. The highway discrepancy remains open."
+    },
+    {
+      "subject": "tundla",
+      "code": "180001",
+      "name": "Tundla Toll Plaza",
+      "highway": "2 (New 19)",
+      "state": "Uttar Pradesh",
+      "district": "Firozabad",
+      "locator": "PDF p. 3, serial 173",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "gurau",
+      "code": "180002",
+      "name": "Gurau (Semra Atikabad)",
+      "highway": "2 (New 19)",
+      "state": "Uttar Pradesh",
+      "district": "Firozabad",
+      "locator": "PDF p. 3, serial 174",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "belekeri",
+      "code": "356006",
+      "name": "Belekeri",
+      "highway": "66 (Old 17)",
+      "state": "Karnataka",
+      "district": "Uttara Kannada",
+      "locator": "PDF p. 10, serial 718",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "holegadde",
+      "code": "356007",
+      "name": "Holgegadde",
+      "highway": "66 (Old 17)",
+      "state": "Karnataka",
+      "district": "Uttara Kannada",
+      "locator": "PDF p. 10, serial 719",
+      "sources": [
+        "nr-ihmcl-directory"
+      ],
+      "notes": "The directory spells Holegadde as Holgegadde. The Goa–Karnataka border to Kundapur section and district support the match."
+    },
+    {
+      "subject": "shirur",
+      "code": "356008",
+      "name": "Shirur",
+      "highway": "66 (Old 17)",
+      "state": "Karnataka",
+      "district": "Udupi",
+      "locator": "PDF p. 10, serial 720",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "khandi-obri",
+      "code": "10006",
+      "name": "Khandi Obri Toll Plaza",
+      "highway": "48",
+      "state": "Rajasthan",
+      "district": "Udaipur",
+      "locator": "PDF p. 1, serial 24",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "pargaon",
+      "code": "340004",
+      "name": "Pargaon TP",
+      "highway": "52 (211)",
+      "state": "Maharashtra",
+      "district": "Osmanabad (Dharashiv)",
+      "locator": "PDF p. 7, serial 519",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "padalshingi",
+      "code": "340005",
+      "name": "Padalshingi TP",
+      "highway": "52 (211)",
+      "state": "Maharashtra",
+      "district": "Beed",
+      "locator": "PDF p. 7, serial 520",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "maliwadi",
+      "code": "340006",
+      "name": "Maliwadi TP",
+      "highway": "52 (211)",
+      "state": "Maharashtra",
+      "district": "Jalna",
+      "locator": "PDF p. 7, serial 521",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    },
+    {
+      "subject": "dankuni",
+      "code": "370021",
+      "name": "Dankuni",
+      "highway": "19 (Old NH-2)",
+      "state": "West Bengal",
+      "district": "Hooghly",
+      "locator": "PDF p. 11, serial 791",
+      "sources": [
+        "nr-ihmcl-directory"
+      ]
+    }
+  ]
+}

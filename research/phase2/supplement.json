@@ -1,0 +1,117 @@
+{
+  "sources": [
+    {
+      "id": "nhai-tis-2022",
+      "title": "Toll Information System · 1 March 2022 archive",
+      "publisher": "NHAI · third-party archive by geohacker",
+      "url": "https://github.com/geohacker/toll-plazas-india/blob/41ca1b53583f999fa697003b4610568e443ef570/data/01-03-2022/raw.json",
+      "retrieved": "2026-12-31",
+      "locator": "Select d[] by TollPlazaID as shown on the sheet. In HtmlPopup read Fee Effective Date and the Single Journey column in the seven labelled vehicle rows.",
+      "period": "Snapshot of 1 March 2022 · effective date as printed at each station",
+      "method": "Two independent parsers checked all 712 station tables. Missing fares remain blank. Display names and highways follow this copy. No HTML, contacts or phone numbers are imported.",
+      "status": "archived",
+      "notes": "This preserved copy is outside the authority’s site. The extraction is reproducible but the issuer has not authenticated the copy. No end date is inferred. Identifiers are specific to this archive. Cross-links are historical and do not establish continuous operation."
+    },
+    {
+      "id": "hmda-matrix",
+      "title": "Nehru Outer Ring Road · origin and destination fees",
+      "publisher": "Hyderabad Metropolitan Development Authority",
+      "url": "https://www.hmda.gov.in/wp-content/uploads/2020/07/ORR-Toll-Rates-for-2024.pdf",
+      "retrieved": "2026-12-31",
+      "locator": "O/D Rate Matrix 2024–25, PDF pp. 1–6. Choose the vehicle page, entry row and exit column by interchange code.",
+      "period": "FY 2024–25",
+      "method": "Separate extractions with pdfplumber and PDFium matched all vehicle headings, stop codes, names and 2,904 cells. Off-diagonal amounts are single journeys in nominal INR.",
+      "status": "official",
+      "notes": "This historical schedule cannot establish today's fee. Each page covers 22 interchanges. The four mapped interchanges link by name and code. The source spells IC 1A differently in its header and row."
+    }
+  ],
+  "facts": [
+    {
+      "subject": "nehru-orr",
+      "metric": "contractRemittance",
+      "amount": "8.2307",
+      "period": "Monthly · agreement from 19 January 2016",
+      "basis": "Eagle Infra India Ltd to HGCL · historical 137 km stretch",
+      "status": "contract",
+      "sources": [
+        "cc-hmda-eagle"
+      ],
+      "notes": "HMDA reports ₹823.07 lakh payable each month under the older collection arrangement. This is an obligation for the stretch, with no payment evidence or plaza allocation. It predates the TOT concession."
+    },
+    {
+      "subject": "brijghat",
+      "metric": "contractRemittance",
+      "amount": "51.84",
+      "period": "4 January 2016 – 3 January 2017",
+      "basis": "MEP to NHAI · full contract term",
+      "status": "company",
+      "sources": [
+        "cc-mep-2016"
+      ],
+      "notes": "MEP reports a contractual remittance of ₹518.4 million. This covers the historic agreement only. Payment and gross user receipts are unconfirmed."
+    },
+    {
+      "subject": "brijghat",
+      "metric": "contractRemittance",
+      "amount": "60.03",
+      "period": "17 January 2017 – 16 January 2018",
+      "basis": "MEP to NHAI · full contract term",
+      "status": "company",
+      "sources": [
+        "cc-mep-2017"
+      ],
+      "notes": "MEP reports a contractual remittance of ₹600.3 million. Actual transfers are unknown. This agreement leaves a gap after the previous term."
+    },
+    {
+      "subject": "gurau",
+      "metric": "contractRemittance",
+      "amount": "59.40",
+      "period": "One-year award from 22 July 2015",
+      "basis": "MEP to NHAI · whole historical term",
+      "status": "company",
+      "sources": [
+        "cc-gurau-start",
+        "cc-gurau-term",
+        "cc-gurau-close",
+        "cc-mep-history"
+      ],
+      "notes": "The issuer reported ₹594.0 million for this obligation. Actual payment is unconfirmed. Reports list scheduled ends on 21 and 22 July 2016 and completion on 31 July 2016. The amount is used only once."
+    },
+    {
+      "subject": "brijghat",
+      "metric": "contractRemittance",
+      "amount": "29.430",
+      "period": "4 January 2014 – 3 January 2015",
+      "basis": "MEP to NHAI · whole historical term",
+      "status": "company",
+      "sources": [
+        "cc-mep-2014"
+      ],
+      "notes": "The issuer reported ₹294.30 million for this obligation. Actual payment is unconfirmed."
+    },
+    {
+      "subject": "tundla",
+      "metric": "contractRemittance",
+      "amount": "45.000",
+      "period": "19 March 2014 – 18 March 2015",
+      "basis": "MEP to NHAI · whole historical term",
+      "status": "company",
+      "sources": [
+        "cc-mep-2014"
+      ],
+      "notes": "The issuer reported ₹450.00 million for this obligation. Actual payment is unconfirmed."
+    },
+    {
+      "subject": "dankuni",
+      "metric": "contractRemittance",
+      "amount": "65.070",
+      "period": "19 March 2014 – 19 March 2015",
+      "basis": "MEP to NHAI · whole historical term",
+      "status": "company",
+      "sources": [
+        "cc-mep-2014"
+      ],
+      "notes": "The issuer reported ₹650.70 million for this obligation. Actual payment is unconfirmed."
+    }
+  ]
+}

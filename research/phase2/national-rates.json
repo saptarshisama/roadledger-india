@@ -1,0 +1,535 @@
+{
+  "sources": [
+    {
+      "id": "nr-brij-2014",
+      "title": "Brijghat · FY 2014–15 fee collection tender",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/19nov14/RFP%20Brijghat%2019%2011%202014.pdf#page=36",
+      "published": "2014-11-19",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1 for tender and p. 36, Schedule I, column (3), all six rows",
+      "period": "FY 2014–15",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions. The stated financial year is represented as April through March.",
+      "status": "official",
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation. The printed fifth class repeats HCM. No other equipment class is inferred."
+    },
+    {
+      "id": "nr-brij-2015",
+      "title": "Brijghat · FY 2015–16 fee collection tender",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/6nov15/RFP%20Brijghat.pdf#page=37",
+      "published": "2015-11-06",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1 for tender and p. 37, Schedule I, column (3), all six rows",
+      "period": "FY 2015–16",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions. The stated financial year is represented as April through March.",
+      "status": "official",
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation. The printed fifth class repeats HCM. No other equipment class is inferred."
+    },
+    {
+      "id": "nr-dankuni-2017",
+      "title": "Dankuni · FY 2017–18 fee collection tender",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/25sep17/RFP%20dankuni.pdf#page=40",
+      "published": "2017-09-25",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1 for tender and p. 40, Schedule I, column (3), all six rows",
+      "period": "FY 2017–18",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions. The stated financial year is represented as April through March.",
+      "status": "official",
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "id": "nr-dankuni-2021",
+      "title": "Dankuni · FY 2021–22 fee collection tender",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/2020/RFP-Dankuni.pdf#page=42",
+      "published": "2021-08-16",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1 for tender and p. 42, Schedule I, column (3), all six rows",
+      "period": "FY 2021–22",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions. The stated financial year is represented as April through March.",
+      "status": "official",
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "id": "nr-tundla-2013",
+      "title": "Tundla · 2013 fee collection tender",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/31dec13/TUNDLA%20RFP%2030%2012%2013.pdf#page=35",
+      "published": "2013-12-30",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1 for tender and p. 35, Schedule I, column (3), all six rows",
+      "period": "December 2013 tender · effective dates unstated",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions.",
+      "status": "official",
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "id": "nr-khandi",
+      "title": "Khandi Obri · applicable user fee sheet",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/Doc/24oct11/Fee%20rate%20-%20Khandi%20Obri.pdf#page=1",
+      "retrieved": "2026-12-31",
+      "locator": "PDF p. 1, Single journey column, all seven rows",
+      "period": "Undated tender annex · effective dates unstated",
+      "method": "Visually transcribed ordinary one-way INR by vehicle class. Excluded passes, return trips and district concessions.",
+      "status": "official",
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    }
+  ],
+  "rates": [
+    {
+      "subject": "brijghat",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "45",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "70",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "Bus / Truck (2 axles)",
+      "amount": "145",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "3-axle commercial",
+      "amount": "160",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "MAV / HCM (4–6 axles)",
+      "amount": "230",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "280",
+      "from": "2014-04-01",
+      "to": "2015-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2014"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "45",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "70",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "Bus / Truck (2 axles)",
+      "amount": "150",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "3-axle commercial",
+      "amount": "165",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "MAV / HCM (4–6 axles)",
+      "amount": "235",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "brijghat",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "285",
+      "from": "2015-04-01",
+      "to": "2016-03-31",
+      "status": "official",
+      "sources": [
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "75",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "125",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Bus / Truck (up to 2 axles)",
+      "amount": "260",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "3-axle commercial",
+      "amount": "280",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "MAV (4–6 axles) / HCM / EME",
+      "amount": "405",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "490",
+      "from": "2017-04-01",
+      "to": "2018-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2017"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "90",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "145",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Bus / Truck (up to 2 axles)",
+      "amount": "300",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "3-axle commercial",
+      "amount": "325",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "MAV (4–6 axles) / HCM / EME",
+      "amount": "470",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "dankuni",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "570",
+      "from": "2021-04-01",
+      "to": "2022-03-31",
+      "status": "official",
+      "sources": [
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    }
+  ],
+  "observations": [
+    {
+      "subject": "tundla",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "45",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "tundla",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "75",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "tundla",
+      "vehicle": "Bus / Truck (up to 2 axles)",
+      "amount": "160",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "tundla",
+      "vehicle": "MAV (3 axles)",
+      "amount": "175",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "tundla",
+      "vehicle": "MAV (4–6 axles) / HCM / EME",
+      "amount": "250",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "tundla",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "305",
+      "period": "December 2013 tender · effective dates unstated",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "Car / Jeep / Van / LMV",
+      "amount": "25",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "LCV / LGV / Minibus",
+      "amount": "45",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "Bus / Truck (2 axles)",
+      "amount": "95",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "3-axle commercial",
+      "amount": "95",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "MAV (4–6 axles)",
+      "amount": "95",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "HCM / EME",
+      "amount": "175",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    },
+    {
+      "subject": "khandi-obri",
+      "vehicle": "Oversized (7+ axles)",
+      "amount": "95",
+      "period": "Undated tender annex · effective dates unstated",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    }
+  ],
+  "checks": [
+    {
+      "subject": "brijghat",
+      "sources": [
+        "nr-brij-2014",
+        "nr-brij-2015"
+      ],
+      "notes": "Historical Brijghat at km 88.500 on NH 24, Hapur to Garhmukteshwar. The later project study places Garh at km 90.661. The earlier terms cannot establish the present fee or prove uninterrupted operation."
+    },
+    {
+      "subject": "dankuni",
+      "sources": [
+        "nr-dankuni-2017",
+        "nr-dankuni-2021"
+      ],
+      "notes": "Earlier public tender for km 646.005 on the Palsit–Dankuni section of NH 2. The tender does not resolve competing FY 2026–27 study values or prove the agency was appointed."
+    },
+    {
+      "subject": "tundla",
+      "sources": [
+        "nr-tundla-2013"
+      ],
+      "notes": "The tender covers km 225.000 on NH 2, Tundla to Makhanpur. The cited notification date of 7 February 2013 and the tender issue date do not establish a validity window."
+    },
+    {
+      "subject": "khandi-obri",
+      "sources": [
+        "nr-khandi"
+      ],
+      "notes": "Kherwara to Ratanpur on former NH 8, km 348.450. The sheet gives neither a validity period nor an issue date. Its directory name is not evidence of either."
+    }
+  ]
+}
