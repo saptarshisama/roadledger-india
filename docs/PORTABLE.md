@@ -1,4 +1,8 @@
-# RoadLedger local viewer
+# RoadLedger 1.1 · Local viewer
+
+Open the [toll register](http://127.0.0.1:4173/#/tolls), the [historical fee archive](http://127.0.0.1:4173/#/tolls/archive) or the [Hyderabad route table](http://127.0.0.1:4173/#/tolls/hyderabad) after starting the viewer. The 24-plaza evidence table in PLAZAS.md links to the underlying documents and local records.
+
+Only the four Chennai flat schedules cover the review date, 31 December 2026. For the 24 additional investigations, the register separates historical evidence, fee rights, systems operation and agency work. The 1 March 2022 archive is a third-party copy. No new current price or current booth contractor was verified. Database edition IDs are local. Use the catalogue digest to match releases.
 
 Extract this folder before use. You need Node.js 22.11 or newer with the built-in SQLite module. Windows users can double-click **Start RoadLedger.cmd**. On any platform, run the following command in this folder.
 

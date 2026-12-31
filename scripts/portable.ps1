@@ -18,6 +18,7 @@ foreach ($name in 'index.mjs','database.mjs','api.mjs') {
 Copy-Item -LiteralPath (Join-Path $project 'dist') -Destination $stage -Recurse
 Copy-Item -LiteralPath (Join-Path $project 'docs/PORTABLE.md') -Destination (Join-Path $stage 'README.md')
 Copy-Item -LiteralPath (Join-Path $project 'docs/Start RoadLedger.cmd') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $project 'docs/phase2/PLAZAS.md') -Destination $stage
 Push-Location $project
 try {
   $result = node --experimental-sqlite server/backup.mjs $databaseDir

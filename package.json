@@ -1,6 +1,6 @@
 {
   "name": "roadledger-india",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js --host 127.0.0.1",
-    "prepare:data": "node scripts/prepare.mjs",
+    "prepare:data": "node scripts/prepare.mjs && node scripts/plazas.mjs --write",
     "backup": "node --experimental-sqlite server/backup.mjs",
     "ingest": "node --experimental-sqlite server/ingest.mjs",
     "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build",
@@ -16,7 +16,7 @@
     "setup": "npm run ingest && npm run build",
     "test": "node --experimental-sqlite --test tests/backend/*.test.mjs tests/audit/*.test.mjs tests/ui/*.test.mjs",
     "test:e2e": "node node_modules/@playwright/test/cli.js test",
-    "check:data": "node scripts/prepare.mjs --check",
+    "check:data": "node scripts/prepare.mjs --check && node scripts/plazas.mjs",
     "check:service": "node --experimental-sqlite tests/audit/service-check.mjs",
     "refresh": "npm run check:data && node --experimental-sqlite scripts/refresh.mjs"
   },
