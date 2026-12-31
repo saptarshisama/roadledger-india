@@ -1,0 +1,12 @@
+node_modules/
+var/
+dist/
+.npm-cache/
+*.sqlite*
+.tmp/
+playwright-report/
+test-results/
+.env*
+*.log
+*.tsbuildinfo
+
