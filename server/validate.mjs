@@ -3,7 +3,7 @@ import { isIP } from 'node:net'
 const statuses = ['official', 'audited', 'contract', 'corroborated', 'derived', 'estimated', 'unverified', 'disputed', 'company']
 const roles = ['authority', 'owner', 'operator', 'collector', 'concessionaire', 'contractor', 'maintenance', 'parent', 'lender', 'beneficiary', 'investor', 'trust']
 const metrics = [
-  'projectCost', 'approvedCost', 'revisedCost', 'actualExpenditure', 'constructionCost', 'landCost',
+  'projectCost', 'approvedCost', 'awardCost', 'revisedCost', 'actualExpenditure', 'constructionCost', 'landCost',
   'publicContribution', 'privateContribution', 'grant', 'debt', 'equity', 'grossToll', 'annuity',
   'maintenance', 'premium', 'revenueShare', 'tollRevenue', 'concessionFee',
 ]
@@ -114,6 +114,7 @@ export function validate(catalog) {
   check(catalog.projects.length && catalog.sources.length, 'At least one project and one source are required')
   const ids = new Set()
   const sourceIds = new Set()
+  const auditedSources = new Set()
   const entities = new Set()
   const byProject = new Map()
   const plazas = new Set()
@@ -136,6 +137,11 @@ export function validate(catalog) {
     objectShape(row, label, [...required, 'sources'], [...optional, 'notes'], [...structured, 'sources'])
     stringList(row.sources, label + '.sources')
     for (const id of row.sources) check(sourceIds.has(id), label + ' has unknown source ' + id)
+    if (label.startsWith('facts[') || label.startsWith('rates[')) {
+      check(row.status !== 'audited' || row.sources.some(id => auditedSources.has(id)),
+        label + ' requires audited source evidence')
+      check(row.status !== 'derived' || row.notes, label + ' requires a derivation in notes')
+    }
     if (required.includes('id')) {
       register(row.id, label)
       entities.add(row.id)
@@ -148,6 +154,7 @@ export function validate(catalog) {
     objectShape(row, label, ['id', 'title', 'publisher', 'url', 'retrieved', 'locator', 'period', 'method', 'status'], ['published', 'notes'])
     register(row.id, label)
     sourceIds.add(row.id)
+    if (row.status === 'audited') auditedSources.add(row.id)
     webUrl(row.url, label + '.url')
     dateRange(row.published, row.retrieved, label + ' publication/retrieval')
     check(row.retrieved <= catalog.asOf, label + ' was retrieved after the review cutoff')

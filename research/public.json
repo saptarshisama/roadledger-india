@@ -1,0 +1,1162 @@
+{
+  "asOf": "2026-12-31",
+  "projects": [
+    {
+      "id": "pub-dwarka-1",
+      "name": "Dwarka Expressway · Package I",
+      "highway": "NH 248BB",
+      "states": [
+        "Delhi"
+      ],
+      "category": "Expressway",
+      "start": "Shivmurti Chowk",
+      "end": "Rail underbridge near Dwarka Sector 21",
+      "path": [
+        [
+          77.108,
+          28.534
+        ],
+        [
+          77.1,
+          28.537
+        ],
+        [
+          77.091,
+          28.538
+        ],
+        [
+          77.082,
+          28.54
+        ],
+        [
+          77.074,
+          28.542
+        ],
+        [
+          77.065,
+          28.544
+        ],
+        [
+          77.058,
+          28.547
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "5.9",
+      "scope": "Eight lanes in Delhi between km −0.600 and km 5.300. This package covers the eastern end of the Dwarka Expressway.",
+      "model": "EPC",
+      "status": "Operational",
+      "notes": "NHAI lists 24 September 2020 as the appointed date. The opening date records the formal inauguration of the Delhi section. The map approximates the package boundaries.",
+      "sources": [
+        "pub-nhai-dec",
+        "pub-dwarka",
+        "pub-gati",
+        "pub-dwarka-pmo"
+      ],
+      "opened": "2025-08-17"
+    },
+    {
+      "id": "pub-padra-vadodara",
+      "name": "Padra–Vadodara · Package I",
+      "highway": "NE 4",
+      "states": [
+        "Gujarat"
+      ],
+      "category": "Expressway",
+      "start": "Padra",
+      "end": "Vadodara",
+      "path": [
+        [
+          73.105,
+          22.27
+        ],
+        [
+          73.103,
+          22.284
+        ],
+        [
+          73.099,
+          22.303
+        ],
+        [
+          73.096,
+          22.321
+        ],
+        [
+          73.097,
+          22.337
+        ],
+        [
+          73.091,
+          22.354
+        ],
+        [
+          73.078,
+          22.37
+        ],
+        [
+          73.074,
+          22.387
+        ],
+        [
+          73.077,
+          22.405
+        ],
+        [
+          73.077,
+          22.422
+        ],
+        [
+          73.086,
+          22.435
+        ],
+        [
+          73.099,
+          22.452
+        ],
+        [
+          73.117,
+          22.46
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "23.74",
+      "scope": "Eight lanes between km 355.000 and km 378.740 of the Vadodara–Mumbai arm of the Delhi–Mumbai Expressway, Phase IA.",
+      "model": "HAM",
+      "status": "Operational",
+      "concessionStart": "2019-01-18",
+      "concessionEnd": "2037-04-01",
+      "duration": "730 days for construction, then 15 years for operation and maintenance",
+      "obligations": "VK1 operates and maintains the section. The September 2026 valuation assumes fixed-price maintenance by IRB through FY 2036–37.",
+      "revenueShare": "NHAI pays the concessionaire in 30 half-yearly instalments plus interest and maintenance payments. No toll share for VK1 is established here.",
+      "notes": "IRB’s financing announcement gives 23.40 km. NHAI and the fund give 23.74 km. Provisional operation from 2 April 2022 established annuity eligibility. The completion certificate followed on 30 August 2022. The end date is scheduled.",
+      "sources": [
+        "pub-nhai-dec",
+        "pub-vme",
+        "pub-vk-close",
+        "pub-vk-asset",
+        "pub-vk-half",
+        "pub-vk-value",
+        "pub-gati"
+      ]
+    },
+    {
+      "id": "pub-jujuwa-gandeva",
+      "name": "Jujuwa–Gandeva · Package VIII",
+      "highway": "NE 4",
+      "states": [
+        "Gujarat"
+      ],
+      "category": "Expressway",
+      "start": "Jujuwa",
+      "end": "Gandeva",
+      "path": [
+        [
+          72.988,
+          20.576
+        ],
+        [
+          72.999,
+          20.61
+        ],
+        [
+          73.016,
+          20.642
+        ],
+        [
+          73.039,
+          20.67
+        ],
+        [
+          73.055,
+          20.702
+        ],
+        [
+          73.063,
+          20.737
+        ],
+        [
+          73.075,
+          20.751
+        ],
+        [
+          73.076,
+          20.787
+        ],
+        [
+          73.082,
+          20.823
+        ],
+        [
+          73.08,
+          20.84
+        ],
+        [
+          73.074,
+          20.857
+        ],
+        [
+          73.074,
+          20.87
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "36",
+      "scope": "Eight lanes on the Vadodara–Mumbai arm of the Delhi–Mumbai Expressway. Parliament reports 36 km for the original package.",
+      "model": "EPC",
+      "status": "Awaiting re-award",
+      "notes": "The July 2026 reply reports termination and fresh bidding. Its km 154.600 to 190.000 boundaries span 35.4 km, despite the 36 km stated length. NHAI gives 35.4 km for the remaining work. Costs cover the original package. The line approximates the stated boundaries.",
+      "sources": [
+        "pub-balance",
+        "pub-vme",
+        "pub-gujarat",
+        "pub-gati"
+      ]
+    },
+    {
+      "id": "pub-dhubri-phulbari",
+      "name": "Dhubri–Phulbari bridge",
+      "highway": "NH 127B",
+      "states": [
+        "Assam",
+        "Meghalaya"
+      ],
+      "category": "National highway",
+      "start": "Dhubri",
+      "end": "Phulbari",
+      "path": [
+        [
+          89.986,
+          26.019
+        ],
+        [
+          90.037,
+          25.886
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "19.282",
+      "scope": "Four-lane bridge over the Brahmaputra between Assam and Meghalaya, including approach roads.",
+      "model": "EPC",
+      "status": "Under construction",
+      "notes": "NHIDCL reports an appointed date of 15 December 2020 and 82.64% physical progress on 30 November 2026. It lists 12 September 2028 for completion. The line joins nearby towns.",
+      "sources": [
+        "pub-bridge",
+        "pub-bridge-epc",
+        "pub-jica",
+        "geonames"
+      ]
+    },
+    {
+      "id": "pub-ghoti-palghar",
+      "name": "Ghoti–Palghar",
+      "highway": "NH 160A",
+      "states": [
+        "Maharashtra"
+      ],
+      "category": "National highway",
+      "start": "Ghoti",
+      "end": "Palghar",
+      "path": [
+        [
+          73.636,
+          19.723
+        ],
+        [
+          73.529,
+          19.933
+        ],
+        [
+          73.34,
+          19.937
+        ],
+        [
+          73.227,
+          19.912
+        ],
+        [
+          72.91,
+          19.724
+        ],
+        [
+          72.765,
+          19.697
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "154.635",
+      "scope": "Upgrade to two and four lanes with paved shoulders between Ghoti and Palghar.",
+      "model": "EPC",
+      "status": "Approved",
+      "notes": "The Cabinet approval covers civil works and land acquisition. The map joins approximate locations along the corridor.",
+      "sources": [
+        "pub-ghoti-cabinet",
+        "geonames"
+      ]
+    },
+    {
+      "id": "pub-kaliabor-numaligarh",
+      "name": "Kaliabor–Numaligarh",
+      "highway": "NH 715",
+      "states": [
+        "Assam"
+      ],
+      "category": "National highway",
+      "start": "Kaliabor",
+      "end": "Numaligarh",
+      "path": [
+        [
+          92.928,
+          26.538
+        ],
+        [
+          92.97,
+          26.586
+        ],
+        [
+          93.408,
+          26.589
+        ],
+        [
+          93.601,
+          26.64
+        ],
+        [
+          93.722,
+          26.622
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "85.675",
+      "scope": "Four-laning through the Kaziranga area with an elevated section to allow wildlife movement. Figures cover the approved 85.675 km scheme.",
+      "model": "EPC",
+      "status": "Approved",
+      "notes": "The March 2026 update gives ₹6,956 crore, ₹1 crore below the Cabinet figure. The difference is unexplained. NHAI’s December inventory also lists a distinct 85.86 km HAM entry. The two entries are kept separate.",
+      "sources": [
+        "pub-assam-cabinet",
+        "pub-assam-bids",
+        "pub-balance",
+        "geonames"
+      ]
+    },
+    {
+      "id": "pub-gudebellur-mahabubnagar",
+      "name": "Gudebellur–Mahabubnagar",
+      "highway": "NH 167",
+      "states": [
+        "Telangana"
+      ],
+      "category": "National highway",
+      "start": "Gudebellur",
+      "end": "Mahabubnagar",
+      "path": [
+        [
+          77.387,
+          16.415
+        ],
+        [
+          77.516,
+          16.501
+        ],
+        [
+          77.729,
+          16.602
+        ],
+        [
+          77.842,
+          16.621
+        ],
+        [
+          77.986,
+          16.744
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "80.01",
+      "scope": "Four-lane widening on the Hyderabad–Panaji corridor in Telangana.",
+      "model": "HAM",
+      "status": "Approved",
+      "notes": "The ₹459.11 crore pre-construction allowance combines land and other items. A separate land amount is unavailable. The map joins approximate locations along the corridor.",
+      "sources": [
+        "pub-tg-cabinet",
+        "geonames"
+      ]
+    }
+  ],
+  "plazas": [],
+  "organizations": [
+    {
+      "id": "pub-jk-jm",
+      "name": "J. Kumar and J. Mhatre (JV)",
+      "kind": "Construction joint venture",
+      "sources": [
+        "pub-nhai-dec"
+      ]
+    },
+    {
+      "id": "pub-vk1",
+      "name": "VK1 Expressway Limited",
+      "kind": "Project company",
+      "sources": [
+        "pub-vk-annual",
+        "pub-vk-asset",
+        "pub-vk-value"
+      ],
+      "notes": "Previously VK1 Expressway Private Limited. Conversion to a public limited company took effect on 27 April 2023."
+    },
+    {
+      "id": "pub-lt",
+      "name": "Larsen & Toubro Limited",
+      "kind": "Engineering and construction company",
+      "sources": [
+        "pub-bridge"
+      ]
+    },
+    {
+      "id": "pub-nhidcl",
+      "name": "National Highways & Infrastructure Development Corporation Limited",
+      "kind": "Public authority",
+      "sources": [
+        "pub-bridge",
+        "pub-bridge-epc"
+      ]
+    },
+    {
+      "id": "pub-jica-agency",
+      "name": "Japan International Cooperation Agency",
+      "kind": "Bilateral development agency",
+      "sources": [
+        "pub-jica"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "pub-dwarka-1",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-nhai-dec"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "Section 4 covers the national highway. Individual land acquisition records are outside this disclosure."
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-bridge"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "Section 4 covers the national highway. Individual land acquisition records are outside this disclosure."
+    },
+    {
+      "subject": "pub-ghoti-palghar",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-ghoti-cabinet"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "Section 4 covers the national highway. Individual land acquisition records are outside this disclosure."
+    },
+    {
+      "subject": "pub-kaliabor-numaligarh",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-assam-cabinet"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "Section 4 covers the national highway. Individual land acquisition records are outside this disclosure."
+    },
+    {
+      "subject": "pub-gudebellur-mahabubnagar",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-tg-cabinet"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "Section 4 covers the national highway. Individual land acquisition records are outside this disclosure."
+    },
+    {
+      "subject": "pub-dwarka-1",
+      "role": "authority",
+      "organizationId": "nhai",
+      "sources": [
+        "pub-dwarka",
+        "pub-nhai-dec"
+      ],
+      "period": "Package I"
+    },
+    {
+      "subject": "pub-dwarka-1",
+      "role": "contractor",
+      "organizationId": "pub-jk-jm",
+      "sources": [
+        "pub-nhai-dec"
+      ],
+      "period": "December 2018 award"
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "role": "authority",
+      "organizationId": "nhai",
+      "sources": [
+        "pub-vk-asset",
+        "pub-vk-value"
+      ],
+      "period": "Concession agreement"
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "role": "concessionaire",
+      "organizationId": "pub-vk1",
+      "sources": [
+        "pub-vk-asset",
+        "pub-vk-half"
+      ],
+      "period": "Scheduled concession",
+      "notes": "Agreement signed on 9 May 2018. The term starts on the appointed date.",
+      "from": "2019-01-18",
+      "to": "2037-04-01"
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "role": "operator",
+      "organizationId": "pub-vk1",
+      "sources": [
+        "pub-vk-asset",
+        "pub-vk-value"
+      ],
+      "period": "Operating period"
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "role": "investor",
+      "organizationId": "irb",
+      "sources": [
+        "pub-vk-close"
+      ],
+      "period": "October 2018 financial close",
+      "notes": "Original sponsor equity commitment."
+    },
+    {
+      "subject": "pub-vk1",
+      "role": "parent",
+      "organizationId": "irb",
+      "sources": [
+        "pub-vk-asset",
+        "pub-vk-annual"
+      ],
+      "period": "Before the October 2022 transfer"
+    },
+    {
+      "subject": "pub-vk1",
+      "role": "parent",
+      "organizationId": "irb-fund",
+      "sources": [
+        "pub-vk-asset",
+        "pub-vk-annual",
+        "pub-vk-value"
+      ],
+      "period": "Share transfer, holding confirmed September 2026",
+      "notes": "The fund reports acquiring all shares on 31 October 2022 after an agreement dated 13 October.",
+      "from": "2022-10-31"
+    },
+    {
+      "subject": "pub-jujuwa-gandeva",
+      "role": "authority",
+      "organizationId": "nhai",
+      "sources": [
+        "pub-balance",
+        "pub-vme"
+      ],
+      "period": "December 2026 balance works"
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "role": "authority",
+      "organizationId": "pub-nhidcl",
+      "sources": [
+        "pub-bridge",
+        "pub-bridge-epc"
+      ],
+      "period": "Construction phase"
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "role": "contractor",
+      "organizationId": "pub-lt",
+      "sources": [
+        "pub-bridge"
+      ],
+      "period": "November 2020 award"
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "role": "lender",
+      "organizationId": "pub-jica-agency",
+      "sources": [
+        "pub-jica"
+      ],
+      "period": "Second tranche, February 2024",
+      "notes": "JICA signed with India’s Ministry of Finance for the project."
+    },
+    {
+      "subject": "pub-kaliabor-numaligarh",
+      "role": "authority",
+      "organizationId": "nhai",
+      "sources": [
+        "pub-assam-bids",
+        "pub-balance"
+      ],
+      "period": "2026 procurement"
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-ne4",
+        "pub-nhai-dec"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "The Gazette lists NE 4 as a national highway. Section 4 covers the road, independently of any project company’s shareholding."
+    },
+    {
+      "subject": "pub-jujuwa-gandeva",
+      "role": "owner",
+      "organizationId": "union",
+      "sources": [
+        "nh-act",
+        "pub-ne4",
+        "pub-balance"
+      ],
+      "period": "Statutory vesting of national highways",
+      "notes": "The Gazette lists NE 4 as a national highway. Section 4 covers the road, independently of any project company’s shareholding."
+    }
+  ],
+  "facts": [
+    {
+      "subject": "pub-dwarka-1",
+      "metric": "awardCost",
+      "amount": "1349.00",
+      "period": "17 December 2018",
+      "basis": "Total awarded cost for Delhi package I",
+      "status": "official",
+      "sources": [
+        "pub-nhai-dec"
+      ]
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "awardCost",
+      "amount": "2043.00",
+      "period": "20 March 2018",
+      "basis": "Total awarded cost for package I",
+      "status": "official",
+      "sources": [
+        "pub-nhai-dec",
+        "pub-vk-close"
+      ]
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "projectCost",
+      "amount": "4374.64",
+      "period": "30 July 2026 reply",
+      "basis": "Ministry project cost for the full package",
+      "status": "official",
+      "sources": [
+        "pub-vme"
+      ],
+      "notes": "The reply does not reconcile the scope with the contract award or the project company’s cost."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "actualExpenditure",
+      "amount": "2647.76",
+      "period": "30 July 2026 reply",
+      "basis": "Package expenditure reported to Parliament",
+      "status": "official",
+      "sources": [
+        "pub-vme"
+      ],
+      "notes": "The disclosed amount has no breakdown by payer and is not identified as a final account."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "projectCost",
+      "amount": "2094.00",
+      "period": "30 September 2024",
+      "basis": "Project company cost in the fund report",
+      "status": "company",
+      "sources": [
+        "pub-vk-half"
+      ],
+      "notes": "₹20,940 million divided by ten. The Ministry gives a different amount for the package. No common cost breakdown is available."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "publicContribution",
+      "amount": "817",
+      "period": "October 2018 financial close",
+      "basis": "Planned NHAI construction support on the initial bid",
+      "status": "company",
+      "sources": [
+        "pub-vk-close",
+        "pub-vk-value"
+      ],
+      "notes": "The 2026 valuation gives an indexed bid of ₹2,331 crore and reports full payment of the 40% support. The original ₹817 crore commitment is a separate disclosure."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "debt",
+      "amount": "981",
+      "period": "October 2018 financial close",
+      "basis": "Lender financing arranged at financial close",
+      "status": "company",
+      "sources": [
+        "pub-vk-close"
+      ],
+      "notes": "Drawdowns and later balances are outside this figure."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "equity",
+      "amount": "245",
+      "period": "October 2018 financial close",
+      "basis": "Sponsor equity commitment announced by IRB",
+      "status": "company",
+      "sources": [
+        "pub-vk-close"
+      ],
+      "notes": "The amount paid in at that date is unconfirmed."
+    },
+    {
+      "subject": "pub-padra-vadodara",
+      "metric": "annuity",
+      "amount": "1018",
+      "period": "Forecast at 30 September 2026",
+      "basis": "Principal remaining over 21 half-yearly instalments through 2037",
+      "status": "estimated",
+      "sources": [
+        "pub-vk-value"
+      ],
+      "notes": "Excludes GST, interest and maintenance payments. The figure is a valuation forecast of future receipts."
+    },
+    {
+      "subject": "pub-jujuwa-gandeva",
+      "metric": "approvedCost",
+      "amount": "3208.58",
+      "period": "September 2022 report",
+      "basis": "Sanction for package VIII",
+      "status": "official",
+      "sources": [
+        "pub-gujarat"
+      ]
+    },
+    {
+      "subject": "pub-jujuwa-gandeva",
+      "metric": "projectCost",
+      "amount": "3820.20",
+      "period": "30 July 2026 reply",
+      "basis": "Ministry project cost for the original package",
+      "status": "official",
+      "sources": [
+        "pub-vme"
+      ],
+      "notes": "The report does not explain the change from the 2022 sanction or identify a revised sanction."
+    },
+    {
+      "subject": "pub-jujuwa-gandeva",
+      "metric": "actualExpenditure",
+      "amount": "198.02",
+      "period": "30 July 2026 reply",
+      "basis": "Expenditure reported against the original package",
+      "status": "official",
+      "sources": [
+        "pub-vme"
+      ]
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "metric": "projectCost",
+      "amount": "4997.04",
+      "period": "30 November 2026 inventory",
+      "basis": "Reported total project cost including approaches",
+      "status": "official",
+      "sources": [
+        "pub-bridge",
+        "pub-bridge-jan"
+      ],
+      "notes": "The January inventory lists ₹4,997.04 crore under the combined final sanctioned cost and project cost heading. The November inventory gives the same total."
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "metric": "awardCost",
+      "amount": "3165.99",
+      "period": "24 November 2020",
+      "basis": "Total awarded cost for bridge and approaches",
+      "status": "official",
+      "sources": [
+        "pub-bridge-jan",
+        "pub-bridge"
+      ],
+      "notes": "The January 2026 table gives ₹3,165.99 crore. The November table reports ₹3,166 crore to the nearest crore."
+    },
+    {
+      "subject": "pub-dhubri-phulbari",
+      "metric": "debt",
+      "amount": "1946",
+      "period": "20 February 2024 announcement",
+      "basis": "JICA loan agreement for the second tranche only",
+      "status": "estimated",
+      "sources": [
+        "pub-jica"
+      ],
+      "notes": "JICA’s approximate rupee value for ¥34,537 million. Disbursements and other tranches are excluded."
+    },
+    {
+      "subject": "pub-ghoti-palghar",
+      "metric": "approvedCost",
+      "amount": "3320.38",
+      "period": "February 2026 approval",
+      "basis": "Total approved capital including land acquisition",
+      "status": "official",
+      "sources": [
+        "pub-ghoti-cabinet"
+      ]
+    },
+    {
+      "subject": "pub-ghoti-palghar",
+      "metric": "constructionCost",
+      "amount": "2594.49",
+      "period": "February 2026 approval",
+      "basis": "Approved civil works component",
+      "status": "official",
+      "sources": [
+        "pub-ghoti-cabinet"
+      ]
+    },
+    {
+      "subject": "pub-ghoti-palghar",
+      "metric": "landCost",
+      "amount": "725.89",
+      "period": "February 2026 approval",
+      "basis": "Approved land acquisition component",
+      "status": "official",
+      "sources": [
+        "pub-ghoti-cabinet"
+      ]
+    },
+    {
+      "subject": "pub-kaliabor-numaligarh",
+      "metric": "approvedCost",
+      "amount": "6957",
+      "period": "October 2025 approval",
+      "basis": "Total capital approved for the 85.675 km EPC scheme",
+      "status": "official",
+      "sources": [
+        "pub-assam-cabinet",
+        "pub-assam-bids"
+      ],
+      "notes": "The March 2026 bidding update gives ₹6,956 crore for 85.6 km. The approval remains a separate figure. The sources do not reconcile the ₹1 crore difference."
+    },
+    {
+      "subject": "pub-kaliabor-numaligarh",
+      "metric": "constructionCost",
+      "amount": "4829",
+      "period": "October 2025 approval",
+      "basis": "Approved civil works component",
+      "status": "official",
+      "sources": [
+        "pub-assam-cabinet"
+      ]
+    },
+    {
+      "subject": "pub-kaliabor-numaligarh",
+      "metric": "landCost",
+      "amount": "622",
+      "period": "October 2025 approval",
+      "basis": "Approved land acquisition component",
+      "status": "official",
+      "sources": [
+        "pub-assam-cabinet"
+      ],
+      "notes": "The civil works and land amounts account for only part of the total capital cost."
+    },
+    {
+      "subject": "pub-gudebellur-mahabubnagar",
+      "metric": "approvedCost",
+      "amount": "3175.08",
+      "period": "February 2026 approval",
+      "basis": "Total approved capital including bypasses and realignments",
+      "status": "official",
+      "sources": [
+        "pub-tg-cabinet"
+      ],
+      "notes": "The ₹1,868.90 crore civil allowance includes utility relocation. A separate construction-only amount is unavailable."
+    }
+  ],
+  "rates": [],
+  "sources": [
+    {
+      "id": "pub-nhai-dec",
+      "title": "Completed and provisionally completed projects",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Completed_01-12-2026.pdf#page=32",
+      "retrieved": "2026-12-31",
+      "locator": "Page 32, item 271 and page 35, item 293",
+      "period": "1 December 2026 inventory",
+      "method": "Matched chainage and package to the awarded cost, length, contractor or concessionaire and appointed date.",
+      "status": "official"
+    },
+    {
+      "id": "pub-dwarka",
+      "title": "Rajya Sabha question 1530 on road accidents in Delhi and annexed NHAI projects",
+      "publisher": "Ministry of Road Transport and Highways",
+      "url": "https://sansad.in/getFile/annex/260/AU1530.pdf?source=pqars#page=2",
+      "published": "2023-08-02",
+      "retrieved": "2026-12-31",
+      "locator": "Annexure, package I on page 2",
+      "period": "2 August 2023 reply",
+      "method": "Checked the Delhi section, project authority and package boundaries.",
+      "status": "official"
+    },
+    {
+      "id": "pub-vme",
+      "title": "Lok Sabha unstarred question 2062 on the Vadodara–Mumbai Expressway",
+      "publisher": "Ministry of Road Transport and Highways",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2062_kO29gE.pdf#page=3",
+      "published": "2026-07-30",
+      "retrieved": "2026-12-31",
+      "locator": "Annexure, pages 3–4, items 1 and 8",
+      "period": "30 July 2026 reply",
+      "method": "Read project cost and expenditure as separate package disclosures. Matched the two rows by endpoints and package number.",
+      "status": "official"
+    },
+    {
+      "id": "pub-vk-close",
+      "title": "Financial close for the Vadodara–Kim hybrid annuity project",
+      "publisher": "IRB Infrastructure Developers Limited",
+      "url": "https://www.irb.co.in/home/2018/10/19/irb-infra-achieves-financial-closure-for-3rd-ham-project-in-a-months-span-following-two-successive-closures-last-month/",
+      "published": "2018-10-19",
+      "retrieved": "2026-12-31",
+      "locator": "Release dated 18 October, financing highlights",
+      "period": "October 2018",
+      "method": "Separated the announced NHAI support, developer equity and lender commitments.",
+      "status": "company",
+      "notes": "The release gives 23.40 km. NHAI and the fund later give 23.74 km."
+    },
+    {
+      "id": "pub-vk-asset",
+      "title": "Vadodara Kim Expressway, part of the Delhi–Mumbai Expressway",
+      "publisher": "IRB InvIT Fund",
+      "url": "https://www.irbinvit.co.in/projects/vadodara-kim-expressway-part-of-prestigious-delhi-mumbai-expressway-project/",
+      "published": "2023-10-10",
+      "retrieved": "2026-12-31",
+      "locator": "Project profile, opening paragraphs",
+      "period": "Concession agreement and October 2022 transfer",
+      "method": "Matched the project company, authority, contract terms and share transfer.",
+      "status": "company"
+    },
+    {
+      "id": "pub-vk-annual",
+      "title": "IRB InvIT Fund annual report 2022–23",
+      "publisher": "IRB InvIT Fund",
+      "url": "https://www.irbinvit.co.in/Annual_Report%E2%80%932022-23.pdf#page=117",
+      "retrieved": "2026-12-31",
+      "locator": "Pages 13, 18, 117 and 136, VK1 disclosures",
+      "period": "FY 2022–23 and subsequent events",
+      "method": "Checked the acquisition and change of company name following conversion to a public limited company.",
+      "status": "company"
+    },
+    {
+      "id": "pub-vk-half",
+      "title": "IRB InvIT Fund half-yearly report to September 2024",
+      "publisher": "IRB InvIT Fund",
+      "url": "https://www.irbinvit.co.in/wp-content/uploads/2024/11/Half_yearly_report_signed.pdf#page=80",
+      "published": "2024-11-14",
+      "retrieved": "2026-12-31",
+      "locator": "Annexure B, page 80, VK1 column",
+      "period": "30 September 2024",
+      "method": "Read the concession dates and project company cost. Converted ₹20,940 million to ₹2,094 crore by dividing by ten.",
+      "status": "company"
+    },
+    {
+      "id": "pub-vk-value",
+      "title": "IRB InvIT Fund valuation as of 30 September 2026",
+      "publisher": "KPMG Valuation Services for IRB InvIT Fund",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBINVIT_29102026150139_ValuationReportIRBInvITFundSd.pdf#page=60",
+      "published": "2026-10-29",
+      "retrieved": "2026-12-31",
+      "locator": "Section 5.6, PDF pages 60–61, VK1",
+      "period": "30 September 2026 valuation",
+      "method": "Read the ownership, completion, indexed bid and remaining annuity forecast. The valuation uses management data and projections.",
+      "status": "estimated"
+    },
+    {
+      "id": "pub-balance",
+      "title": "Projects remaining for award",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Balance_For_Award_01-Dec-2026.pdf#page=10",
+      "retrieved": "2026-12-31",
+      "locator": "Page 10, item 152 and page 6, items 86–87",
+      "period": "1 December 2026 inventory",
+      "method": "Matched balance works by chainage and length. Kept separate packages and delivery models distinct.",
+      "status": "official"
+    },
+    {
+      "id": "pub-gujarat",
+      "title": "Gujarat highway projects and sanctions",
+      "publisher": "Press Information Bureau",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/sep/doc2022921106801.pdf#page=4",
+      "retrieved": "2026-12-31",
+      "locator": "Page 4, Vadodara–Mumbai Expressway package VIII",
+      "period": "September 2022",
+      "method": "Read the package sanction independently from the later cost reported to Parliament.",
+      "status": "official",
+      "published": "2022-09-21"
+    },
+    {
+      "id": "pub-gati",
+      "title": "National highway geometry from GatiShakti",
+      "publisher": "MoRTH via GatiShakti and India Geodata",
+      "url": "https://yashveeeeeeer.github.io/india-geodata/datasets/infra-national-highways/",
+      "retrieved": "2026-12-31",
+      "locator": "GatiShakti_MORTH_National_Highways.geojsonl.7z, records 3776, 10229, 10231, 10234 and 10233",
+      "period": "2024 geometry",
+      "method": "Simplified a corridor trace and approximated package limits from the reported chainages. Rounded coordinates to three decimal places.",
+      "status": "derived",
+      "notes": "For orientation only. Geometry does not establish the completion date or legal road boundaries."
+    },
+    {
+      "id": "pub-bridge-epc",
+      "title": "Authority engineer for the Dhubri–Phulbari bridge",
+      "publisher": "National Highways & Infrastructure Development Corporation Limited",
+      "url": "https://www.nhidcl.com/en/node/2984",
+      "published": "2019-10-09",
+      "retrieved": "2026-12-31",
+      "locator": "Project title and procurement description",
+      "period": "October 2019",
+      "method": "Checked the engineering, procurement and construction delivery model.",
+      "status": "official"
+    },
+    {
+      "id": "pub-bridge",
+      "title": "Completed and ongoing projects in the project monitoring portal",
+      "publisher": "National Highways & Infrastructure Development Corporation Limited",
+      "url": "https://nhidcl.com/sites/default/files/2026-12/nhidcl-completed_and_ongoing_projects_status_per_pmp_data_lake_portal_30-11-2026.pdf#page=10",
+      "retrieved": "2026-12-31",
+      "locator": "Page 10, Assam, PMU Dhubri, row 114",
+      "period": "30 November 2026",
+      "method": "Read total project cost, rounded award value, contractor, appointed date and progress for the bridge and its approaches.",
+      "status": "official"
+    },
+    {
+      "id": "pub-jica",
+      "title": "Second loan agreement for the Dhubri–Phulbari bridge",
+      "publisher": "Japan International Cooperation Agency",
+      "url": "https://www.jica.go.jp/english/overseas/india/information/press/2023/20240220_01.html",
+      "published": "2024-02-20",
+      "retrieved": "2026-12-31",
+      "locator": "Opening description of the second tranche and bridge",
+      "period": "20 February 2024",
+      "method": "Used the agency’s approximate rupee equivalent of the signed yen loan. The figure covers the second tranche only.",
+      "status": "official"
+    },
+    {
+      "id": "pub-ghoti-cabinet",
+      "title": "Approval for the Ghoti–Palghar section of NH 160A",
+      "publisher": "Cabinet Committee on Economic Affairs via the Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227984&lang=1&reg=6",
+      "published": "2026-02-14",
+      "retrieved": "2026-12-31",
+      "locator": "Opening paragraph and project details",
+      "period": "Approval announced 14 February 2026",
+      "method": "Separated civil works and land acquisition within the approved amount.",
+      "status": "official"
+    },
+    {
+      "id": "pub-assam-cabinet",
+      "title": "Approval for the Kaliabor–Numaligarh section of NH 715",
+      "publisher": "Cabinet Committee on Economic Affairs via the Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173561&lang=2&reg=48",
+      "published": "2025-10-01",
+      "retrieved": "2026-12-31",
+      "locator": "Opening paragraph and project features table",
+      "period": "1 October 2025 approval",
+      "method": "Read sanctioned capital, civil works and land acquisition for the approved alignment.",
+      "status": "official"
+    },
+    {
+      "id": "pub-assam-bids",
+      "title": "Bidding for the highway through Kaziranga",
+      "publisher": "Ministry of Road Transport and Highways via the Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2239586&lang=1&reg=1",
+      "published": "2026-03-13",
+      "retrieved": "2026-12-31",
+      "locator": "NHAI bidding and capital cost disclosures",
+      "period": "March 2026 update",
+      "method": "Compared the later description and budget with the Cabinet approval.",
+      "status": "official"
+    },
+    {
+      "id": "pub-tg-cabinet",
+      "title": "Approval for the Gudebellur–Mahabubnagar section of NH 167",
+      "publisher": "Ministry of Road Transport and Highways via the Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227996&lang=2&reg=3",
+      "published": "2026-02-14",
+      "retrieved": "2026-12-31",
+      "locator": "Opening paragraph and Appendix I",
+      "period": "Approval announced 14 February 2026",
+      "method": "Read approved capital, civil works including utilities, and the combined pre-construction allowance.",
+      "status": "official"
+    },
+    {
+      "id": "pub-bridge-jan",
+      "title": "NHIDCL road works status, January 2026",
+      "publisher": "National Highways & Infrastructure Development Corporation Limited",
+      "url": "https://www.nhidcl.com/sites/default/files/2026-02/nhidcl_projects_status_as_on_31.01.2026_for_website_1.pdf#page=8",
+      "retrieved": "2026-12-31",
+      "locator": "Page 8, PMU Dhubri, item 100, PMIS 151239",
+      "period": "31 January 2026",
+      "method": "Read the joint final sanctioned cost and total project cost column and the more precise awarded amount. Matched project by PMU, corridor and project ID.",
+      "status": "official"
+    },
+    {
+      "id": "pub-dwarka-pmo",
+      "title": "Inauguration of the Delhi section of Dwarka Expressway and Urban Extension Road II",
+      "publisher": "Prime Minister’s Office via the Press Information Bureau",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2157281&lang=2&reg=48",
+      "published": "2025-08-17",
+      "retrieved": "2026-12-31",
+      "locator": "Opening statement and package I description",
+      "period": "17 August 2025",
+      "method": "Checked the official inauguration and package limits. Excluded the combined cost of the two roads.",
+      "status": "official"
+    },
+    {
+      "id": "pub-ne4",
+      "title": "Gazette notification S.O. 175(E) declaring NE 4 a national highway",
+      "publisher": "Ministry of Road Transport and Highways",
+      "url": "https://egazette.gov.in/WriteReadData/2020/215497.pdf#page=2",
+      "published": "2020-01-13",
+      "retrieved": "2026-12-31",
+      "locator": "Page 2, notification of 10 January 2020, table entry 562",
+      "period": "January 2020",
+      "method": "Matched the national highway designation for the Vadodara–Panvel expressway to NE 4 packages in the NHAI inventories.",
+      "status": "official"
+    }
+  ]
+}

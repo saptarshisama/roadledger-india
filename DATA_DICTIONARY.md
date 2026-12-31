@@ -34,6 +34,7 @@ Project `status` is editorial project state. `status` on sources, rates and fact
 | --- | --- |
 | `projectCost` | Reported project cost with the source's definition. It may contain more than civil work |
 | `approvedCost`, `revisedCost` | Original sanction and revision at the corresponding stage |
+| `awardCost` | Total awarded contract cost. An award is distinct from the sanction, civil-only cost and expenditure to date |
 | `actualExpenditure`, `constructionCost`, `landCost` | Observed spending, explicitly construction-only cost and land-acquisition cost. Check overlap |
 | `publicContribution`, `privateContribution`, `grant` | Capital source or support. Identify whether committed, scheduled or disbursed in the basis |
 | `debt`, `equity` | Financing instruments. Arranged capital and drawn amounts differ |

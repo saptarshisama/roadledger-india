@@ -1,0 +1,200 @@
+{
+  "retrieved": "2026-12-31",
+  "files": [
+    {
+      "file": "idfc.pdf",
+      "bytes": 372650,
+      "sha256": "cac4c7f0d749fc728027a69c531c101d323f7f70368491fce4ade8beea364e5d",
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/fast-tag/NPCI-List-for-Toll-Plazas.pdf",
+      "sourceIds": [
+        "npci-geo"
+      ]
+    },
+    {
+      "file": "nse.pdf",
+      "bytes": 48581516,
+      "sha256": "ed41c1aa3751735d19ddf3002cdb771ba6eb29e587b197aea5e09310867803fa",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_15032024031851_IntimationIMFilingofLOFfinalsd.pdf",
+      "sourceIds": [
+        "trust-overview",
+        "trust-gross",
+        "kg-asset",
+        "cg-asset",
+        "hm-asset",
+        "kt-asset",
+        "sy-asset",
+        "ae-asset",
+        "iw-asset",
+        "ut-asset",
+        "ya-asset",
+        "pd-asset",
+        "hyd-asset"
+      ]
+    },
+    {
+      "file": "transfer.pdf",
+      "bytes": 24277981,
+      "sha256": "263904426cbd6a342004596d30d74daac860ba94c0c9de38c9533c09f7c4586f",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBINVIT_29102026145252_OutcomeofBM_IRBINVITFUND_sd.pdf",
+      "sourceIds": [
+        "ownership"
+      ]
+    },
+    {
+      "file": "grossNov.pdf",
+      "bytes": 413685,
+      "sha256": "6b280f1fa6bb9bd3475bea79f81c2fee2042d5c50ddff1857fea44c9c62001af",
+      "url": "https://www.irbinvit.co.in/wp-content/uploads/2026/12/Update_of_IRB_InvIT_Tollcollection_sd.pdf",
+      "sourceIds": [
+        "inv-nov"
+      ]
+    },
+    {
+      "file": "kpmg.pdf",
+      "bytes": 18660967,
+      "sha256": "885c529303c33cc935ac89e895b652f40af5ae4a1a4c4e1934a8c6249cd4fe0c",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBINVIT_29102026150139_ValuationReportIRBInvITFundSd.pdf",
+      "sourceIds": [
+        "kg-terms",
+        "kg-rates",
+        "pcc-terms",
+        "cg-rates",
+        "hm-rates",
+        "kt-rates",
+        "sy-rates"
+      ]
+    },
+    {
+      "file": "nov.pdf",
+      "bytes": 765350,
+      "sha256": "29f1d5fb6f972b3c17e45913a62f6a44b14e735c46ff79fb472a38d4c460d255",
+      "url": "https://ihmcl.co.in/wp-content/uploads/2026/12/VC_wise_etc_data_nov-26.pdf",
+      "sourceIds": [
+        "etc-nov"
+      ]
+    },
+    {
+      "file": "mis.pdf",
+      "bytes": 1729254,
+      "sha256": "c487ca9fbd598323d37d6f186f7d148d53775a80bc27629234aa7f44b1c03698",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/O_and_M_PCC_mis_October_2026.pdf",
+      "sourceIds": [
+        "oa-mis"
+      ]
+    },
+    {
+      "file": "grant.pdf",
+      "bytes": 21750576,
+      "sha256": "50a71d19c99b473075187980b8a2134b8bbc3905d7322ddca2d4e3e204699e16",
+      "url": "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/05/IRBIT_25052023200744_IntimationValReport31032023IRBInfrastructureTrustfinalsd.pdf",
+      "sourceIds": [
+        "grant-awards"
+      ]
+    },
+    {
+      "file": "nhai.pdf",
+      "bytes": 1642132,
+      "sha256": "120e380ede5818a8a1e479d11c9424462ae5fe34d0fa73ac106484faf70df1a2",
+      "url": "https://nhai.gov.in/nhai/Doc/8oct14/RFP%20Telecom%2008%20Oct%202014.pdf",
+      "sourceIds": [
+        "nhai-geo"
+      ]
+    },
+    {
+      "file": "maha.pdf",
+      "bytes": 434215,
+      "sha256": "1928e84bac0d813a704e064b79942fd4d637a76c1d1221039e80bde5a6117b3b",
+      "url": "https://sansad.in/getFile/loksabhaquestions/annex/187/AU2_fJsZKK.pdf?source=pqals",
+      "sourceIds": [
+        "mah-receipts"
+      ]
+    },
+    {
+      "file": "private.pdf",
+      "bytes": 37942895,
+      "sha256": "68f95eb2aa583cdd37791437651008cf494db2fdbc07a9e514256b90e76a0159",
+      "url": "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/11/IRBIT_03112026211437_ValReport_-_Sept_2026_-_IRB_Infrastructure_Trust-sd.pdf",
+      "sourceIds": [
+        "private-terms",
+        "private-aadt",
+        "ae-rates",
+        "iw-rates",
+        "ut-rates",
+        "ya-rates",
+        "pd-rates"
+      ]
+    },
+    {
+      "file": "pd.pdf",
+      "bytes": 251406,
+      "sha256": "58cb1d1d1c9a88bbb18802ead614aaf92285c53eba4f871615c0326398150551",
+      "url": "https://nsearchives.nseindia.com/corporate/IRBIT_14072025224046_UpdateCODPDBOTIRBITsd.pdf",
+      "sourceIds": [
+        "pd-pcc"
+      ]
+    },
+    {
+      "file": "gaz.pdf",
+      "bytes": 565470,
+      "sha256": "cd94572a8b631a3718ff61a6f10c39cc860be9a3ef2044a5226a41ce82631091",
+      "url": "https://stationeryprinting.tn.gov.in/gazette/2025/18_II_2_2025.pdf",
+      "sourceIds": [
+        "tn-sh"
+      ]
+    },
+    {
+      "file": "tnsch.pdf",
+      "bytes": 7709456,
+      "sha256": "b6d1a429ec6f8d46e798a280a812c29239341bc1a720c465f7c79a603335a866",
+      "url": "https://tnidb.tn.gov.in/media/tender_documents/1-tansha-corr-2025-DCA_Schedules_CORR.pdf",
+      "sourceIds": [
+        "tn-locations"
+      ]
+    },
+    {
+      "file": "tn.pdf",
+      "bytes": 1034669,
+      "sha256": "f75cfc4e78fd3ae335353ede6129b53c1067f4596d48971e4050eac57b735d6c",
+      "url": "https://tnidb.tn.gov.in/media/tender_documents/1-tansha-corr-2025-Toll_Rates_Revision.pdf",
+      "sourceIds": [
+        "tn-25"
+      ]
+    },
+    {
+      "file": "tncurrent.pdf",
+      "bytes": 244972,
+      "sha256": "b198888cd75552ba240143b5d5869bee22e91315e455e052bf9e59c6f3661214",
+      "url": "https://tnrdc.com/wp-content/uploads/2026/11/CORR-TOLL-Rate-2026-2027.pdf",
+      "sourceIds": [
+        "tn-26"
+      ]
+    },
+    {
+      "file": "ash.pdf",
+      "bytes": 12154373,
+      "sha256": "6cd12191d993dc4e6c8140f98d1f69ffa9fa530ee5eae2ae9966c4382f834e5a",
+      "url": "https://www.ashokabuildcon.com/files/investors/subs/4-GVR-Financial-Statement-31032025-Final.pdf",
+      "sourceIds": [
+        "tn-spv"
+      ]
+    },
+    {
+      "file": "ash-ppt.pdf",
+      "bytes": 4024726,
+      "sha256": "e54f5109bea08e4aa4820c16bc6d7aabb5a15d89a45d944a47628190d08a511d",
+      "url": "https://www.ashokabuildcon.com/files/investors/presentations/ABL_BSE_NSE_%20Investor_Presentation_Q4%20FY2026.pdf",
+      "sourceIds": [
+        "tn-annuity"
+      ]
+    },
+    {
+      "file": "IN.zip",
+      "bytes": 15755793,
+      "sha256": "0ce9c0f4548edc103d736f725c08c470760d049568942bb8c543880902b7388c",
+      "url": "https://download.geonames.org/export/dump/IN.zip",
+      "sourceIds": [
+        "geonames"
+      ]
+    }
+  ]
+}

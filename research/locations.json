@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "id": "netc-geo",
+      "title": "NETC FASTag plaza master • Published geocodes",
+      "publisher": "National Payments Corporation of India / NETC",
+      "url": "https://www.netc.org.in/PDF/netc/Plaza-Master-June-2025.pdf#page=33",
+      "retrieved": "2026-12-31",
+      "locator": "PDF pp. 33, 50 and 59 • Codes 370021, 10006 and 180001",
+      "period": "June 2025",
+      "method": "Checked indexed primary table rows by code, name, state, district and coordinates against NHAI records and the project traffic studies.",
+      "status": "official",
+      "notes": "Used for locations only. The source may limit direct downloads. The recorded coordinates are documentary evidence and may share an upstream registry with NHAI."
+    },
+    {
+      "id": "npci-geo",
+      "title": "NPCI toll plaza list • FASTag locations",
+      "publisher": "NPCI list hosted by IDFC FIRST Bank",
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/fast-tag/NPCI-List-for-Toll-Plazas.pdf#page=2",
+      "retrieved": "2026-12-31",
+      "locator": "PDF pp. 2 and 4 • Tundla, Firozabad and Khandi Obri, Udaipur",
+      "period": "Undated copy viewed December 2026",
+      "method": "Read published latitude and longitude for matching plazas. Checked both numbers against the NHAI and NETC tables.",
+      "status": "corroborated",
+      "notes": "A second copy of the NPCI list. It is not an independent field measurement."
+    }
+  ],
+  "plazas": [
+    {
+      "id": "khandi-obri",
+      "name": "Khandi Obri",
+      "projectId": "udaipur-gujarat",
+      "state": "Rajasthan",
+      "point": [
+        73.627895,
+        23.993636
+      ],
+      "precision": "verified",
+      "location": "Km 348.450",
+      "traffic": "19,838 vehicles per day on average in FY 2025-26.",
+      "sources": [
+        "nhai-geo",
+        "ut-asset",
+        "ut-rates",
+        "etc-nov",
+        "private-aadt",
+        "netc-geo",
+        "npci-geo"
+      ],
+      "notes": "NHAI row 204 uses Khandi Obari on former NH 8 at km 348.450. NETC code 10006 gives the same coordinates. The traffic study confirms the chainage."
+    },
+    {
+      "id": "tundla",
+      "name": "Tundla",
+      "projectId": "agra-etawah",
+      "state": "Uttar Pradesh",
+      "point": [
+        78.272821,
+        27.218247
+      ],
+      "precision": "verified",
+      "location": "Km 224.950",
+      "traffic": "21,007 vehicles per day on average in FY 2025-26.",
+      "sources": [
+        "nhai-geo",
+        "ae-asset",
+        "ae-rates",
+        "etc-nov",
+        "private-aadt",
+        "netc-geo",
+        "npci-geo"
+      ],
+      "notes": "NHAI row 283 at km 225 on former NH 2 and NETC code 180001 give identical coordinates. The traffic study uses km 224.950, a 50 m chainage difference."
+    },
+    {
+      "id": "dankuni",
+      "name": "Dankuni",
+      "projectId": "palsit-dankuni",
+      "state": "West Bengal",
+      "point": [
+        88.288862,
+        22.698891
+      ],
+      "precision": "verified",
+      "location": "Km 646.005",
+      "traffic": "29,495 vehicles per day on average in FY 2025-26.",
+      "sources": [
+        "nhai-geo",
+        "pd-asset",
+        "pd-rates",
+        "etc-nov",
+        "private-aadt",
+        "netc-geo"
+      ],
+      "notes": "NHAI row 298 and NETC code 370021 give identical coordinates. Both the tender and the traffic study locate the plaza at km 646.005 on the former NH 2. The two FY 2026-27 tariff estimates remain disputed."
+    }
+  ]
+}

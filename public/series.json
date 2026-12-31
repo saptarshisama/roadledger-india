@@ -1,0 +1,214 @@
+{
+  "source": {
+    "id": "rs-1219",
+    "title": "Toll Collections on National Highways · Rajya Sabha question 1219",
+    "publisher": "Ministry of Road Transport and Highways",
+    "published": "2026-07-29",
+    "retrieved": "2026-12-31",
+    "url": "https://sansad.in/getFile/annex/271/AU1219_prheFA.pdf?source=pqars#page=4",
+    "locator": "Annexure B, pp. 4–5, state and summary rows",
+    "status": "official",
+    "period": "FY 2021–22 to FY 2025–26",
+    "method": "Manual transcription and visual cross-check in source order. Annexure B omits the unit. Nominal INR crore inferred from the four matching totals in Lok Sabha 3159, p. 2.",
+    "notes": "National highway and expressway user fees. Annual passes are shown separately for FY 2025–26. The geographical reporting basis may change across years."
+  },
+  "years": [
+    "2021–22",
+    "2022–23",
+    "2023–24",
+    "2024–25",
+    "2025–26"
+  ],
+  "states": {
+    "Andhra Pradesh": [
+      "2434.42",
+      "3273.86",
+      "3502.27",
+      "3718.55",
+      "4399.768"
+    ],
+    "Assam": [
+      "299.48",
+      "465.90",
+      "486.49",
+      "547.56",
+      "669.113"
+    ],
+    "Bihar": [
+      "1271.55",
+      "1566.07",
+      "1720.81",
+      "2036.94",
+      "2224.639"
+    ],
+    "Chhattisgarh": [
+      "481.89",
+      "865.75",
+      "1009.74",
+      "1146.65",
+      "1299.449"
+    ],
+    "Delhi": [
+      "1167.91",
+      "1786.08",
+      "2558.26",
+      "3016.73",
+      "142.371"
+    ],
+    "Goa": [
+      "0.00",
+      "0.00",
+      "0.00",
+      "0.00",
+      "1.202"
+    ],
+    "Gujarat": [
+      "3642.40",
+      "4518.96",
+      "4851.04",
+      "5450.20",
+      "6352.377"
+    ],
+    "Haryana": [
+      "485.62",
+      "1518.72",
+      "2072.34",
+      "1956.38",
+      "4024.465"
+    ],
+    "Himachal Pradesh": [
+      "37.11",
+      "55.64",
+      "113.97",
+      "171.00",
+      "95.167"
+    ],
+    "Jammu and Kashmir": [
+      "194.81",
+      "409.96",
+      "436.86",
+      "507.56",
+      "502.002"
+    ],
+    "Jharkhand": [
+      "422.19",
+      "607.32",
+      "818.21",
+      "894.55",
+      "1147.524"
+    ],
+    "Karnataka": [
+      "2351.26",
+      "3516.79",
+      "4086.18",
+      "4320.27",
+      "4779.370"
+    ],
+    "Kerala": [
+      "215.66",
+      "460.71",
+      "562.71",
+      "579.22",
+      "606.154"
+    ],
+    "Madhya Pradesh": [
+      "2472.96",
+      "3184.62",
+      "3858.43",
+      "4188.15",
+      "4343.552"
+    ],
+    "Maharashtra": [
+      "3386.20",
+      "4660.21",
+      "5352.53",
+      "6102.79",
+      "7053.711"
+    ],
+    "Meghalaya": [
+      "88.47",
+      "93.61",
+      "95.82",
+      "83.75",
+      "90.315"
+    ],
+    "Odisha": [
+      "685.64",
+      "1274.49",
+      "1745.10",
+      "1856.10",
+      "2104.775"
+    ],
+    "Punjab": [
+      "293.47",
+      "1188.16",
+      "1491.94",
+      "1574.03",
+      "1762.571"
+    ],
+    "Rajasthan": [
+      "3940.03",
+      "5053.58",
+      "5697.04",
+      "6289.22",
+      "7317.512"
+    ],
+    "Tamil Nadu": [
+      "2695.78",
+      "3817.49",
+      "4221.50",
+      "4459.41",
+      "4708.188"
+    ],
+    "Telangana": [
+      "1380.04",
+      "1826.27",
+      "2097.57",
+      "2310.87",
+      "2326.314"
+    ],
+    "Uttar Pradesh": [
+      "3626.53",
+      "4811.24",
+      "5774.42",
+      "6573.82",
+      "8862.123"
+    ],
+    "Uttarakhand": [
+      "324.23",
+      "458.27",
+      "533.61",
+      "581.73",
+      "369.487"
+    ],
+    "West Bengal": [
+      "2031.03",
+      "2618.71",
+      "2795.29",
+      "3042.66",
+      "3300.850"
+    ]
+  },
+  "total": [
+    "33928.66",
+    "48032.40",
+    "55882.12",
+    "61408.15",
+    "68483.00"
+  ],
+  "annualPass": [
+    null,
+    null,
+    null,
+    null,
+    "1795.18"
+  ],
+  "grandTotal": [
+    "33928.66",
+    "48032.40",
+    "55882.12",
+    "61408.15",
+    "70278.18"
+  ],
+  "unitEvidence": "https://sansad.in/getFile/loksabhaquestions/annex/186/AU3159_OcAAK8.pdf?source=pqals#page=2"
+}
