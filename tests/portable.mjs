@@ -17,7 +17,13 @@ const same = (src, dst = src) => assert.equal(digest(file(dst)), digest(readFile
 for (const script of ['index', 'database', 'api']) same('server/' + script + '.mjs')
 same('docs/PORTABLE.md', 'README.md')
 same('docs/phase2/PLAZAS.md', 'PLAZAS.md')
-same('docs/Start RoadLedger.cmd', 'Start RoadLedger.cmd')
+// Git exports the batch launcher with CRLF even when its working copy has LF.
+// Compare every command. Other files must match byte for byte.
+assert.equal(
+  file('Start RoadLedger.cmd').toString('utf8').replaceAll('\r\n', '\n'),
+  readFileSync('docs/Start RoadLedger.cmd', 'utf8').replaceAll('\r\n', '\n'),
+  'Start RoadLedger.cmd',
+)
 const assets = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())
   .map((f) => join(f.parentPath, f.name))
