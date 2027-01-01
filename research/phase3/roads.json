@@ -1,0 +1,995 @@
+{
+  "asOf": "2027-01-01",
+  "projects": [
+    {
+      "id": "corridor-delhi-mumbai",
+      "name": "Delhi–Mumbai Expressway · corridor",
+      "highway": "Delhi–Mumbai Expressway",
+      "states": [
+        "Delhi",
+        "Haryana",
+        "Rajasthan",
+        "Madhya Pradesh",
+        "Gujarat",
+        "Maharashtra"
+      ],
+      "category": "Expressway",
+      "start": "Sohna / Delhi-NCR connection",
+      "end": "Mumbai region and port connections",
+      "path": [
+        [
+          77.07,
+          28.27
+        ],
+        [
+          76.97,
+          27.76
+        ],
+        [
+          76.73,
+          27.11
+        ],
+        [
+          76.37,
+          26.58
+        ],
+        [
+          76.07,
+          25.66
+        ],
+        [
+          75.99,
+          25.13
+        ],
+        [
+          75.66,
+          24.37
+        ],
+        [
+          75.31,
+          23.62
+        ],
+        [
+          74.99,
+          23.21
+        ],
+        [
+          74.26,
+          22.83
+        ],
+        [
+          73.79,
+          22.72
+        ],
+        [
+          73.24,
+          22.41
+        ],
+        [
+          73.12,
+          21.79
+        ],
+        [
+          72.93,
+          21.21
+        ],
+        [
+          72.97,
+          20.41
+        ],
+        [
+          72.91,
+          19.86
+        ],
+        [
+          72.88,
+          19.46
+        ],
+        [
+          73.03,
+          18.98
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "1386",
+      "scope": "Planned corridor overview with several packages and spurs. Existing Padra–Vadodara and Jujuwa–Gandeva studies cover parts of this corridor and overlap this record.",
+      "model": "Corridor overview",
+      "status": "Partly operational",
+      "sources": [
+        "corr-delhi-mumbai-overview",
+        "corr-delhi-mumbai-trial"
+      ],
+      "notes": "Length is the ministry's approximate planned total. The 31 December 2026 notice announces a conditional trial in one unfinished Gujarat package. It does not establish whole-corridor completion. The schematic line is not a driving route."
+    },
+    {
+      "id": "corridor-samruddhi",
+      "name": "Mumbai–Nagpur Samruddhi Mahamarg",
+      "highway": "Samruddhi Mahamarg",
+      "states": [
+        "Maharashtra"
+      ],
+      "category": "Expressway",
+      "start": "Shivmadka near Nagpur",
+      "end": "Amane in Thane district",
+      "path": [
+        [
+          79.02,
+          21.02
+        ],
+        [
+          78.69,
+          20.82
+        ],
+        [
+          78.18,
+          20.77
+        ],
+        [
+          77.5,
+          20.5
+        ],
+        [
+          76.87,
+          20.24
+        ],
+        [
+          76.22,
+          19.98
+        ],
+        [
+          75.87,
+          19.87
+        ],
+        [
+          75.27,
+          19.83
+        ],
+        [
+          74.75,
+          19.84
+        ],
+        [
+          74.43,
+          19.77
+        ],
+        [
+          73.99,
+          19.83
+        ],
+        [
+          73.57,
+          19.7
+        ],
+        [
+          73.32,
+          19.53
+        ],
+        [
+          73.17,
+          19.39
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "701",
+      "scope": "State expressway connecting the Nagpur and Mumbai regions. This overview excludes connectors beyond its mainline.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-national-overview",
+        "corr-samruddhi-opening",
+        "corr-msrdc-identity"
+      ],
+      "opened": "2025-06-05",
+      "notes": "The recorded date marks the final inauguration referenced by the June 2025 announcement. Earlier phases opened before then. The line follows regional waypoints and remains approximate."
+    },
+    {
+      "id": "corridor-bengaluru-mysuru",
+      "name": "Bengaluru–Mysuru Expressway",
+      "highway": "NH 275",
+      "states": [
+        "Karnataka"
+      ],
+      "category": "Expressway",
+      "start": "Bengaluru outskirts",
+      "end": "Mysuru outskirts",
+      "path": [
+        [
+          77.5,
+          12.91
+        ],
+        [
+          77.4,
+          12.82
+        ],
+        [
+          77.31,
+          12.75
+        ],
+        [
+          77.2,
+          12.69
+        ],
+        [
+          77.08,
+          12.64
+        ],
+        [
+          76.94,
+          12.59
+        ],
+        [
+          76.84,
+          12.55
+        ],
+        [
+          76.72,
+          12.45
+        ],
+        [
+          76.66,
+          12.36
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "118",
+      "scope": "Access-controlled Bengaluru–Nidaghatta–Mysuru project, with bypasses near towns on the corridor.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-mysuru-opening",
+        "corr-mysuru-nhai",
+        "corr-mysuru-length-note"
+      ],
+      "opened": "2023-03-12",
+      "notes": "Length follows the inaugurated project and July 2023 NHAI report. A March 2023 NHAI release gives 117 km. This difference is retained and the line is not a surveyed alignment."
+    },
+    {
+      "id": "corridor-delhi-meerut",
+      "name": "Delhi–Meerut Expressway · project",
+      "highway": "Delhi–Meerut Expressway",
+      "states": [
+        "Delhi",
+        "Uttar Pradesh"
+      ],
+      "category": "Expressway",
+      "start": "Sarai Kale Khan, Delhi",
+      "end": "Meerut, with Hapur branch",
+      "path": [
+        [
+          77.27,
+          28.59
+        ],
+        [
+          77.32,
+          28.63
+        ],
+        [
+          77.4,
+          28.64
+        ],
+        [
+          77.48,
+          28.69
+        ],
+        [
+          77.58,
+          28.79
+        ],
+        [
+          77.64,
+          28.89
+        ],
+        [
+          77.65,
+          28.97
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "82",
+      "scope": "Multi-package project including the Dasna–Hapur branch. The principal Delhi–Meerut line is shown schematically.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-national-overview",
+        "corr-delhi-meerut-scope"
+      ],
+      "notes": "The reported project length includes a branch and cannot be treated as the length of the map line or one journey. The completion reference is 2021."
+    },
+    {
+      "id": "corridor-purvanchal",
+      "name": "Purvanchal Expressway",
+      "highway": "Purvanchal Expressway",
+      "states": [
+        "Uttar Pradesh"
+      ],
+      "category": "Expressway",
+      "start": "Chand Sarai, Lucknow district",
+      "end": "Haidaria, Ghazipur district",
+      "path": [
+        [
+          81.08,
+          26.73
+        ],
+        [
+          81.4,
+          26.64
+        ],
+        [
+          81.74,
+          26.55
+        ],
+        [
+          82.08,
+          26.39
+        ],
+        [
+          82.47,
+          26.23
+        ],
+        [
+          82.83,
+          26.14
+        ],
+        [
+          83.15,
+          26.04
+        ],
+        [
+          83.49,
+          25.89
+        ],
+        [
+          83.75,
+          25.77
+        ],
+        [
+          83.93,
+          25.63
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "340.824",
+      "scope": "State expressway across eastern Uttar Pradesh. Authority scope ends at Haidaria near NH 19.",
+      "model": "EPC",
+      "status": "Operational",
+      "sources": [
+        "corr-purvanchal"
+      ],
+      "opened": "2021-11-16",
+      "notes": "Inauguration and length follow the authority page. The drawn line only approximates the corridor between named regional locations."
+    },
+    {
+      "id": "corridor-bundelkhand",
+      "name": "Bundelkhand Expressway",
+      "highway": "Bundelkhand Expressway",
+      "states": [
+        "Uttar Pradesh"
+      ],
+      "category": "Expressway",
+      "start": "Bharatkoop, Chitrakoot district",
+      "end": "Kudrail, Etawah district",
+      "path": [
+        [
+          80.72,
+          25.2
+        ],
+        [
+          80.43,
+          25.48
+        ],
+        [
+          80.1,
+          25.72
+        ],
+        [
+          79.87,
+          25.98
+        ],
+        [
+          79.68,
+          26.22
+        ],
+        [
+          79.37,
+          26.52
+        ],
+        [
+          79.08,
+          26.73
+        ],
+        [
+          78.97,
+          26.91
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "296.070",
+      "scope": "State expressway from the Chitrakoot area to the Agra–Lucknow Expressway connection near Kudrail.",
+      "model": "EPC",
+      "status": "Operational",
+      "sources": [
+        "corr-bundelkhand"
+      ],
+      "opened": "2022-07-16",
+      "notes": "The authority publishes the project length with three decimal places. The map is approximate and is not a measured centreline."
+    },
+    {
+      "id": "corridor-atal-setu",
+      "name": "Atal Setu · Mumbai Trans Harbour Link",
+      "highway": "Mumbai Trans Harbour Link",
+      "states": [
+        "Maharashtra"
+      ],
+      "category": "Other",
+      "start": "Sewri, Mumbai",
+      "end": "Chirle near Nhava Sheva",
+      "path": [
+        [
+          72.88,
+          19
+        ],
+        [
+          72.91,
+          18.99
+        ],
+        [
+          72.95,
+          18.97
+        ],
+        [
+          73,
+          18.95
+        ],
+        [
+          73.04,
+          18.92
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "21.8",
+      "scope": "Cross-harbour road bridge and approaches connecting Mumbai to the mainland.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-atal-setu",
+        "corr-atal-setu-faq"
+      ],
+      "opened": "2024-01-13",
+      "notes": "Public traffic began on 13 January 2024 following the 12 January inauguration. MMRDA reports an approximate total length. The source's sea and land figures are rounded and are not summed here."
+    },
+    {
+      "id": "corridor-eastern-peripheral",
+      "name": "Eastern Peripheral Expressway",
+      "highway": "NE 2",
+      "states": [
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "category": "Expressway",
+      "start": "Kundli, Sonipat",
+      "end": "Palwal",
+      "path": [
+        [
+          77.1,
+          28.91
+        ],
+        [
+          77.27,
+          28.93
+        ],
+        [
+          77.4,
+          28.89
+        ],
+        [
+          77.55,
+          28.78
+        ],
+        [
+          77.61,
+          28.62
+        ],
+        [
+          77.55,
+          28.44
+        ],
+        [
+          77.39,
+          28.28
+        ],
+        [
+          77.34,
+          28.15
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "135",
+      "scope": "Eastern bypass of Delhi through Haryana and Uttar Pradesh.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-epe",
+        "corr-epe-opening"
+      ],
+      "opened": "2018-05-27",
+      "notes": "This corridor excludes the separate Western Peripheral Expressway. Approximate bends indicate the eastern route around Delhi."
+    },
+    {
+      "id": "corridor-dwarka",
+      "name": "Dwarka Expressway · corridor",
+      "highway": "NH 248BB",
+      "states": [
+        "Delhi",
+        "Haryana"
+      ],
+      "category": "Expressway",
+      "start": "Shiv Murti, Delhi",
+      "end": "Kherki Daula, Gurugram",
+      "path": [
+        [
+          77.108,
+          28.534
+        ],
+        [
+          77.082,
+          28.54
+        ],
+        [
+          77.058,
+          28.547
+        ],
+        [
+          77.027,
+          28.541
+        ],
+        [
+          76.997,
+          28.52
+        ],
+        [
+          76.98,
+          28.488
+        ],
+        [
+          76.96,
+          28.445
+        ],
+        [
+          76.951,
+          28.419
+        ]
+      ],
+      "precision": "approximate",
+      "scope": "Whole-corridor overview covering the Delhi and Haryana sections. It includes the separately studied Dwarka Package I and must not be added to that package.",
+      "model": "Corridor overview",
+      "status": "Operational",
+      "sources": [
+        "corr-dwarka-opening",
+        "pub-dwarka"
+      ],
+      "opened": "2025-08-17",
+      "notes": "The date records the later Delhi inauguration. Haryana's section was inaugurated in March 2024. No precise whole-corridor length is calculated from rounded section lengths. Map boundaries are approximate."
+    },
+    {
+      "id": "corridor-raipur-visakhapatnam",
+      "name": "Raipur–Visakhapatnam Economic Corridor",
+      "highway": "NH 130CD",
+      "states": [
+        "Chhattisgarh",
+        "Odisha",
+        "Andhra Pradesh"
+      ],
+      "category": "Expressway",
+      "start": "Jhanki near Raipur",
+      "end": "Visakhapatnam region",
+      "path": [
+        [
+          81.66,
+          21.1
+        ],
+        [
+          81.57,
+          20.72
+        ],
+        [
+          81.7,
+          20.38
+        ],
+        [
+          81.96,
+          20.06
+        ],
+        [
+          82.2,
+          19.78
+        ],
+        [
+          82.44,
+          19.43
+        ],
+        [
+          82.71,
+          19.13
+        ],
+        [
+          83,
+          18.76
+        ],
+        [
+          83.18,
+          18.32
+        ],
+        [
+          83.26,
+          17.94
+        ],
+        [
+          83.29,
+          17.76
+        ]
+      ],
+      "precision": "approximate",
+      "lengthKm": "464",
+      "scope": "Access-controlled economic corridor linking the Raipur region to the Andhra Pradesh coast through Odisha.",
+      "model": "Corridor overview",
+      "status": "Construction reported January 2026",
+      "sources": [
+        "corr-raipur",
+        "corr-raipur-nh"
+      ],
+      "notes": "The accepted construction report is dated 28 January 2026. Its expected package completion dates do not establish a completed corridor. The published length covers the programme and the mapped line remains schematic."
+    }
+  ],
+  "plazas": [],
+  "organizations": [
+    {
+      "id": "upeida",
+      "name": "Uttar Pradesh Expressways Industrial Development Authority",
+      "kind": "Public authority",
+      "sources": [
+        "corr-purvanchal",
+        "corr-bundelkhand"
+      ]
+    },
+    {
+      "id": "mmrda",
+      "name": "Mumbai Metropolitan Region Development Authority",
+      "kind": "Public authority",
+      "sources": [
+        "corr-atal-setu"
+      ]
+    },
+    {
+      "id": "msrdc",
+      "name": "Maharashtra State Road Development Corporation Limited",
+      "kind": "State government company",
+      "sources": [
+        "corr-msrdc-identity"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "corridor-delhi-mumbai",
+      "role": "authority",
+      "organizationId": "nhai",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-delhi-mumbai-trial"
+      ]
+    },
+    {
+      "subject": "corridor-samruddhi",
+      "role": "authority",
+      "organizationId": "msrdc",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-msrdc-identity"
+      ],
+      "notes": "NHAI identifies Samruddhi Mahamarg as MSRDC's road. The cited connecting spur is excluded from this corridor record."
+    },
+    {
+      "subject": "corridor-bengaluru-mysuru",
+      "role": "authority",
+      "organizationId": "nhai",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-mysuru-nhai"
+      ]
+    },
+    {
+      "subject": "corridor-purvanchal",
+      "role": "authority",
+      "organizationId": "upeida",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-purvanchal"
+      ]
+    },
+    {
+      "subject": "corridor-bundelkhand",
+      "role": "authority",
+      "organizationId": "upeida",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-bundelkhand"
+      ]
+    },
+    {
+      "subject": "corridor-atal-setu",
+      "role": "authority",
+      "organizationId": "mmrda",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-atal-setu"
+      ]
+    },
+    {
+      "subject": "corridor-atal-setu",
+      "role": "owner",
+      "organizationId": "mmrda",
+      "period": "Authority page cites Maharashtra's 4 February 2009 government resolution",
+      "sources": [
+        "corr-atal-setu"
+      ],
+      "notes": "This describes the authority's stated project ownership. Parcel title and acquisition records were not checked."
+    },
+    {
+      "subject": "corridor-eastern-peripheral",
+      "role": "authority",
+      "organizationId": "nhai",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-epe"
+      ]
+    },
+    {
+      "subject": "corridor-dwarka",
+      "role": "authority",
+      "organizationId": "nhai",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "pub-dwarka"
+      ]
+    },
+    {
+      "subject": "corridor-raipur-visakhapatnam",
+      "role": "authority",
+      "organizationId": "nhai",
+      "period": "Role reported by the cited project publication",
+      "sources": [
+        "corr-raipur",
+        "corr-raipur-nh"
+      ]
+    }
+  ],
+  "facts": [],
+  "rates": [],
+  "sources": [
+    {
+      "id": "corr-delhi-mumbai-overview",
+      "title": "Highways Transformation · Delhi–Mumbai corridor",
+      "publisher": "Ministry of Road Transport and Highways via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639&lang=1&reg=1",
+      "published": "2026-06-14",
+      "retrieved": "2027-01-01",
+      "locator": "Delhi–Mumbai Expressway section, first two paragraphs",
+      "period": "14 June 2026",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The length is the approximate planned corridor. Several individual openings do not establish end-to-end operation."
+    },
+    {
+      "id": "corr-delhi-mumbai-trial",
+      "title": "Trial opening of Delhi–Vadodara Package 26",
+      "publisher": "National Highways Authority of India via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357628&lang=2&reg=48",
+      "published": "2026-12-31",
+      "retrieved": "2027-01-01",
+      "locator": "Opening paragraphs and paragraph beginning Package-26 is currently under implementation",
+      "period": "31 December 2026 announcement",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The announced interim opening from 1 January 2027 is conditional and limited to one package."
+    },
+    {
+      "id": "corr-national-overview",
+      "title": "From Hours to Minutes · Expressways and Economic Corridors",
+      "publisher": "Press Information Bureau Research Unit",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=151069&lang=1&reg=3",
+      "published": "2026-10-05",
+      "retrieved": "2027-01-01",
+      "locator": "Expressways & Economic Corridors, Samruddhi and Delhi–Meerut entries",
+      "period": "5 October 2026",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Uses rounded project lengths. Opening references can describe an earlier phase."
+    },
+    {
+      "id": "corr-samruddhi-opening",
+      "title": "Inauguration of Maharashtra Samruddhi Mahamarg",
+      "publisher": "Prime Minister's Office via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134278&reg=48&lang=2",
+      "published": "2025-06-05",
+      "retrieved": "2027-01-01",
+      "locator": "Opening statement and publication date",
+      "period": "5 June 2025",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official"
+    },
+    {
+      "id": "corr-msrdc-identity",
+      "title": "NHAI projects under implementation · December 2026",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Under_Implementation_01-Dec-2026.pdf#page=43",
+      "retrieved": "2027-01-01",
+      "locator": "PDF p. 43, item 645, Samruddhi Mahamarg of MSRDC",
+      "period": "1 December 2026 inventory",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Used only to corroborate the named public corporation. The listed VME spur is a different project and is excluded."
+    },
+    {
+      "id": "corr-mysuru-opening",
+      "title": "Dedication of Bengaluru–Mysuru Expressway",
+      "publisher": "Prime Minister's Office via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1906087&reg=48&lang=2",
+      "published": "2023-03-12",
+      "retrieved": "2027-01-01",
+      "locator": "Background, Bengaluru–Nidaghatta–Mysuru section of NH-275",
+      "period": "12 March 2023",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official"
+    },
+    {
+      "id": "corr-mysuru-nhai",
+      "title": "NHAI safety inspection of Bengaluru–Mysuru highway",
+      "publisher": "National Highways Authority of India via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1940440&lang=2&reg=48",
+      "published": "2023-07-18",
+      "retrieved": "2027-01-01",
+      "locator": "Second and fourth body paragraphs",
+      "period": "18 July 2023",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Reports 118 km and names the bypass towns. The 29 March 2023 authority release reports 117 km."
+    },
+    {
+      "id": "corr-mysuru-length-note",
+      "title": "Bengaluru–Mysuru highway · reported length comparison",
+      "publisher": "National Highways Authority of India via PIB",
+      "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1908980&lang=2&reg=48",
+      "published": "2023-03-29",
+      "retrieved": "2027-01-01",
+      "locator": "Project description reporting 117 km",
+      "period": "29 March 2023",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Retained as a discrepancy. The record's 118 km is the length reported for the inauguration and in the July authority release."
+    },
+    {
+      "id": "corr-delhi-meerut-scope",
+      "title": "Dasna–Hapur section of Delhi–Meerut project",
+      "publisher": "Ministry of Road Transport and Highways via PIB",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=193530",
+      "published": "2019-09-30",
+      "retrieved": "2027-01-01",
+      "locator": "Paragraphs listing total project length and four packages",
+      "period": "30 September 2019",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The 82 km describes the multi-package project including the Hapur branch, rather than one continuous Delhi-to-Meerut trip."
+    },
+    {
+      "id": "corr-purvanchal",
+      "title": "Purvanchal Expressway project details",
+      "publisher": "Uttar Pradesh Expressways Industrial Development Authority",
+      "url": "https://upeida.up.gov.in/en/article/the-purvanchal-expressway?brd=1",
+      "retrieved": "2027-01-01",
+      "locator": "Details of project and updated status, endpoints, length and inauguration bullets; Salient Features",
+      "period": "Authority project page",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The page combines opening information with older planning text."
+    },
+    {
+      "id": "corr-bundelkhand",
+      "title": "Bundelkhand Expressway project details",
+      "publisher": "Uttar Pradesh Expressways Industrial Development Authority",
+      "url": "https://www.upeida.up.gov.in/en/page/bundelkhand-expressway",
+      "retrieved": "2027-01-01",
+      "locator": "Access Controlled Project section, endpoint, length and inauguration bullets; Mode of Implementation",
+      "period": "Authority project page",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The page combines opening information with older planning text."
+    },
+    {
+      "id": "corr-atal-setu",
+      "title": "Mumbai Trans Harbour Link · Atal Setu overview",
+      "publisher": "Mumbai Metropolitan Region Development Authority",
+      "url": "https://www.mmrda.maharashtra.gov.in/en/projects/transport/mumbai-trans-harbour-link/overview",
+      "retrieved": "2027-01-01",
+      "locator": "First body paragraph, Project information and Present Status",
+      "period": "Authority project page",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Public traffic began on 13 January 2024. Formal inauguration was one day earlier."
+    },
+    {
+      "id": "corr-atal-setu-faq",
+      "title": "Atal Setu frequently asked questions",
+      "publisher": "Mumbai Metropolitan Region Development Authority",
+      "url": "https://mmrda.maharashtra.gov.in/sites/default/files/2024-04/faq_atal_setu_15-03-2024_final_1_1.pdf#page=1",
+      "retrieved": "2027-01-01",
+      "locator": "PDF p. 1, questions 1 and 3",
+      "period": "15 March 2024 FAQ",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Project runs from Sewri to Chirle near Nhava Sheva."
+    },
+    {
+      "id": "corr-epe",
+      "title": "Eastern Peripheral Expressway · NHAI Milestones",
+      "publisher": "National Highways Authority of India",
+      "url": "https://nhai.gov.in/nhai/sites/default/files/RajmaargJanFeb2020.pdf#page=6",
+      "retrieved": "2027-01-01",
+      "locator": "PDF p. 6, Eastern Peripheral Expressway, first three paragraphs",
+      "period": "January–February 2020 magazine",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Identifies Haryana and Uttar Pradesh and the Kundli–Palwal alignment."
+    },
+    {
+      "id": "corr-epe-opening",
+      "title": "Inauguration of Eastern Peripheral Expressway",
+      "publisher": "Prime Minister's Office via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1533604&reg=48&lang=2",
+      "published": "2018-05-27",
+      "retrieved": "2027-01-01",
+      "locator": "Opening paragraph",
+      "period": "27 May 2018",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The Delhi–Meerut project mentioned alongside it was only Phase I."
+    },
+    {
+      "id": "corr-dwarka-opening",
+      "title": "Inauguration of Delhi section of Dwarka Expressway",
+      "publisher": "Prime Minister's Office via PIB",
+      "url": "https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=274793",
+      "published": "2025-08-17",
+      "retrieved": "2027-01-01",
+      "locator": "Background, Delhi section package descriptions and earlier Haryana opening",
+      "period": "17 August 2025",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "The 10.1 km Delhi section and 19 km Haryana section are reported separately. No precise combined length is inferred."
+    },
+    {
+      "id": "corr-raipur",
+      "title": "Raipur–Visakhapatnam Economic Corridor progress",
+      "publisher": "Ministry of Road Transport and Highways via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219527&reg=48&lang=2",
+      "published": "2026-01-28",
+      "retrieved": "2027-01-01",
+      "locator": "First, third and final body paragraphs",
+      "period": "28 January 2026 construction report",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Forecast completion dates do not confirm a later opening."
+    },
+    {
+      "id": "corr-raipur-nh",
+      "title": "NHAI environmental initiatives along NH-130CD",
+      "publisher": "National Highways Authority of India via PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2322232&lang=2&reg=48",
+      "retrieved": "2027-01-01",
+      "locator": "Arogya Van paragraph naming Raipur–Visakhapatnam Economic Corridor",
+      "period": "October 2026 publication",
+      "method": "Read the primary publication, preserving the project's stated scope and date. No financial or toll figures were imported.",
+      "status": "official",
+      "notes": "Used for the highway identifier and Odisha route locality only."
+    }
+  ]
+}

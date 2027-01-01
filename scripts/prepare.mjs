@@ -38,6 +38,12 @@ const featured = [
 const priority = (p) => (featured.includes(p.id) ? featured.indexOf(p.id) : featured.length)
 catalog.projects.sort((a, b) => priority(a) - priority(b))
 addPhase2(catalog)
+const corridors = read('phase3/roads')
+if (corridors.asOf < catalog.asOf) throw new Error('Backdated corridor review')
+for (const key of ['projects','plazas','organizations','relationships','facts','rates','sources']) {
+  catalog[key].push(...corridors[key])
+}
+catalog.asOf = corridors.asOf
 validate(catalog)
 const data = JSON.stringify(catalog, null, 2) + '\n'
 const output = join(root, 'data', 'catalog.json')
