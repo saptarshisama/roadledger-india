@@ -4,6 +4,8 @@ RoadLedger is a local road atlas and evidence browser. Look up a project, find t
 
 [Open the local viewer](http://127.0.0.1:4173/) · [Release report](docs/phase2/REPORT.md) · [Coverage and roadmap](KNOWN_LIMITATIONS.md) · [Source guide](DATA_SOURCES.md)
 
+To host the app, use the [Render deployment guide](docs/DEPLOYMENT.md). The included `render.yaml` configures a Node web service, builds the reviewed database and exposes a health check. The guide also covers Railway.
+
 **New in 1.1** · The [toll register](http://127.0.0.1:4173/#/tolls) traces all 24 additional investigations to 11 concession rights. See [the plaza-by-plaza table](docs/phase2/PLAZAS.md) for fee documents and historical agencies. The [fee archive](http://127.0.0.1:4173/#/tolls/archive) spans 712 stations in 24 states and UTs. It comes from a third-party copy dated 1 March 2022. The [Hyderabad lookup](http://127.0.0.1:4173/#/tolls/hyderabad) covers FY 2024–25. The four Chennai plazas remain the only ones with official flat rates covering the review date.
 
 ![Road explorer with project list and map](docs/previews/atlas.png)
