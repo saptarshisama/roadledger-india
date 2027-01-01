@@ -650,7 +650,11 @@ export function SourceRegister() {
         <div>
           <span className="eyebrow">Evidence library</span>
           <h1>Sources and methods</h1>
-          <p>Inspect the documents behind each project and the reference layers used in the atlas.</p>
+          <p>
+            Inspect the documents behind each project and the reference layers used in the atlas. Open a
+            document and choose Check live source to test its current availability. Use the refresh icon in
+            the header to load the latest published data.
+          </p>
         </div>
         <button className="secondary" onClick={() => d.cite(['download'])}>
           <ArrowDownToLine />

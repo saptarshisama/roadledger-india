@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   BookOpen,
   ChartNoAxesCombined,
@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Download,
   ArrowRight,
+  RefreshCw,
 } from 'lucide-react'
 import type { Catalog } from '../docs/CONTRACT'
 import {
@@ -30,10 +31,32 @@ import {
 } from './common'
 import { MapDefs } from './Atlas'
 import Explorer from './Explorer'
-import { RecordPage } from './Records'
-import { FlowPage } from './Flow'
-import { Analytics, Coverage, Models, SourceRegister } from './Reference'
-import { TollRegister } from './Tolls'
+const RecordPage = lazy(() => import('./Records').then((m) => ({ default: m.RecordPage })))
+const FlowPage = lazy(() => import('./Flow').then((m) => ({ default: m.FlowPage })))
+const Analytics = lazy(() => import('./Reference').then((m) => ({ default: m.Analytics })))
+const Coverage = lazy(() => import('./Reference').then((m) => ({ default: m.Coverage })))
+const Models = lazy(() => import('./Reference').then((m) => ({ default: m.Models })))
+const SourceRegister = lazy(() => import('./Reference').then((m) => ({ default: m.SourceRegister })))
+const TollRegister = lazy(() => import('./Tolls').then((m) => ({ default: m.TollRegister })))
+class ViewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? (
+      <div role="alert">
+        <h1>This view could not load</h1>
+        <p>A newer version may be available or the connection was interrupted.</p>
+        <button className="primary" onClick={() => location.reload()}>
+          Reload app
+        </button>
+      </div>
+    ) : (
+      this.props.children
+    )
+  }
+}
 import './styles.css'
 import './atlas.css'
 import './reports.css'
@@ -60,6 +83,8 @@ function App() {
     [snapshot, setSnapshot] = useState(0),
     [error, setError] = useState(false)
   const [snapshots, setSnapshots] = useState<Snapshot[]>([])
+  const [refreshing, setRefreshing] = useState(false)
+  const [refreshMessage, setRefreshMessage] = useState('')
   const [atlas, setAtlas] = useState<Atlas>(),
     [archive, setArchive] = useState<Archive[]>([])
   const [[page, id], navigate] = useState(current)
@@ -68,7 +93,8 @@ function App() {
   const content = useRef<HTMLElement>(null)
   const [focus, target] = useState(page === 'explore' ? id : '')
   useEffect(() => {
-    response('/api/catalog' + location.search)
+    const requested = new URLSearchParams(location.search).get('snapshot')
+    response('/api/catalog' + (requested ? '?snapshot=' + encodeURIComponent(requested) : ''))
       .then(async (r) => {
         const c: Catalog = await r.json()
         if (
@@ -120,6 +146,49 @@ function App() {
         )?.name ||
         'India road atlas') + ' · RoadLedger'
   }, [page, id, catalog])
+  async function refresh() {
+    if (refreshing) return
+    setRefreshing(true)
+    setRefreshMessage('')
+    try {
+      const latest = await read<Snapshot[]>('/api/snapshots')
+      const newest = latest[0]
+      if (!newest) throw Error('No edition')
+      const sameEdition = snapshots.find((s) => s.id === snapshot)?.sha256 === newest.sha256
+      if (!sameEdition || snapshot !== newest.id) {
+        const next = await read<Catalog>('/api/catalog?snapshot=' + newest.id)
+        if (
+          ![
+            next.projects,
+            next.plazas,
+            next.sources,
+            next.facts,
+            next.rates,
+            next.relationships,
+            next.organizations,
+          ].every(Array.isArray)
+        )
+          throw Error('Incomplete edition')
+        setCatalog(next)
+        setSnapshot(newest.id)
+        const url = new URL(location.href)
+        url.searchParams.delete('snapshot')
+        history.replaceState(history.state, '', url.href)
+      }
+      setSnapshots(latest)
+      setRefreshMessage(
+        sameEdition
+          ? 'You have the latest published data. Checked ' +
+              new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+              '.'
+          : 'Loaded the latest published data, reviewed ' + date(newest.asOf) + '.',
+      )
+    } catch {
+      setRefreshMessage('Could not check for updates. Your current data is still available. Try again.')
+    } finally {
+      setRefreshing(false)
+    }
+  }
   if (!catalog)
     return (
       <div className="loading" role="status">
@@ -222,6 +291,15 @@ function App() {
           ))}
         </nav>
         <div className="header-end">
+          <button
+            className="icon refresh-data"
+            aria-label="Refresh published data"
+            title="Refresh published data"
+            disabled={refreshing}
+            onClick={refresh}
+          >
+            <RefreshCw size={17} className={refreshing ? 'spin' : ''} />
+          </button>
           <a className="sources-link" aria-current={page === 'sources' ? 'page' : undefined} href="#/sources">
             <Database size={16} />
             Sources
@@ -244,6 +322,14 @@ function App() {
           </button>
         </div>
       </header>
+      {refreshMessage && (
+        <div className="refresh-notice" role="status">
+          <span>{refreshMessage} Source links can be checked in Sources.</span>
+          <button className="icon" aria-label="Dismiss refresh message" onClick={() => setRefreshMessage('')}>
+            <X size={15} />
+          </button>
+        </div>
+      )}
       <MapDefs />
       <main id="main" tabIndex={-1} ref={content} className={page === 'explore' ? 'exploring' : 'reporting'}>
         <div className="explore-wrap" hidden={page !== 'explore'}>
@@ -251,7 +337,17 @@ function App() {
         </div>
         {report && (
           <div className="report">
-            {report}
+            <ViewBoundary key={page}>
+              <Suspense
+                fallback={
+                  <p role="status" className="section-loading">
+                    Opening this view…
+                  </p>
+                }
+              >
+                {report}
+              </Suspense>
+            </ViewBoundary>
             <footer>
               RoadLedger · Snapshot {date(data.asOf)} · Selected disclosures only
               <a href="#/sources">Sources and methods</a>

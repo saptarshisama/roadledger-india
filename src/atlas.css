@@ -18,6 +18,50 @@
 .map-canvas:active {
   cursor: grabbing;
 }
+.toll-cluster {
+  cursor: zoom-in;
+}
+.toll-cluster circle {
+  fill: #fff;
+  stroke: #e16b20;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 3px #182b4933);
+}
+.toll-cluster text {
+  fill: #943c0c;
+  font-weight: 750;
+  font-size: 12px;
+  pointer-events: none;
+}
+.toll-cluster:hover circle {
+  fill: #fff0e2;
+  stroke-width: 4;
+}
+.map-share {
+  position: absolute;
+  z-index: 4;
+  right: 70px;
+  bottom: 70px;
+  width: min(340px, calc(100% - 90px));
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+}
+.map-share label {
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  color: var(--ink);
+}
+.map-share input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  font-size: 12px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
 .map-error {
   position: absolute;
   top: 35%;

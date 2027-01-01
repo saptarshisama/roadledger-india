@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDownUp,
   Building2,
@@ -282,7 +282,7 @@ export default function Explorer({ target }: { target: string }) {
     setF(blank)
     setFocus('')
   }
-  const result = filterRecords(d, f, query)
+  const result = useMemo(() => filterRecords(d, f, query), [d, f, query])
   const { roads, orgs, plazas, historical } = result
   const count = Object.values(f).filter(Boolean).length
   const changeTab = (next: Tab) => {
@@ -439,6 +439,9 @@ export default function Explorer({ target }: { target: string }) {
                 Reviewed only
               </button>
             )}
+          </div>
+          <div className="explore-suggestions" aria-label="Explore major corridors">
+            {['Delhi–Mumbai','Samruddhi','Atal Setu'].map(name=><button key={name} onClick={()=>{setF(blank);search(name);changeTab('Roads')}}>{name}</button>)}
           </div>
           <nav className="tab-nav" aria-label="Record type">
             {options.map((t) => (

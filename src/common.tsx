@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react'
-import { ArrowLeft, ArrowUpRight, BookOpenText, ChevronRight, FileText, X } from 'lucide-react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowUpRight, BookOpenText, ChevronRight, FileText, X, RefreshCw } from 'lucide-react'
 import type { Catalog, Metric, Status, Source, Fact, Relationship, Project } from '../docs/CONTRACT'
 import { displayNumber } from './finance.mjs'
 
@@ -186,6 +186,43 @@ export function Cite({ ids, label }: { ids: string[]; label?: string }) {
   )
 }
 export function SourceCard({ source: s }: { source: Source }) {
+  const { snapshot } = useData()
+  const [checking, setChecking] = useState(false)
+  const [health, setHealth] = useState<{
+    status: string
+    checkedAt: string
+    httpStatus?: number
+    reason?: string
+  }>()
+  const [failed, setFailed] = useState(false)
+  const checkVersion = useRef(0)
+  useEffect(() => {
+    checkVersion.current++
+    setHealth(undefined)
+    setFailed(false)
+    setChecking(false)
+    return () => {
+      checkVersion.current++
+    }
+  }, [s.id, s.url, snapshot])
+  async function check() {
+    const version = ++checkVersion.current
+    setChecking(true)
+    setFailed(false)
+    try {
+      const r = await fetch(
+        '/api/source-health?source=' + encodeURIComponent(s.id) + '&snapshot=' + snapshot,
+        { signal: AbortSignal.timeout(10000) },
+      )
+      if (!r.ok) throw Error('Check failed')
+      const result = await r.json()
+      if (version === checkVersion.current) setHealth(result)
+    } catch {
+      if (version === checkVersion.current) setFailed(true)
+    } finally {
+      if (version === checkVersion.current) setChecking(false)
+    }
+  }
   return (
     <article className="doc">
       <div className="spread">
@@ -215,6 +252,31 @@ export function SourceCard({ source: s }: { source: Source }) {
       <a className="text-btn" href={s.url} target="_blank" rel="noopener noreferrer">
         Open original document <ArrowUpRight size={15} />
       </a>
+      <div className="source-health">
+        <button className="secondary" disabled={checking} onClick={check}>
+          <RefreshCw size={14} className={checking ? 'spin' : ''} />
+          {checking ? 'Checking link…' : 'Check live source'}
+        </button>
+        <span role="status">
+          {failed
+            ? 'Check unavailable. You can still open the original link.'
+            : health
+              ? (health.status === 'reachable'
+                  ? 'Publisher link responded'
+                  : health.status === 'unavailable'
+                    ? 'Publisher link is unavailable'
+                    : 'Automatic check was inconclusive') +
+                (health.httpStatus ? ' · HTTP ' + health.httpStatus : '') +
+                ' · ' +
+                new Date(health.checkedAt).toLocaleString()
+              : 'Check whether the publisher still serves this link.'}
+        </span>
+        {health && (
+          <small>
+            A link check confirms availability only. New or revised figures require review before publication.
+          </small>
+        )}
+      </div>
     </article>
   )
 }

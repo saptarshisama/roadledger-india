@@ -10,6 +10,8 @@ import {
   Shrink,
   ArrowUpRight,
   CornerDownRight,
+  Scan,
+  Share2,
 } from 'lucide-react'
 import type { Project, Plaza } from '../docs/CONTRACT'
 import { project, unproject } from './projection.mjs'
@@ -101,8 +103,17 @@ const shields: [string, number, number][] = [
 ]
 const center = project([81.3, 23.4])
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n))
-const line = (p: Project) => 'M' + p.path.map((pt) => project(pt).join(',')).join(' ')
-function mid(p: Project): Point {
+const lines = new WeakMap<Project, string>()
+const centers = new WeakMap<Project, Point>()
+const line = (p: Project) => {
+  let value = lines.get(p)
+  if (!value) {
+    value = 'M' + p.path.map((pt) => project(pt).join(',')).join(' ')
+    lines.set(p, value)
+  }
+  return value
+}
+function calculateMid(p: Project): Point {
   const vertices = p.path.map(project)
   const length = vertices.slice(1).map(([x, y], i) => Math.hypot(x - vertices[i][0], y - vertices[i][1]))
   let left = length.reduce((a, b) => a + b, 0) / 2
@@ -115,6 +126,22 @@ function mid(p: Project): Point {
     left -= span
   }
   return p.path[0]
+}
+function mid(p: Project): Point {
+  let value = centers.get(p)
+  if (!value) {
+    value = calculateMid(p)
+    centers.set(p, value)
+  }
+  return value
+}
+function sharedView() {
+  const parts = new URLSearchParams(location.search).get('map')?.split(',').map(Number)
+  if (!parts || parts.length !== 3 || !parts.every(Number.isFinite)) return
+  const [lon, lat, z] = parts
+  if (lon < 67 || lon > 99 || lat < 6 || lat > 38 || z < 0.8 || z > 55) return
+  const [x, y] = project([lon, lat])
+  return { x, y, z }
 }
 function bounds(points: Point[]) {
   const coords = points.map((p) => project(p)),
@@ -158,7 +185,7 @@ const Base = memo(({ atlas: a, layers: l }: { atlas: Atlas; layers: Layers }) =>
   <g className="basemap">
     <path d={a.land} fill="#f1f1e9" stroke="#c4ccc5" strokeWidth=".85" vectorEffect="non-scaling-stroke" />
     <path d={a.india} fill="#fcfbf5" stroke="#aeb9b4" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-    {l.terrain && <image href="/relief.png" x={0} y={0} width="5625" height="5625" opacity=".53" />}
+    {l.terrain && <image href="/relief.webp" x={0} y={0} width="5625" height="5625" opacity=".53" />}
     <path d={a.rivers} className="rivers" />
     {l.highways && (
       <>
@@ -253,14 +280,21 @@ export function AtlasMap({
   const { atlas, archive } = useData()
   const box = useRef<HTMLDivElement>(null)
   const [[w, h], size] = useState([900, 800])
-  const [view, move] = useState({ x: center[0], y: center[1], z: 1 })
+  const initial = useRef(sharedView())
+  const [view, move] = useState(initial.current ?? { x: center[0], y: center[1], z: 1 })
+  const camera = useRef(view)
+  const frame = useRef(0)
+  const [share, setShare] = useState('')
+  const [copied, setCopied] = useState(false)
   const [show, setShow] = useState(''),
     [layers, toggle] = useState(defaults)
   const [tip, setTip] = useState(''),
     [pinned, pin] = useState(''),
     [credits, setCredits] = useState(false)
   const active = pinned || tip || hover
-  const drag = useRef<{ x: number; y: number; px: number; py: number; dist?: number } | undefined>(undefined)
+  const drag = useRef<{ x: number; y: number; z: number; px: number; py: number; dist?: number } | undefined>(
+    undefined,
+  )
   const fingers = useRef(new Map<number, Point>())
   const dragged = useRef(false)
   const s0 = Math.min(w / 3270, h / 3460),
@@ -271,18 +305,33 @@ export function AtlasMap({
     const [x, y] = project(pt)
     return [sx(x), sy(y)]
   }
-  const update = (x: number, y: number, z: number) =>
-    move({ x: clamp(x, 1190, 4180), y: clamp(y, 1650, 4970), z: clamp(z, 0.8, 55) })
+  const update = (x: number, y: number, z: number) => {
+    camera.current = { x: clamp(x, 1190, 4180), y: clamp(y, 1650, 4970), z: clamp(z, 0.8, 55) }
+    if (!frame.current)
+      frame.current = requestAnimationFrame(() => {
+        frame.current = 0
+        move(camera.current)
+      })
+  }
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
   function zoom(k: number, ax = w / 2, ay = h / 2) {
-    const z = clamp(view.z * k, 0.8, 55)
-    const diff = (1 / view.z - 1 / z) / s0
-    update(view.x + (ax - w / 2) * diff, view.y + (ay - h / 2) * diff, z)
+    const before = camera.current
+    const z = clamp(before.z * k, 0.8, 55)
+    const diff = (1 / before.z - 1 / z) / s0
+    update(before.x + (ax - w / 2) * diff, before.y + (ay - h / 2) * diff, z)
   }
   function reset() {
     pin('')
     setTip('')
-    move({ x: center[0], y: center[1], z: 1 })
+    update(center[0], center[1], 1)
   }
+  function fit(points: Point[]) {
+    if (!points.length) return
+    const { x, y, dx, dy } = bounds(points)
+    update(x, y, Math.min(25, w / (s0 * (dx + 65) * 1.35), h / (s0 * (dy + 65) * 1.35)))
+  }
+  const currentZoom = useRef(zoom)
+  currentZoom.current = zoom
   useLayoutEffect(() => {
     const obs = new ResizeObserver(([r]) => {
       if (r.contentRect.width && r.contentRect.height) size([r.contentRect.width, r.contentRect.height])
@@ -296,11 +345,15 @@ export function AtlasMap({
       if ((e.target as Element).closest('button,.layers,.popover,.legend')) return
       e.preventDefault()
       const r = el.getBoundingClientRect()
-      zoom(Math.exp(-clamp(e.deltaY, -160, 160) * 0.002), e.clientX - r.left, e.clientY - r.top)
+      currentZoom.current(
+        Math.exp(-clamp(e.deltaY, -160, 160) * 0.002),
+        e.clientX - r.left,
+        e.clientY - r.top,
+      )
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
-  })
+  }, [])
   const focusPoints = useMemo(
     () => [
       ...roads.filter((r) => r.id === focus).flatMap((r) => r.path),
@@ -319,7 +372,8 @@ export function AtlasMap({
         if (roads.some((r) => r.id === focus)) toggle((l) => ({ ...l, projects: true }))
         else if (plazas.some((t) => t.id === focus)) toggle((l) => ({ ...l, plazas: true }))
       }
-    } else reset()
+    } else if (!initial.current) reset()
+    initial.current = undefined
   }, [focus, focusPoints.length])
   const refs = archiveMode ? historyRows : layers.reference ? archive : []
   const objects = [...(layers.projects ? roads : []), ...(layers.plazas ? plazas : []), ...refs]
@@ -343,6 +397,20 @@ export function AtlasMap({
     const [x, y] = screen(p.point)
     return x > 0 && x < w && y > 0 && y < h
   })
+  const groups: { items: Plaza[]; x: number; y: number }[] = []
+  for (const plaza of layers.plazas ? plazas : []) {
+    const [x, y] = screen(plaza.point)
+    if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue
+    const nearby =
+      view.z < 3 && plaza.id !== active
+        ? groups.find((g) => !g.items.some((p) => p.id === active) && Math.hypot(g.x - x, g.y - y) < 30)
+        : undefined
+    if (nearby) {
+      nearby.x = (nearby.x * nearby.items.length + x) / (nearby.items.length + 1)
+      nearby.y = (nearby.y * nearby.items.length + y) / (nearby.items.length + 1)
+      nearby.items.push(plaza)
+    } else groups.push({ items: [plaza], x, y })
+  }
   const km = (111.32 * Math.cos((unproject([view.x, view.y])[1] * Math.PI) / 180)) / (s * 100)
   const scale = [1, 2, 5, 10, 20, 50, 100, 200, 300, 500, 1000].filter((k) => k < km * 105).at(-1) || 1
   const occupied: number[][] = []
@@ -459,15 +527,19 @@ export function AtlasMap({
           height="100%"
           aria-hidden="true"
           className="map-canvas"
+          onDoubleClick={(e) => {
+            e.preventDefault()
+            const rect = e.currentTarget.getBoundingClientRect()
+            zoom(2, e.clientX - rect.left, e.clientY - rect.top)
+          }}
           onPointerDown={(e) => {
             dragged.current = false
             fingers.current.set(e.pointerId, [e.clientX, e.clientY])
             const [a, b] = [...fingers.current.values()]
             drag.current = {
-              x: view.x,
-              y: view.y,
-              px: e.clientX,
-              py: e.clientY,
+              ...camera.current,
+              px: b ? (a[0] + b[0]) / 2 : e.clientX,
+              py: b ? (a[1] + b[1]) / 2 : e.clientY,
               dist: b ? Math.hypot(b[0] - a[0], b[1] - a[1]) : 0,
             }
           }}
@@ -478,8 +550,15 @@ export function AtlasMap({
             const [a, b] = [...fingers.current.values()]
             if (b && start.dist) {
               const len = Math.hypot(b[0] - a[0], b[1] - a[1])
-              zoom(len / start.dist)
-              start.dist = len
+              const rect = e.currentTarget.getBoundingClientRect()
+              const z = clamp((start.z * len) / start.dist, 0.8, 55)
+              const mx = (a[0] + b[0]) / 2 - rect.left - w / 2,
+                my = (a[1] + b[1]) / 2 - rect.top - h / 2
+              update(
+                start.x + (start.px - rect.left - w / 2) / (s0 * start.z) - mx / (s0 * z),
+                start.y + (start.py - rect.top - h / 2) / (s0 * start.z) - my / (s0 * z),
+                z,
+              )
               dragged.current = true
               return
             }
@@ -490,11 +569,12 @@ export function AtlasMap({
             dragged.current = true
             setTip('')
             pin('')
-            update(start.x - dx / s, start.y - dy / s, view.z)
+            update(start.x - dx / (s0 * start.z), start.y - dy / (s0 * start.z), start.z)
           }}
           onPointerUp={(e) => {
             fingers.current.delete(e.pointerId)
-            drag.current = undefined
+            const left = [...fingers.current.values()][0]
+            drag.current = left ? { ...camera.current, px: left[0], py: left[1] } : undefined
           }}
           onPointerCancel={() => {
             drag.current = undefined
@@ -511,7 +591,10 @@ export function AtlasMap({
             setShow('')
           }}
         >
-          <g transform={'translate(' + sx(0) + ' ' + sy(0) + ') scale(' + s + ')'}>
+          <g
+            style={{ willChange: 'transform' }}
+            transform={'translate(' + sx(0) + ' ' + sy(0) + ') scale(' + s + ')'}
+          >
             <Base atlas={atlas} layers={layers} />
             {layers.projects &&
               roads.map((p) => (
@@ -565,21 +648,38 @@ export function AtlasMap({
                 </g>
               )
             })}
-          {layers.plazas &&
-            plazas.map((p) => {
-              const [x, y] = screen(p.point)
+          {groups.map(({ items, x, y }) => {
+            const p = items[0]
+            if (items.length > 1)
               return (
                 <g
-                  key={p.id}
+                  key={'cluster-' + p.id}
+                  className="toll-cluster"
                   transform={'translate(' + x + ' ' + y + ')'}
-                  className={'toll-point ' + p.precision + (active === p.id ? ' is-active' : '')}
-                  {...mark(p.id)}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    if (!dragged.current) fit(items.map((p) => p.point))
+                  }}
                 >
-                  <circle r={active === p.id ? 13 : 9} className="halo" />
-                  <circle r={active === p.id ? 8 : view.z > 2 ? 6.5 : 5} />
+                  <circle r={17} />
+                  <text y={4} textAnchor="middle">
+                    {items.length}
+                  </text>
+                  <title>{items.length} toll plazas. Click to zoom in.</title>
                 </g>
               )
-            })}
+            return (
+              <g
+                key={p.id}
+                transform={'translate(' + x + ' ' + y + ')'}
+                className={'toll-point ' + p.precision + (active === p.id ? ' is-active' : '')}
+                {...mark(p.id)}
+              >
+                <circle r={active === p.id ? 13 : 9} className="halo" />
+                <circle r={active === p.id ? 8 : view.z > 2 ? 6.5 : 5} />
+              </g>
+            )
+          })}
         </svg>
       )}
       {item && tx > 0 && ty > 0 && tx < w && ty < h && (
@@ -604,6 +704,17 @@ export function AtlasMap({
             {'precision' in item ? item.precision : 'approximate'}
           </small>
           <strong>{item.name}</strong>
+          {'path' in item && (
+            <small>
+              {item.lengthKm ? item.lengthKm + ' km · ' : ''}
+              {item.status}
+            </small>
+          )}
+          {pinned && (
+            <button className="text-btn" onClick={() => fit('path' in item ? item.path : [item.point])}>
+              Zoom to selection <Scan size={14} />
+            </button>
+          )}
           <a
             className="text-btn"
             href={route('path' in item ? 'road' : 'projectId' in item ? 'plaza' : 'location', item.id)}
@@ -657,6 +768,40 @@ export function AtlasMap({
         </section>
       )}
       <div className="map-tools">
+        <button
+          className="floating icon"
+          aria-label="Fit results"
+          title="Fit results"
+          onClick={() =>
+            fit([...roads.flatMap((r) => r.path), ...plazas.map((p) => p.point), ...refs.map((p) => p.point)])
+          }
+        >
+          <Scan />
+        </button>
+        <button
+          className="floating icon"
+          aria-label="Share map view"
+          title="Share map view"
+          onClick={async () => {
+            const [lon, lat] = unproject([camera.current.x, camera.current.y])
+            const url = new URL(location.href)
+            url.searchParams.set(
+              'map',
+              [lon.toFixed(5), lat.toFixed(5), camera.current.z.toFixed(3)].join(','),
+            )
+            url.hash = '/explore'
+            setShare(url.href)
+            setCopied(false)
+            try {
+              await navigator.clipboard.writeText(url.href)
+              setCopied(true)
+            } catch {
+              /* The selectable link also works without clipboard access. */
+            }
+          }}
+        >
+          <Share2 />
+        </button>
         <button className="floating icon" aria-label="Fit India" title="Fit India" onClick={reset}>
           <Crosshair />
         </button>
@@ -669,6 +814,17 @@ export function AtlasMap({
           </button>
         </div>
       </div>
+      {share && (
+        <div className="map-share floating">
+          <label>
+            {copied ? 'Map link copied' : 'Copy this map link'}
+            <input aria-label="Map link" readOnly value={share} onFocus={(e) => e.target.select()} />
+          </label>
+          <button className="icon" aria-label="Close map link" onClick={() => setShare('')}>
+            <X size={16} />
+          </button>
+        </div>
+      )}
       <div className="legend floating">
         <button onClick={() => setShow(show === 'legend' ? '' : 'legend')} aria-expanded={show !== 'legend'}>
           Map legend
