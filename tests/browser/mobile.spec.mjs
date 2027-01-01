@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test'
 
+test('short phone map controls stay clear of the Results button', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 })
+  await page.goto('/#/explore', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Map view', exact: true }).click()
+  for (const name of ['Fit results', 'Share map view', 'Fit India', 'Zoom in', 'Zoom out']) {
+    expect(
+      await page.getByRole('button', { name, exact: true }).evaluate((el) => {
+        const r = el.getBoundingClientRect(),
+          hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+        return hit === el || el.contains(hit)
+      }),
+      name + ' must receive a tap',
+    ).toBe(true)
+  }
+  await expect(page.getByRole('button', { name: /Results \(/ })).toBeVisible()
+})
+
 test('phone controls and input text stay usable at narrow widths', async ({ page }) => {
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 })

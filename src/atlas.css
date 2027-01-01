@@ -35,6 +35,16 @@
     border-radius: 0 8px 8px 0;
   }
 }
+@media (max-width: 740px) and (max-height: 500px) {
+  .atlas .map-tools {
+    bottom: 80px;
+  }
+  .atlas .legend {
+    bottom: 132px;
+    max-height: calc(100% - 198px);
+    overflow: auto;
+  }
+}
 .toll-cluster {
   cursor: zoom-in;
 }
