@@ -16,7 +16,7 @@ FROM ${NODE_IMAGE} AS release
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4173
 WORKDIR /app
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/server/index.mjs /app/server/api.mjs /app/server/database.mjs ./server/
+COPY --from=build /app/server/index.mjs /app/server/api.mjs /app/server/database.mjs /app/server/source-health.mjs ./server/
 COPY --from=build /app/var/roadledger.sqlite ./var/roadledger.sqlite
 USER node
 EXPOSE 4173

@@ -14,7 +14,7 @@ const file = (path) => readFileSync(join(root, path))
 const current = JSON.parse(readFileSync('data/catalog.json', 'utf8'))
 const expected = file('catalog.sha256').toString('ascii').trim()
 const same = (src, dst = src) => assert.equal(digest(file(dst)), digest(readFileSync(src)), src)
-for (const script of ['index', 'database', 'api']) same('server/' + script + '.mjs')
+for (const script of ['index', 'database', 'api', 'source-health']) same('server/' + script + '.mjs')
 same('docs/PORTABLE.md', 'README.md')
 same('docs/phase2/PLAZAS.md', 'PLAZAS.md')
 // Git exports the batch launcher with CRLF even when its working copy has LF.

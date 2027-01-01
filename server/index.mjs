@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { createApi, RequestError } from './api.mjs'
 import { defaultDbPath, digest, isMain, openDatabase, root } from './database.mjs'
+import { createSourceHealth } from './source-health.mjs'
 
 const securityHeaders = {
   'Content-Security-Policy': [
@@ -62,7 +63,7 @@ function send(request, response, status, body, type, headers, sha256) {
   response.end(request.method === 'HEAD' ? undefined : body)
 }
 
-function handle(request, response, api, files) {
+async function handle(request, response, api, files, sourceHealth) {
   if (request.method !== 'GET' && request.method !== 'HEAD') throw new RequestError(405, 'Use GET or HEAD')
   if (request.headers['transfer-encoding'] || Number(request.headers['content-length'] ?? 0) !== 0) {
     throw new RequestError(400, 'Request bodies are not supported')
@@ -74,6 +75,25 @@ function handle(request, response, api, files) {
   }
   if (path === '/api' || path.startsWith('/api/')) {
     const query = new URL(request.url, 'http://localhost/').searchParams
+    if (path === '/api/source-health') {
+      const seen = new Set()
+      for (const [key, value] of query) {
+        if (!['source', 'snapshot'].includes(key) || seen.has(key) ||
+            !value.trim() || value.length > 256 || /[\u0000-\u001f\u007f]/u.test(value)) {
+          throw new RequestError(400, 'Invalid source check parameters')
+        }
+        seen.add(key)
+      }
+      const source = query.get('source')
+      if (!source || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(source)) throw new RequestError(400, 'Expected a source ID')
+      const selected = new URLSearchParams()
+      if (query.has('snapshot')) selected.set('snapshot', query.get('snapshot'))
+      const record = api('/api/sources/' + source, selected)
+      const result = await sourceHealth(record.data)
+      send(request, response, 200, JSON.stringify(result), json,
+        { 'X-Snapshot-Id': String(record.id), 'Cache-Control': 'no-store' })
+      return
+    }
     const { id, count, payload, data, sha256 } = api(path, query)
     const headers = {}
     if (id !== undefined) headers['X-Snapshot-Id'] = String(id)
@@ -84,19 +104,22 @@ function handle(request, response, api, files) {
   const asset = files.get(path === '/' ? '/index.html' : path)
   if (!asset && path === '/') throw new RequestError(503, 'Run npm run build and restart the server')
   if (!asset) throw new RequestError(404, 'File not found')
-  send(request, response, 200, asset.body, asset.type, {}, asset.sha256)
+  const headers = /^\/assets\/.+-[A-Za-z0-9_-]{8}\.(?:js|css|woff2)$/.test(path)
+    ? {'Cache-Control':'public, max-age=31536000, immutable'} : {}
+  send(request, response, 200, asset.body, asset.type, headers, asset.sha256)
 }
 
-export function createApp({ dbPath = defaultDbPath(), distPath = join(root, 'dist') } = {}) {
+export function createApp({ dbPath = defaultDbPath(), distPath = join(root, 'dist'), sourceChecker } = {}) {
   const files = staticFiles(distPath)
   const db = openDatabase(dbPath)
   try {
     const api = createApi(db)
+    const sourceHealth = sourceChecker ?? createSourceHealth()
     const server = createServer({
       maxHeaderSize: 16384, headersTimeout: 10000, requestTimeout: 15000, keepAliveTimeout: 5000,
-    }, (request, response) => {
+    }, async (request, response) => {
       try {
-        handle(request, response, api, files)
+        await handle(request, response, api, files, sourceHealth)
       } catch (error) {
         const known = error instanceof RequestError
         const status = known ? error.status : 500

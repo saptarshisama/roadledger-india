@@ -12,7 +12,7 @@ $serverDir = Join-Path $stage 'server'
 $databaseDir = Join-Path $stage 'var'
 New-Item -ItemType Directory -Path $serverDir,$databaseDir -Force | Out-Null
 New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
-foreach ($name in 'index.mjs','database.mjs','api.mjs') {
+foreach ($name in 'index.mjs','database.mjs','api.mjs','source-health.mjs') {
   Copy-Item -LiteralPath (Join-Path $project "server/$name") -Destination $serverDir
 }
 Copy-Item -LiteralPath (Join-Path $project 'dist') -Destination $stage -Recurse
