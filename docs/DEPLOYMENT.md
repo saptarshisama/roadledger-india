@@ -35,6 +35,8 @@ Render supplies `PORT`. Leave it unset. Leave `ROADLEDGER_DB` unset so both buil
 
 ## How data updates work
 
+The header refresh button loads the newest catalogue published by this service. Check live source on a document tests publisher availability. New figures require a reviewed catalogue update. Commit reviewed updates to publish them. Source checks require outgoing HTTPS access and use short timeouts and caching. The module is bundled with the container and portable runtime.
+
 The service reads a database generated from the committed catalogue. On the hosted service, a fresh build includes the current reviewed edition as snapshot 1. The two-edition local portable database is a separate distribution. Compare `sha256` in `/api/snapshots` with the approved catalogue digest when checking a deployment.
 
 Update the reviewed research inputs locally, run the checks, regenerate the catalogue, commit and push. After CI succeeds, Render builds a new release from those files. See [the data workflow](../README.md#update-and-operate).

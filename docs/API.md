@@ -1,5 +1,7 @@
 # Catalogue API
 
+Version 1.2 adds GET and HEAD on `/api/source-health?source=ID&snapshot=N`. The source must be a reviewed ID in the selected edition. The response reports `source`, `checkedAt`, `status` (reachable, unavailable or unverified), `cached` and optional `httpStatus`, `reason` and `lastModified`. It performs a bounded HEAD request to that source. It cannot accept a caller-supplied URL or modify the catalogue. See [source checking](phase3/source-health.md).
+
 Start the built application with `npm start` from the repository root after setup. The default address is [http://127.0.0.1:4173](http://127.0.0.1:4173). `HOST`, `PORT` and `ROADLEDGER_DB` override binding and storage. Requests need no API key. The server sets no cookies and grants no cross-origin read permission. It makes no upstream requests.
 
 ## Discover and pin an edition

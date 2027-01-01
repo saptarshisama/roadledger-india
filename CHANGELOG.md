@@ -1,5 +1,9 @@
 # Release history
 
+## 1.2.0 · 1 January 2027 UTC
+
+Added ten major corridors, eighteen primary sources, interactive plaza groups, map fitting, shared camera links, smoother gestures, published-data refresh and live source checks. Split detail views, cached hashed assets and losslessly reduced the terrain download. See [the release report](docs/phase3/REPORT.md).
+
 ## 1.1.0 · 31 December 2026 UTC
 
 Added a [toll register](docs/phase2/REPORT.md), 20 official NETC matches, a searchable historical copy of 712 TIS station tables, six NHAI fee schedules, 22 Hyderabad interchanges, 33 collection relationships and seven remittance disclosures. Added two historical API collections, a backward-compatible SQLite migration, independent price checks, 24 site summaries and portable viewer checks. Kept all original flat tariff observations unchanged. No new current travel rate or staffing contractor was verified.

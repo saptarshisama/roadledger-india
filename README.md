@@ -1,10 +1,12 @@
 # RoadLedger · India
 
-RoadLedger is a local road atlas and evidence browser. Look up a project, find the organisations responsible, inspect its financing and follow a reported amount to its source. The 31 December 2026 UTC edition covers 22 selected projects in 13 states and union territories. A separate national series provides context. The project sample is deliberately selective.
+RoadLedger is a road atlas and evidence browser. Look up a project, find the organisations responsible, inspect its financing and follow a reported amount to its source. The 1 January 2027 edition covers 32 project and corridor records across 17 states and union territories. A separate national series provides context. The sample is deliberately selective.
 
 [Open the local viewer](http://127.0.0.1:4173/) · [Release report](docs/phase2/REPORT.md) · [Coverage and roadmap](KNOWN_LIMITATIONS.md) · [Source guide](DATA_SOURCES.md)
 
 To host the app, use the [Render deployment guide](docs/DEPLOYMENT.md). The included `render.yaml` configures a Node web service, builds the reviewed database and exposes a health check. The guide also covers Railway.
+
+**New in 1.2** · [The map update](docs/phase3/REPORT.md) adds ten major corridors, grouped toll markers, Fit results, double-click zoom and shared map links. The header refresh button loads the latest published edition. Each source document offers a live availability check. New figures require review before publication.
 
 **New in 1.1** · The [toll register](http://127.0.0.1:4173/#/tolls) traces all 24 additional investigations to 11 concession rights. See [the plaza-by-plaza table](docs/phase2/PLAZAS.md) for fee documents and historical agencies. The [fee archive](http://127.0.0.1:4173/#/tolls/archive) spans 712 stations in 24 states and UTs. It comes from a third-party copy dated 1 March 2022. The [Hyderabad lookup](http://127.0.0.1:4173/#/tolls/hyderabad) covers FY 2024–25. The four Chennai plazas remain the only ones with official flat rates covering the review date.
 
