@@ -310,9 +310,24 @@ select:hover,
   padding: 30px 0;
   color: var(--muted);
 }
-.explore-suggestions {display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.explore-suggestions button {border:1px solid #dce5f2;background:#f8faff;color:#315d9b;border-radius:20px;font-size:11px;padding:4px 8px}
-.explore-suggestions button:hover {background:#eaf1ff;border-color:#9bb8e9}
+.explore-suggestions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.explore-suggestions button {
+  border: 1px solid #dce5f2;
+  background: #f8faff;
+  color: #315d9b;
+  border-radius: 20px;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.explore-suggestions button:hover {
+  background: #eaf1ff;
+  border-color: #9bb8e9;
+}
 header {
   height: var(--header);
   display: flex;
@@ -884,8 +899,8 @@ dialog label {
     gap: 7px;
   }
   .header-end .icon {
-    width: 30px;
-    height: 31px;
+    width: 40px;
+    height: 40px;
   }
   .header-end .download {
     display: none;
@@ -908,7 +923,7 @@ dialog label {
     margin-bottom: 13px;
   }
   .quick select {
-    font-size: 12.5px;
+    font-size: 16px;
   }
   .map-slot,
   .map-view .sidebar,
@@ -938,7 +953,7 @@ dialog label {
     height: 43px;
   }
   .search input {
-    font-size: 14px;
+    font-size: 16px;
   }
   .result-head {
     height: 41px;
@@ -951,6 +966,22 @@ dialog label {
   }
   .modal-content {
     padding-inline: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .header-end .sources-link {
+    font-size: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    gap: 0;
+  }
+}
+@media (max-width: 740px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 @media (max-height: 680px) {

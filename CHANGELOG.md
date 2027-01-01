@@ -1,5 +1,9 @@
 # Release history
 
+## 1.2.1 · Mobile compatibility
+
+Enlarged phone header controls and form text, retained an accessible Sources label on narrow screens and moved map tools into a horizontal row in short windows. Verified six phone and tablet layouts with touch emulation and added portrait and landscape regression tests across Chrome, Firefox and Edge. No physical-device certification is implied.
+
 ## 1.2.0 · 1 January 2027 UTC
 
 Added ten major corridors, eighteen primary sources, interactive plaza groups, map fitting, shared camera links, smoother gestures, published-data refresh and live source checks. Split detail views, cached hashed assets and losslessly reduced the terrain download. See [the release report](docs/phase3/REPORT.md).

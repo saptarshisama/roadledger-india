@@ -18,6 +18,23 @@
 .map-canvas:active {
   cursor: grabbing;
 }
+@media (max-height: 500px) {
+  .atlas .map-tools {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    bottom: 42px;
+    right: 13px;
+  }
+  .atlas .map-tools .floating:not(button) {
+    display: flex;
+  }
+  .atlas .map-tools .floating .icon + .icon {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0 8px 8px 0;
+  }
+}
 .toll-cluster {
   cursor: zoom-in;
 }

@@ -300,7 +300,12 @@ function App() {
           >
             <RefreshCw size={17} className={refreshing ? 'spin' : ''} />
           </button>
-          <a className="sources-link" aria-current={page === 'sources' ? 'page' : undefined} href="#/sources">
+          <a
+            className="sources-link"
+            aria-label="Sources"
+            aria-current={page === 'sources' ? 'page' : undefined}
+            href="#/sources"
+          >
             <Database size={16} />
             Sources
           </a>
